@@ -169,8 +169,8 @@
   .side-affiliate{display:none;}
   @media (min-width:1400px){
     .side-affiliate{
-      display:flex;flex-direction:column;gap:12px;position:fixed;left:14px;top:118px;width:204px;z-index:6;
-      max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:none;
+      display:flex;flex-direction:column;gap:12px;position:fixed;left:14px;top:16px;width:204px;z-index:6;
+      max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:none;
     }
     .side-affiliate::-webkit-scrollbar{display:none;}
     .side-affiliate .sa-title{
@@ -447,19 +447,17 @@
   }
   .sa-ali-badge{display:inline-block;align-self:flex-start;font-size:10px;font-weight:800;color:#FFFFFF;background:#E62E04;padding:2px 7px;border-radius:999px;margin-bottom:4px;}
   .sa-card-ali .sa-name,.sa-card-ali .sa-go{color:#E62E04;}
-  /* v21: 토스쇼핑 쉐어링크 슬림 배너 — 브랜드 블루 #3182F6 / 연한 블루 #F0F6FF */
-  .feed-ad .feed-ad-html.toss{background:#F0F6FF;border:1px solid #C9DEFA;}
-  .feed-ad .feed-ad-html.toss:hover{background:#E4EFFF;border-color:#9CC4F9;}
-  .feed-ad .feed-ad-html.toss strong{color:#3182F6;}
-  .feed-ad .feed-ad-html.toss span.fah-go{background:#3182F6;color:#FFFFFF;}
-  .toss-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#3182F6;color:#FFFFFF;border:1px solid #2A6FD8;font-size:12px;font-weight:800;line-height:1.35;padding:2px 7px;border-radius:5px;letter-spacing:-0.01em;white-space:nowrap;}
-  .sa-card-toss{
-    background:linear-gradient(155deg,#F0F6FF 0%,#FFFFFF 55%,#F0F6FF 100%) !important;
-    border:1px solid #C9DEFA !important;
-  }
-  .sa-toss-badge{display:inline-block;align-self:flex-start;font-size:10px;font-weight:800;color:#FFFFFF;background:#3182F6;padding:2px 7px;border-radius:999px;margin-bottom:4px;}
+  /* v21: 로컬 800×150 고화질 배너(토스쇼핑·알리익스프레스) — 원본 비율 유지·깨짐/잘림 없음 */
+  .feed-ad .feed-ad-og{display:block;width:min(680px,100%);margin:0 auto;line-height:0;}
+  .feed-ad .feed-ad-og img{display:block;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:800/150;object-fit:cover;border-radius:10px;border:0;box-shadow:0 1px 4px rgba(17,24,39,.08);}
+  .feed-ad .feed-ad-og + .ba-disclosure{margin:6px 0 0;font-size:10px;line-height:1.4;color:#9CA3AF;}
+  .sa-card-toss{border:1px solid #C9DEFA !important;}
+  .sa-card-toss img{width:100%;height:auto;aspect-ratio:800/150;object-fit:cover;border-radius:10px !important;}
   .sa-card-toss .sa-name,.sa-card-toss .sa-go{color:#3182F6;}
-  .ba-card-ali .feed-ad,.ba-card-toss .feed-ad{min-height:0;border:none;padding:0;background:transparent;box-shadow:none;}
+  .sa-card-ali img{width:100%;height:auto;aspect-ratio:800/150;object-fit:cover;border-radius:10px !important;}
+  .sa-disc{display:block;font-size:9.5px;font-weight:500;line-height:1.35;color:var(--muted);word-break:keep-all;}
+  .ba-card-toss .ba-link img,.ba-card-ali .ba-link img{display:block;margin:0 auto;width:min(680px,100%);max-height:none;height:auto;aspect-ratio:800/150;object-fit:cover;border-radius:10px;}
+  .ba-card-toss .ba-disclosure,.ba-card-ali .ba-disclosure{margin-top:6px;font-size:10px;line-height:1.4;color:#9CA3AF;}
   .coupang-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#C81E1E;color:#FFFFFF;border:1px solid #B91C1C;font-size:12px;font-weight:800;line-height:1.35;padding:2px 7px;border-radius:5px;letter-spacing:-0.01em;white-space:nowrap;}
   .side-affiliate .sa-name .coupang-badge{font-size:11px;padding:2px 6px;margin-right:5px;vertical-align:1px;}
   .feed-ad .ba-disclosure{margin:4px 0 0;text-align:center;font-size:10.5px;line-height:1.4;color:#9CA3AF;}
@@ -720,21 +718,21 @@
   .badge.seat{background:#FFF4E0;color:#B45309;}
   .badge.wait{background:var(--coral-soft);color:var(--coral);}
 
-  /* ===== v8: ✨ 오늘의 추천 클래스 ===== */
+  /* v21: 오늘의 추천 클래스 — 따뜻한 파스텔 앰버/골드 포인트 (#FFFBEB · #FCD34D · #FEF3C7 · #B45309) */
   .rec-section{
     margin:0 0 14px;padding:14px 13px 13px;border-radius:18px;
-    background:linear-gradient(180deg,#F4FBFA 0%,#FFFFFF 100%);
-    border:1px solid #CFE8E4;box-shadow:0 3px 12px rgba(0,139,123,.07);
+    background:#FFFBEB;
+    border:1.5px solid #FCD34D;box-shadow:0 3px 12px rgba(245,158,11,.12);
   }
   .rec-section[hidden]{display:none;}
-  .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin:0 2px 10px;}
-  .rec-title{margin:0;font-size:17px;font-weight:900;letter-spacing:-0.02em;color:#1F2937;line-height:1.3;}
-  .rec-sub{font-size:11.5px;font-weight:700;color:#64748B;white-space:nowrap;}
+  .rec-head{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin:0 2px 10px;}
+  .rec-title{display:inline-flex;align-items:center;margin:0;padding:5px 12px;border-radius:999px;background:#FEF3C7;border:1px solid #FCD34D;font-size:16px;font-weight:900;letter-spacing:-0.02em;color:#B45309;line-height:1.3;}
+  .rec-sub{font-size:11.5px;font-weight:700;color:#A16207;white-space:nowrap;}
   .rec-grid{display:grid;grid-template-columns:1fr;gap:10px;}
   @media (min-width:960px){
     .rec-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
   }
-  #rec-grid .card{padding:13px 13px 12px;border-color:#D6EFEB;box-shadow:0 2px 8px rgba(0,139,123,.06);}
+  #rec-grid .card{padding:13px 13px 12px;border-color:#FDE68A;box-shadow:0 2px 8px rgba(245,158,11,.08);}
   @media (prefers-color-scheme: dark){
     .chip.active,.chip.sub.active,.chip.sub2.active{color:#06211E;}
     .filters{background:#122B28;border-color:#26504A;box-shadow:none;}
@@ -750,10 +748,11 @@
     .search{background:var(--surface);color:var(--text);border-color:#2F5D57;}
     .feed-ad{border-color:var(--line);box-shadow:none;}
     .badge.seat{background:#3A2A10;color:#FBBF24;}
-    .rec-section{background:var(--surface);border-color:var(--line);box-shadow:none;}
-    .rec-title{color:var(--text);}
+    .rec-section{background:#2A2311;border-color:#F59E0B;box-shadow:none;}
+    .rec-title{background:#3A2F12;border-color:#F59E0B;color:#F59E0B;}
+    .rec-sub{color:#FCD34D;}
     .desc.desc-hook{color:#5EEAD4;}
-    #rec-grid .card{border-color:var(--line);box-shadow:none;}
+    #rec-grid .card{border-color:#4A3A16;box-shadow:none;}
   }
 
   /* ===== v17: 찜·신청 통합 탭 + 캘린더 접수 일정 + 지도 닫기형 슬림 배너 ===== */
@@ -784,6 +783,8 @@
   .map-ad-inner .feed-ad .feed-ad-html span.fah-sub{font-size:11.5px;line-height:1.3;}
   .map-ad-inner .feed-ad .feed-ad-html span.fah-go{font-size:11.5px;padding:5px 10px;}
   .map-ad-inner .feed-ad .ba-disclosure{margin:2px 0 0;font-size:9.5px;line-height:1.3;}
+  .map-ad-inner .feed-ad .feed-ad-og{display:block;width:auto;margin:0 auto;}
+  .map-ad-inner .feed-ad .feed-ad-og img{max-height:66px;width:auto;max-width:100%;height:auto;aspect-ratio:800/150;object-fit:cover;border-radius:10px;}
   .map-ad-inner .feed-ad-carousel{max-width:420px;}
   .map-ad-inner .feed-ad-carousel iframe{height:64px !important;max-width:420px;}
   .map-ad-close{
@@ -798,35 +799,47 @@
 <body>
 <aside class="side-affiliate" id="side-affiliate" aria-label="PC용 제휴 추천 카드">
   <div class="sa-title">AD · 제휴 추천</div>
+  <!-- v21: PC 왼쪽 사이드바 순서 8종 — 알리 · 토스1 · 쿠팡1 · 토스2 · 토스3 · 쿠팡2 · 마이리얼트립 · 클룩 -->
   <a class="sa-card sa-card-ali" href="https://appu.kr/?i=12545775" target="_blank" rel="noopener noreferrer sponsored">
-    <span class="sa-ali-badge">🛍️ 알리익스프레스</span>
-    <span class="sa-name">취미·생활템 최저가 구경</span>
+    <img src="/banners/ali_800x150.png" alt="알리익스프레스" width="800" height="150" loading="lazy" />
+    <span class="sa-name">🛍️ 알리익스프레스</span>
     <span class="sa-desc">취미용품·공예·생활 소품 직구 특가</span>
     <span class="sa-go">보러 가기 ↗</span>
   </a>
   <a class="sa-card sa-card-toss" href="https://toss.shopping/_m/t4b7XmBw" target="_blank" rel="noopener noreferrer sponsored">
-    <span class="sa-toss-badge">토스쇼핑</span>
-    <span class="sa-name">가격은 낮게 기준은 높게</span>
-    <span class="sa-desc">믿음직한 토스쇼핑</span>
+    <img src="/banners/toss_deals_800x150.png" alt="토스쇼핑 선착순 특가" width="800" height="150" loading="lazy" />
+    <span class="sa-name">토스쇼핑 선착순 특가</span>
+    <span class="sa-desc">60일 내 최저가인 선착순 특가</span>
     <span class="sa-go">보러 가기 ↗</span>
+    <span class="sa-disc">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
   </a>
   <a class="sa-card sa-card-holiday" href="https://link.coupang.com/a/jGGayRNeRo" target="_blank" rel="noopener noreferrer">
     <span class="sa-holiday-tag">🎄 홀리데이 특가</span>
     <span class="sa-name"><span class="coupang-badge">쿠팡</span> 출산·유아동</span>
     <span class="sa-desc">크리스마스 홀리데이 특가 기획전 보기</span>
     <span class="sa-go" style="color:#008B7B;">특가 보기 →</span>
+    <span class="sa-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+  </a>
+  <a class="sa-card sa-card-toss" href="https://toss.shopping/_m/9lywZMru" target="_blank" rel="noopener noreferrer sponsored">
+    <img src="/banners/toss_home_800x150.png" alt="토스쇼핑" width="800" height="150" loading="lazy" />
+    <span class="sa-name">토스쇼핑</span>
+    <span class="sa-desc">특가부터 새벽배송까지</span>
+    <span class="sa-go">보러 가기 ↗</span>
+    <span class="sa-disc">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+  </a>
+  <a class="sa-card sa-card-toss" href="https://toss.shopping/_m/Zp30TBcy" target="_blank" rel="noopener noreferrer sponsored">
+    <img src="/banners/toss_fresh_800x150.png" alt="토스쇼핑 오아시스" width="800" height="150" loading="lazy" />
+    <span class="sa-name">토스쇼핑 오아시스</span>
+    <span class="sa-desc">매일 새벽 도착, 신선식품 새벽배송</span>
+    <span class="sa-go">보러 가기 ↗</span>
+    <span class="sa-disc">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
   </a>
   <a class="sa-card sa-card-holiday" href="https://link.coupang.com/a/jGIMM2mLpk" target="_blank" rel="noopener noreferrer">
     <span class="sa-holiday-tag">🎁 산타 선물 OPEN</span>
     <span class="sa-name"><span class="coupang-badge">쿠팡</span> 산타 선물</span>
     <span class="sa-desc">연말·크리스마스 아이 선물 모음</span>
     <span class="sa-go" style="color:#FF6B4A;">보러 가기 →</span>
-  </a>
-  <a class="sa-card sa-card-toss" href="https://toss.shopping/_m/9lywZMru" target="_blank" rel="noopener noreferrer sponsored">
-    <span class="sa-toss-badge">토스쇼핑</span>
-    <span class="sa-name">가격은 낮게 기준은 높게</span>
-    <span class="sa-desc">믿음직한 토스쇼핑</span>
-    <span class="sa-go">보러 가기 ↗</span>
+    <span class="sa-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
   </a>
   <a class="sa-card" href="https://click.linkprice.com/click.php?m=myrealtrip&amp;a=A100712796&amp;l=jGwo&amp;u_id=" target="_blank" rel="noopener noreferrer">
     <img src="https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png" alt="마이리얼트립 제휴 배너" width="728" height="90" loading="lazy" />
@@ -842,12 +855,6 @@
     <span class="sa-go">알아보기 →</span>
   </a>
   <img src="http://track.linkprice.com/lpshow.php?m_id=klook&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=0015&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
-  <a class="sa-card sa-card-toss" href="https://toss.shopping/_m/Zp30TBcy" target="_blank" rel="noopener noreferrer sponsored">
-    <span class="sa-toss-badge">토스쇼핑</span>
-    <span class="sa-name">가격은 낮게 기준은 높게</span>
-    <span class="sa-desc">믿음직한 토스쇼핑</span>
-    <span class="sa-go">보러 가기 ↗</span>
-  </a>
   <div class="sa-note">이 영역은 제휴마케팅 광고입니다.</div>
 </aside>
 
@@ -938,30 +945,20 @@
           <img src="http://track.linkprice.com/lpshow.php?m_id=klook&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=0015&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
         </div>
         <div class="ba-card ba-card-toss">
-          <div class="feed-ad"><div class="feed-ad-inner">
-            <a class="feed-ad-html toss" href="https://toss.shopping/_m/9lywZMru" target="_blank" rel="noopener noreferrer sponsored" aria-label="토스쇼핑 가격은 낮게 기준은 높게, 믿음직한 토스쇼핑">
-              <div class="fah-txt">
-                <div class="fah-heading"><span class="toss-badge">토스쇼핑</span><strong>가격은 낮게 기준은 높게, 믿음직한 토스쇼핑</strong></div>
-              </div>
-              <span class="fah-go">보러 가기 ↗</span>
-            </a>
-            <p class="ba-disclosure">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-          </div></div>
+          <a class="ba-link" href="https://toss.shopping/_m/9lywZMru" target="_blank" rel="noopener noreferrer sponsored" aria-label="토스쇼핑 — 특가부터 새벽배송까지">
+            <img src="/banners/toss_home_800x150.png" alt="토스쇼핑" width="800" height="150" loading="lazy" />
+          </a>
+          <p class="ba-disclosure">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         </div>
         <div class="ba-card coupang-card" data-slot="coupang">
           <div class="coupang-frame" id="bottom-coupang-slot" style="width:100%;display:flex;justify-content:center;overflow:hidden;"></div>
           <p class="ba-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         </div>
         <div class="ba-card ba-card-toss">
-          <div class="feed-ad"><div class="feed-ad-inner">
-            <a class="feed-ad-html toss" href="https://toss.shopping/_m/t4b7XmBw" target="_blank" rel="noopener noreferrer sponsored" aria-label="토스쇼핑 가격은 낮게 기준은 높게, 믿음직한 토스쇼핑">
-              <div class="fah-txt">
-                <div class="fah-heading"><span class="toss-badge">토스쇼핑</span><strong>가격은 낮게 기준은 높게, 믿음직한 토스쇼핑</strong></div>
-              </div>
-              <span class="fah-go">보러 가기 ↗</span>
-            </a>
-            <p class="ba-disclosure">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-          </div></div>
+          <a class="ba-link" href="https://toss.shopping/_m/t4b7XmBw" target="_blank" rel="noopener noreferrer sponsored" aria-label="토스쇼핑 선착순 특가 — 60일 내 최저가인 선착순 특가">
+            <img src="/banners/toss_deals_800x150.png" alt="토스쇼핑 선착순 특가" width="800" height="150" loading="lazy" />
+          </a>
+          <p class="ba-disclosure">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         </div>
         <div class="ba-card">
           <a class="ba-link" href="https://click.linkprice.com/click.php?m=ypbooks&amp;a=A100712796&amp;l=ripq&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="인터넷영풍문고 제휴 배너">
@@ -970,27 +967,16 @@
           <img src="http://track.linkprice.com/lpshow.php?m_id=ypbooks&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=ripq&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
         </div>
         <div class="ba-card ba-card-ali">
-          <div class="feed-ad"><div class="feed-ad-inner">
-            <a class="feed-ad-html ali" href="https://appu.kr/?i=12545775" target="_blank" rel="noopener noreferrer sponsored" aria-label="알리익스프레스 취미·생활템 최저가 구경">
-              <div class="fah-txt">
-                <div class="fah-heading"><strong>🛍️ 알리익스프레스 · 취미·생활템 최저가 구경</strong></div>
-                <span class="fah-sub">취미용품·공예·생활 소품 직구 특가</span>
-              </div>
-              <span class="fah-go">보러 가기 ↗</span>
-            </a>
-            <p class="ba-disclosure">이 포스팅은 알리익스프레스 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-          </div></div>
+          <a class="ba-link" href="https://appu.kr/?i=12545775" target="_blank" rel="noopener noreferrer sponsored" aria-label="알리익스프레스">
+            <img src="/banners/ali_800x150.png" alt="알리익스프레스" width="800" height="150" loading="lazy" />
+          </a>
+          <p class="ba-disclosure">이 포스팅은 알리익스프레스 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         </div>
         <div class="ba-card ba-card-toss">
-          <div class="feed-ad"><div class="feed-ad-inner">
-            <a class="feed-ad-html toss" href="https://toss.shopping/_m/Zp30TBcy" target="_blank" rel="noopener noreferrer sponsored" aria-label="토스쇼핑 가격은 낮게 기준은 높게, 믿음직한 토스쇼핑">
-              <div class="fah-txt">
-                <div class="fah-heading"><span class="toss-badge">토스쇼핑</span><strong>가격은 낮게 기준은 높게, 믿음직한 토스쇼핑</strong></div>
-              </div>
-              <span class="fah-go">보러 가기 ↗</span>
-            </a>
-            <p class="ba-disclosure">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-          </div></div>
+          <a class="ba-link" href="https://toss.shopping/_m/Zp30TBcy" target="_blank" rel="noopener noreferrer sponsored" aria-label="토스쇼핑 오아시스 — 매일 새벽 도착, 신선식품 새벽배송">
+            <img src="/banners/toss_fresh_800x150.png" alt="토스쇼핑 오아시스" width="800" height="150" loading="lazy" />
+          </a>
+          <p class="ba-disclosure">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         </div>
       </div>
     </div>
@@ -2241,15 +2227,15 @@ function cardHtml(it, idPrefix, toggleKey){
 /* ===== v14 중간 제휴 배너(20개 이상일 때 20개 카드마다 1장, 마지막 카드 뒤 제외) · 모든 슬롯이 11종 통합 슬라이드(링크프라이스·홀리데이·산타·알리익스프레스·토스쇼핑 3종 10종 + 쿠팡 캐러셀 iframe) 10초 회전 ===== */
 const FEED_ADS = [
   { href: "https://click.linkprice.com/click.php?m=myrealtrip&a=A100712796&l=jGwo&u_id=", img: "https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png", alt: "마이리얼트립 제휴 배너" },
-  { type: "holiday", theme: "toss", badge: "토스쇼핑", badgeClass: "toss-badge", href: "https://toss.shopping/_m/t4b7XmBw", title: "가격은 낮게 기준은 높게, 믿음직한 토스쇼핑", cta: "보러 가기 ↗", note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+  { type: "og", href: "https://toss.shopping/_m/t4b7XmBw", img: "/banners/toss_deals_800x150.png", alt: "토스쇼핑 선착순 특가", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { href: "https://click.linkprice.com/click.php?m=babybjorn&a=A100712796&l=65zU&u_id=", img: "https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png", alt: "Babybjorn 제휴 배너" },
-  { type: "holiday", theme: "toss", badge: "토스쇼핑", badgeClass: "toss-badge", href: "https://toss.shopping/_m/9lywZMru", title: "가격은 낮게 기준은 높게, 믿음직한 토스쇼핑", cta: "보러 가기 ↗", note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+  { type: "og", href: "https://toss.shopping/_m/9lywZMru", img: "/banners/toss_home_800x150.png", alt: "토스쇼핑", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { href: "https://click.linkprice.com/click.php?m=klook&a=A100712796&l=0015&u_id=", img: "http://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg", alt: "클룩 제휴 배너" },
   { type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jGGayRNeRo", title: "🎄 출산·유아동 크리스마스 홀리데이 특가", sub: "아이 선물·겨울 육아템 기획전 한눈에 보기", cta: "특가 보기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
-  { type: "holiday", theme: "toss", badge: "토스쇼핑", badgeClass: "toss-badge", href: "https://toss.shopping/_m/Zp30TBcy", title: "가격은 낮게 기준은 높게, 믿음직한 토스쇼핑", cta: "보러 가기 ↗", note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+  { type: "og", href: "https://toss.shopping/_m/Zp30TBcy", img: "/banners/toss_fresh_800x150.png", alt: "토스쇼핑 오아시스", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jGIMM2mLpk", title: "🎁 산타 선물 OPEN", sub: "연말·크리스마스 아이 선물 모음", cta: "보러 가기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { href: "https://click.linkprice.com/click.php?m=ypbooks&a=A100712796&l=ripq&u_id=", img: "https://img.linkprice.com/files/glink/ypbooks/20250206/67a43806d24d0_728x90.png", alt: "인터넷영풍문고 제휴 배너" },
-  { type: "holiday", theme: "ali", href: "https://appu.kr/?i=12545775", title: "🛍️ 알리익스프레스 · 취미·생활템 최저가 구경", sub: "취미용품·공예·생활 소품 직구 특가", cta: "보러 가기 ↗", note: "이 포스팅은 알리익스프레스 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+  { type: "og", href: "https://appu.kr/?i=12545775", img: "/banners/ali_800x150.png", alt: "알리익스프레스", w: 800, h: 150, note: "이 포스팅은 알리익스프레스 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { type: "coupang_carousel", src: "https://ads-partners.coupang.com/widgets.html?id=577509&template=carousel&trackingCode=AF7035269&subId=&width=680&height=140&tsource=", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." }
 ];
 function feedAdInnerHtml(seq){
@@ -2264,6 +2250,9 @@ function feedAdInnerHtml(seq){
     const cls = "feed-ad-html" + (ad.theme ? " " + ad.theme : "");
     const rel = "noopener noreferrer" + (ad.theme === "ali" || ad.theme === "toss" ? " sponsored" : "");
     return '<a class="' + cls + '" href="' + ad.href + '" target="_blank" rel="' + rel + '" aria-label="' + esc(aria) + '"><div class="fah-txt"><div class="fah-heading">' + badge + '<strong>' + esc(ad.title) + '</strong></div>' + sub + '</div><span class="fah-go">' + esc(ad.cta) + '</span></a><p class="ba-disclosure">' + esc(ad.note) + '</p>';
+  }
+  if (ad.type === "og") {
+    return '<a class="feed-ad-og" href="' + ad.href + '" target="_blank" rel="noopener noreferrer sponsored" aria-label="' + esc(ad.alt) + '"><img src="' + esc(ad.img) + '" alt="' + esc(ad.alt) + '" width="' + (ad.w || 1200) + '" height="' + (ad.h || 630) + '" loading="lazy" /></a><p class="ba-disclosure">' + esc(ad.note) + '</p>';
   }
   return '<a href="' + ad.href + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ad.alt) + '"><img src="' + esc(ad.img) + '" alt="' + esc(ad.alt) + '" width="728" height="90" loading="lazy" /></a>';
 }
