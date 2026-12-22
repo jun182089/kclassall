@@ -70,21 +70,52 @@
   body{padding:16px 14px calc(104px + env(safe-area-inset-bottom));}
   .wrap{max-width:1080px;margin:0 auto;}
 
+  /* ===== v2 hero header (warm orange~peach gradient) ===== */
   .hero{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:20px;
-    padding:22px 18px 16px;
-    margin-bottom:14px;
-    text-align:center;
+    position:relative;overflow:hidden;text-align:left;color:#fff;
+    background:linear-gradient(135deg,#FF9A4D 0%,#FF7420 46%,#FFB77E 100%);
+    border:none;border-radius:22px;padding:18px 18px 16px;margin-bottom:14px;
+    box-shadow:0 10px 26px rgba(255,111,15,.22);
   }
-  .hero h1{margin:0 0 6px;font-size:24px;font-weight:800;letter-spacing:-0.025em;}
-  .hero p{margin:0;font-size:14px;color:var(--muted);}
-  .stats{
-    display:flex;justify-content:center;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
-    font-size:13px;color:var(--muted);flex-wrap:wrap;
+  .hero::before{content:"";position:absolute;right:-64px;top:-84px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.16);pointer-events:none;}
+  .hero::after{content:"";position:absolute;left:-46px;bottom:-96px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none;}
+  .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;}
+  .hero-brand{display:flex;flex-direction:column;gap:1px;min-width:0;}
+  .hero-brand .logo{font-size:23px;font-weight:900;letter-spacing:-0.03em;line-height:1.15;color:#fff;}
+  .hero-brand .tag{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.92);}
+  .hero-nav{display:flex;gap:6px;flex-wrap:wrap;}
+  .hero-nav a,.hero-nav button{
+    display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.18);color:#fff;
+    font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap;
   }
-  .stats strong{color:var(--text);font-weight:700;}
+  .hero-nav a:hover,.hero-nav button:hover{background:rgba(255,255,255,.32);}
+  .hero-nav button.active{background:#fff;color:#B84300;border-color:#fff;}
+  .hero-badges{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 9px;}
+  .hero-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;}
+  .hero-badge.b1{background:#FFF3E0;color:#B84300;}
+  .hero-badge.b2{background:#E6F7EE;color:#0B7A4B;}
+  .hero-badge.b3{background:#EEF2FF;color:#3B4FA8;}
+  .hero-h1{position:relative;margin:0 0 4px;font-size:24px;font-weight:900;letter-spacing:-0.03em;line-height:1.28;color:#fff;text-shadow:0 1px 1px rgba(160,60,0,.16);}
+  .hero-sub{position:relative;margin:0;font-size:12.5px;color:rgba(255,255,255,.94);line-height:1.55;}
+  .hero-stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px;}
+  .hero-stat{background:rgba(255,255,255,.95);border-radius:14px;padding:8px 4px 7px;text-align:center;color:#191F28;box-shadow:0 2px 8px rgba(120,50,0,.13);min-width:0;}
+  .hero-stat .lbl{display:block;font-size:10.5px;font-weight:700;color:#5B6472;line-height:1.25;white-space:nowrap;}
+  .hero-stat .num{display:block;margin-top:1px;font-size:19px;font-weight:900;letter-spacing:-0.02em;color:#E8590C;line-height:1.2;white-space:nowrap;}
+  @media (max-width:420px){
+    .hero{padding:14px 12px 12px;border-radius:18px;}
+    .hero-brand .logo{font-size:21px;}
+    .hero-brand .tag{font-size:11px;}
+    .hero-nav a,.hero-nav button{min-height:32px;padding:0 10px;font-size:12px;}
+    .hero-badges{margin:10px 0 8px;}
+    .hero-badge{font-size:11px;padding:3px 9px;}
+    .hero-h1{font-size:20px;}
+    .hero-sub{font-size:12px;}
+    .hero-stats{gap:6px;}
+    .hero-stat{padding:7px 2px 6px;border-radius:12px;}
+    .hero-stat .num{font-size:17px;}
+    .hero-stat .lbl{font-size:10px;}
+  }
 
   .search-wrap{margin-bottom:10px;}
   .search{
@@ -93,17 +124,57 @@
   }
   .search:focus{border-color:var(--accent);}
 
+  /* ===== v2 제휴 배너: 목록 하단 스트립 ===== */
   .bottom-affiliate-slot{
-    display:flex;align-items:center;gap:10px;min-height:48px;margin:14px 0 0;padding:8px 14px;
-    border:1px dashed #FFC9A8;border-radius:14px;background:linear-gradient(135deg,#FFF8F3,#FFF2E8);
+    display:block;margin:18px 0 0;padding:14px;
+    border:1px dashed #FFC9A8;border-radius:16px;background:linear-gradient(135deg,#FFF8F3,#FFF2E8);
   }
+  .bottom-affiliate-slot .ba-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-width:0;}
   .bottom-affiliate-slot .sb-tag{
     flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 7px;
     border-radius:6px;background:#FFE8DC;color:#B84300;font-size:10.5px;font-weight:800;letter-spacing:.04em;
   }
-  .bottom-affiliate-slot .sb-copy{display:flex;flex-direction:column;line-height:1.3;min-width:0;}
-  .bottom-affiliate-slot .sb-copy strong{font-size:12.5px;font-weight:700;color:#7A4A2B;}
+  .bottom-affiliate-slot .sb-copy{display:flex;flex-direction:column;line-height:1.35;min-width:0;}
+  .bottom-affiliate-slot .sb-copy strong{font-size:12.5px;font-weight:800;color:#7A4A2B;}
   .bottom-affiliate-slot .sb-copy span{font-size:11px;color:var(--muted);}
+  .ba-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+  @media (min-width:720px){.ba-grid{grid-template-columns:1fr 1fr;}}
+  .ba-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;
+    display:flex;flex-direction:column;gap:6px;min-width:0;
+  }
+  .ba-card.span2{grid-column:1/-1;}
+  .ba-link{display:block;line-height:0;}
+  .ba-link img{display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:0;}
+  .ba-card.klook .ba-link{display:flex;justify-content:center;}
+  .ba-card.klook .ba-link img{max-width:468px;}
+  .ba-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);padding:0 2px;}
+  .ba-cap strong{font-size:11.5px;font-weight:800;color:var(--text);}
+
+  /* ===== v2 제휴 배너: PC 넓은 화면 왼쪽 여백 사이드 카드 (1420px 이상에서만 노출, 모바일·태블릿 자동 숨김) ===== */
+  .side-affiliate{display:none;}
+  @media (min-width:1420px){
+    .side-affiliate{
+      display:flex;flex-direction:column;gap:9px;position:fixed;left:12px;top:118px;width:152px;z-index:6;
+      max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:none;
+    }
+    .side-affiliate::-webkit-scrollbar{display:none;}
+    .side-affiliate .sa-title{
+      font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#B84300;background:#FFE8DC;
+      border-radius:7px;padding:4px 0;text-align:center;
+    }
+    .side-affiliate .sa-card{
+      background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;
+      box-shadow:0 4px 14px rgba(25,31,40,.08);display:flex;flex-direction:column;gap:6px;
+      text-decoration:none;color:var(--text);
+    }
+    .side-affiliate .sa-card:hover{border-color:var(--accent);}
+    .side-affiliate .sa-card img{display:block;width:100%;height:auto;border-radius:7px;border:0;}
+    .side-affiliate .sa-name{font-size:11.5px;font-weight:800;line-height:1.3;}
+    .side-affiliate .sa-desc{font-size:10.5px;color:var(--muted);line-height:1.4;}
+    .side-affiliate .sa-go{font-size:11px;font-weight:800;color:var(--accent);}
+    .side-affiliate .sa-note{font-size:9.5px;color:var(--muted);line-height:1.35;padding:0 2px;text-align:center;}
+  }
   .banner-slot{
     grid-column:1/-1;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -241,6 +312,8 @@
     margin-top:18px;padding:14px 10px 0;border-top:1px solid var(--line);
     font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6;
   }
+  .footer .foot-links a{color:#B84300;font-weight:700;text-decoration:none;}
+  .footer .foot-links a:hover{text-decoration:underline;}
 
   .pwa-bar{
     display:none;align-items:center;justify-content:space-between;gap:10px;
@@ -425,21 +498,92 @@
   .seo-courses a{color:var(--text);font-weight:600;text-decoration:none;}
   .seo-courses a:hover{color:var(--accent);text-decoration:underline;}
   .seo-courses .seo-date{color:var(--muted);}
+
+  /* ===== v2 카드 상세 안내 아코디언 ===== */
+  .card-title{cursor:pointer;border-radius:6px;}
+  .card-title:hover,.card-title:focus-visible{color:var(--accent);outline:none;}
+  .card-title:focus-visible{box-shadow:0 0 0 2px var(--accent-soft);}
+  .detail-toggle{
+    width:100%;min-height:44px;border-radius:11px;border:1px solid var(--accent);
+    background:var(--accent-soft);color:var(--accent);font-family:inherit;font-size:13.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin-top:2px;
+  }
+  .detail-toggle .chev{display:inline-block;transition:transform .18s ease;font-size:12px;line-height:1;}
+  .detail-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
+  .card.closed .detail-toggle{border-color:var(--line);background:var(--bg);color:var(--muted);}
+  .detail-panel{margin-top:2px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:9px;}
+  .detail-panel[hidden]{display:none;}
+  .detail-lead{margin:0;font-size:12.5px;color:var(--text);line-height:1.55;background:var(--bg);border-radius:10px;padding:9px 11px;}
+  .detail-list{display:flex;flex-direction:column;gap:7px;margin:0;}
+  .detail-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.5;align-items:start;}
+  .detail-row dt{
+    font-weight:800;color:#B84300;background:#FFF2E8;border-radius:6px;padding:2px 5px;
+    font-size:11px;text-align:center;white-space:nowrap;line-height:1.5;
+  }
+  .detail-row dd{margin:0;color:var(--text);word-break:break-word;}
+  .detail-row dd.unknown{color:var(--muted);}
+  .apply-row{margin-top:2px;display:flex;flex-direction:column;gap:5px;}
+  .apply-btn{
+    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;border-radius:12px;border:none;
+    background:linear-gradient(135deg,#FF8A3D,#FF6F0F);color:#fff;font-family:inherit;font-size:14px;font-weight:800;
+    text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(255,111,15,.25);
+  }
+  .apply-btn:hover{filter:brightness(1.04);}
+  .apply-btn[disabled],.apply-btn:disabled{background:var(--line);color:var(--muted);box-shadow:none;cursor:not-allowed;}
+  .apply-note{font-size:11px;color:var(--muted);text-align:center;line-height:1.45;}
+  @media (max-width:480px){
+    .detail-row{grid-template-columns:1fr;gap:2px;}
+    .detail-row dt{justify-self:start;padding:2px 7px;}
+  }
 </style>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
 <body>
+<aside class="side-affiliate" id="side-affiliate" aria-label="PC용 제휴 추천 카드">
+  <div class="sa-title">AD · 제휴 추천</div>
+  <a class="sa-card" href="https://click.linkprice.com/click.php?m=myrealtrip&amp;a=A100712796&amp;l=jGwo&amp;u_id=" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png" alt="마이리얼트립 제휴 배너" width="728" height="90" loading="lazy" />
+    <span class="sa-name">🧳 마이리얼트립</span>
+    <span class="sa-desc">겨울방학 가족 여행·액티비티 찾아보기</span>
+    <span class="sa-go">알아보기 →</span>
+  </a>
+  <img src="http://track.linkprice.com/lpshow.php?m_id=myrealtrip&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=jGwo&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+  <a class="sa-card" href="https://click.linkprice.com/click.php?m=klook&amp;a=A100712796&amp;l=0015&amp;u_id=" target="_blank" rel="noopener noreferrer">
+    <img src="http://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg" alt="클룩 제휴 배너" width="468" height="60" loading="lazy" />
+    <span class="sa-name">🎟️ 클룩</span>
+    <span class="sa-desc">투어·입장권·액티비티 예약</span>
+    <span class="sa-go">알아보기 →</span>
+  </a>
+  <img src="http://track.linkprice.com/lpshow.php?m_id=klook&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=0015&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+  <div class="sa-note">이 영역은 제휴마케팅 광고입니다.</div>
+</aside>
+
 <div class="wrap">
-  <header class="hero">
-    <h1>K클래스올</h1>
-    <p>kclassall.com · 전국 무료·원데이 체험 · 도서관·박물관·청년센터 접수 중 모음</p>
-    <div class="stats">
-      <span>접수 중·마감 임박 <strong id="cnt-all">0</strong>건</span>
-      <span>어린이·가족 <strong id="cnt-kid">0</strong>건</span>
-      <span>성인·청년 <strong id="cnt-adult">0</strong>건</span>
-      <span>마감 임박 <strong id="cnt-soon">0</strong>건</span>
-      <span>마감 <strong id="cnt-closed">0</strong>건</span>
-      <span>업데이트 <strong>2026.12.22</strong></span>
+  <header class="hero" id="site-header">
+    <div class="hero-top">
+      <div class="hero-brand">
+        <span class="logo">K클래스올</span>
+        <span class="tag">kclassall.com · 전국 공공 체험·특강 큐레이션</span>
+      </div>
+      <nav class="hero-nav" id="hero-nav" aria-label="상단 미니 내비게이션">
+        <button type="button" data-tab="list" class="active">강좌 보기</button>
+        <button type="button" data-tab="map">지도</button>
+        <a href="/guide/">가이드</a>
+        <a href="/about/">소개</a>
+      </nav>
+    </div>
+    <div class="hero-badges">
+      <span class="hero-badge b1">✨ 전국 공공 체험 큐레이션</span>
+      <span class="hero-badge b2">무료·원데이</span>
+      <span class="hero-badge b3">매일 업데이트</span>
+    </div>
+    <h1 class="hero-h1">전국 무료 체험·겨울방학 특강·원데이 클래스 한눈에</h1>
+    <p class="hero-sub">도서관·박물관·청년센터에서 접수 중인 프로그램을 지역·대상·수강료로 빠르게 찾아보세요.</p>
+    <div class="hero-stats" aria-label="요약 통계">
+      <div class="hero-stat"><span class="lbl">접수 중</span><span class="num" id="cnt-all">358</span></div>
+      <div class="hero-stat"><span class="lbl">무료</span><span class="num" id="cnt-free">180+</span></div>
+      <div class="hero-stat"><span class="lbl">지역</span><span class="num" id="cnt-reg">12곳</span></div>
+      <div class="hero-stat"><span class="lbl">업데이트</span><span class="num">12.22</span></div>
     </div>
   </header>
 
@@ -488,12 +632,37 @@
 
     <main class="grid" id="list"></main>
 
-    <!-- 제휴 배너 전용 자리(강좌 목록 맨 아래): 이 블록 안의 내용을 링크프라이스 등 제휴 코드로 교체하면 바로 노출됩니다 -->
-    <div class="bottom-affiliate-slot" id="bottom-affiliate-slot" aria-label="제휴 추천 배너 자리">
-      <span class="sb-tag">AD</span>
-      <div class="sb-copy">
-        <strong>제휴 추천 배너 준비 중</strong>
-        <span>링크프라이스 제휴 상품이 연결되면 이 자리에 바로 표시돼요</span>
+    <!-- 제휴 배너 전용 자리(강좌 목록 맨 아래): 링크프라이스 검증 배너 3종(마이리얼트립 jGwo · 클룩 0015 · Babybjorn 65zU) -->
+    <div class="bottom-affiliate-slot" id="bottom-affiliate-slot" aria-label="제휴 추천 배너">
+      <div class="ba-head">
+        <span class="sb-tag">AD</span>
+        <div class="sb-copy">
+          <strong id="bottom-affiliate-title">전국 체험과 함께 보는 여행·액티비티 추천</strong>
+          <span>이 영역은 제휴마케팅 광고입니다. 링크를 통해 예약·구매하시면 일정액의 커미션을 지급받습니다.</span>
+        </div>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <a class="ba-link" href="https://click.linkprice.com/click.php?m=myrealtrip&amp;a=A100712796&amp;l=jGwo&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="마이리얼트립 제휴 배너">
+            <img src="https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png" alt="마이리얼트립 제휴 배너" width="728" height="90" loading="lazy" />
+          </a>
+          <img src="http://track.linkprice.com/lpshow.php?m_id=myrealtrip&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=jGwo&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+          <div class="ba-cap"><strong>마이리얼트립</strong><span>여행·액티비티</span></div>
+        </div>
+        <div class="ba-card">
+          <a class="ba-link" href="https://click.linkprice.com/click.php?m=babybjorn&amp;a=A100712796&amp;l=65zU&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="Babybjorn 제휴 배너">
+            <img src="https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png" alt="Babybjorn 제휴 배너" width="728" height="90" loading="lazy" />
+          </a>
+          <img src="http://track.linkprice.com/lpshow.php?m_id=babybjorn&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=65zU&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+          <div class="ba-cap"><strong>Babybjorn</strong><span>아이와 함께</span></div>
+        </div>
+        <div class="ba-card klook span2">
+          <a class="ba-link" href="https://click.linkprice.com/click.php?m=klook&amp;a=A100712796&amp;l=0015&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="클룩 제휴 배너">
+            <img src="http://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg" alt="클룩 제휴 배너" width="468" height="60" loading="lazy" />
+          </a>
+          <img src="http://track.linkprice.com/lpshow.php?m_id=klook&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=0015&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+          <div class="ba-cap"><strong>클룩</strong><span>투어·입장권·액티비티</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -534,6 +703,7 @@
   </section>
 
   <div class="hub-links">
+    <a class="hub-btn" href="/guide/">📚 무료 체험·특강 신청 가이드 5편 보기</a>
     <a class="hub-btn" href="https://cafe.daangn.com/hasdilbang-choe" target="_blank" rel="noopener noreferrer">당근 카페 · 핫딜방 최저가만 알려드려요</a>
   </div>
 
@@ -959,7 +1129,9 @@
     모든 접수·일정·정원·수강료는 각 운영 기관 공식 페이지 기준이며, 수시로 변동될 수 있습니다.<br/>
     신청·변경·취소 및 정보 오류에 대한 최종 책임은 각 운영 기관에 있습니다.<br/>
     출처: 각 운영 기관 공식 홈페이지 · 공공데이터포털(전국평생학습강좌표준데이터, 데이터 기준일 2026-05-06~2026-11-11) · 지자체 통합예약(서울시 공공서비스예약 · 부산광역시 통합예약 · 부산 북구 통합예약, 기준일 2026-12-22)<br/>
-    “이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”
+    “이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”<br/>
+    “이 사이트의 일부 링크는 제휴마케팅이 포함된 광고로 일정액의 커미션을 지급받습니다.”<br/>
+    <span class="foot-links"><a href="/guide/">가이드</a> · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a></span>
   </footer>
 </div>
 
@@ -1113,17 +1285,31 @@ function applyFilters(){
   if (mapInited) renderMapMarkers();
 }
 
+function setText(sel, v){ const el = $(sel); if (el) el.textContent = v; }
 function initCounts(){
   const active = ITEMS.filter((x) => x.status !== "closed");
-  $("#cnt-all").textContent = active.length;
-  $("#cnt-kid").textContent = active.filter((x) => x.cat === "kid").length;
-  $("#cnt-adult").textContent = active.filter((x) => x.cat === "adult").length;
-  $("#cnt-soon").textContent = ITEMS.filter((x) => x.status === "soon").length;
-  $("#cnt-closed").textContent = ITEMS.filter((x) => x.status === "closed").length;
+  const freeCnt = active.filter((x) => x.fee_type === "free").length;
+  const regCnt = new Set(active.map((x) => x.region)).size;
+  setText("#cnt-all", active.length);
+  setText("#cnt-free", Math.floor(freeCnt / 10) * 10 + "+");
+  setText("#cnt-reg", regCnt + "곳");
+  setText("#cnt-kid", active.filter((x) => x.cat === "kid").length);
+  setText("#cnt-adult", active.filter((x) => x.cat === "adult").length);
+  setText("#cnt-soon", ITEMS.filter((x) => x.status === "soon").length);
+  setText("#cnt-closed", ITEMS.filter((x) => x.status === "closed").length);
   renderRegionRow();
 }
 
 function updateBanner(){
+  const bt = $("#bottom-affiliate-title");
+  if (bt) {
+    let label = "전국 체험과 함께 보는 여행·액티비티 추천";
+    if (state.reg !== "all") label = state.reg + " 나들이와 함께 보는 제휴 추천";
+    else if (state.cat === "kid") label = "겨울방학, 아이와 함께할 여행·액티비티 추천";
+    else if (state.cat === "adult") label = "원데이 클래스와 함께하는 주말 나들이 추천";
+    else if (state.cat === "closed") label = "지난 체험과 함께 보는 다음 나들이 추천";
+    bt.textContent = label;
+  }
   const t = $("#b-title"), s = $("#b-sub");
   if (!t || !s) return;
   if (state.cat === "kid") {
@@ -1163,10 +1349,105 @@ function srcLine(it){
   return "";
 }
 
+/* ===== v2: 카드 안 상세 안내(6항목) + 신청하기 버튼 ===== */
+const OFFICIAL_CHECK = "기관 공식 페이지 확인";
+const openCards = new Set();
+
+function detailInfo(it){
+  const g = String(it.guide || "").split("·").map((x) => x.trim()).filter(Boolean);
+  const su = String(it.summary || "").split("·").map((x) => x.trim()).filter(Boolean);
+  const per = it.period || "";
+  // 1) 운영기간: period의 운영/교육 구간 → event_dates → 없으면 공식 페이지 확인
+  let op = "";
+  const pm = per.match(/(?:운영|교육)\s*(.+)$/);
+  if (pm) op = pm[1].trim();
+  if (!op && (it.event_dates || []).length) {
+    const ds = it.event_dates;
+    op = ds.length === 1 ? ds[0] : ds[0] + " ~ " + ds[ds.length - 1] + " (" + ds.length + "일)";
+  }
+  // 2) 대상: 데이터의 '대상' 표기 → 제목 괄호의 대상 표기 → 대상 구분 + 공식 페이지 확인
+  let tg = "";
+  for (const p of su.concat(g)) { if (/^대상\s*/.test(p)) { tg = p.replace(/^대상\s*/, "").trim(); break; } }
+  if (!tg) {
+    const re2 = /\(([^()]+)\)/g; let m2;
+    while ((m2 = re2.exec(it.title))) {
+      if (/(초등|유아|유치|성인|청년|가족|어르신|중학|고등|예비|만 \d+|\d+세|누구나|일반|청소년|아동|어린이|주민|노인)/.test(m2[1])) { tg = m2[1].trim(); break; }
+    }
+  }
+  if (!tg) tg = (it.cat === "kid" ? "어린이·가족" : "성인·청년") + " (세부 대상은 " + OFFICIAL_CHECK + ")";
+  // 3) 장소: 기관/장소명 + 주소
+  let place = it.place_name || "";
+  if (it.address) place = place ? place + " · " + it.address : it.address;
+  // 4) 참가비·재료비
+  let fee = it.fee || "";
+  if (!fee) fee = OFFICIAL_CHECK;
+  else if (/확인|상이|별도/.test(fee)) fee = fee + " (" + OFFICIAL_CHECK + ")";
+  // 5) 접수기간·접수방법
+  let reg = "";
+  if (it.source === "public_data") {
+    const cut = g.findIndex((p) => p.indexOf("장소") === 0 || p.indexOf("문의") >= 0);
+    reg = (cut >= 0 ? g.slice(0, cut) : g).filter((p) => p.indexOf("문의") < 0).join(" · ");
+  } else {
+    reg = g.filter((p) => /(접수|신청|모집|예약)/.test(p) && p.indexOf("문의") < 0).join(" · ");
+  }
+  reg = reg.replace(/(\d{4}-\d{2}-\d{2})~(\d{4}-\d{2}-\d{2})/g, "$1 ~ $2");
+  if (!reg) {
+    const rm = per.match(/접수\s*([0-9]{4}-[0-9]{2}-[0-9]{2}~[0-9]{4}-[0-9]{2}-[0-9]{2})/);
+    if (rm) reg = rm[1].replace("~", " ~ ");
+    if (it.portal) reg = reg ? reg + " · " + it.portal : it.portal;
+  }
+  if (!reg) reg = OFFICIAL_CHECK;
+  // 6) 문의
+  let ask = "";
+  for (const p of g) { if (p.indexOf("문의") >= 0) { ask = p; break; } }
+  if (!ask) ask = OFFICIAL_CHECK;
+  return { op: op ? op.replace(/(\d{4}-\d{2}-\d{2})~(\d{4}-\d{2}-\d{2})/g, "$1 ~ $2") : OFFICIAL_CHECK, tg: tg, place: place || OFFICIAL_CHECK, fee: fee, reg: reg, ask: ask };
+}
+
+function detailRow(label, val){
+  const unknown = val === OFFICIAL_CHECK;
+  return '<div class="detail-row"><dt>' + label + '</dt><dd' + (unknown ? ' class="unknown"' : '') + '>' + esc(val) + '</dd></div>';
+}
+
+function detailHtml(it){
+  const d = detailInfo(it);
+  const closed = it.status === "closed";
+  const apply = closed
+    ? '<button type="button" class="apply-btn" disabled>신청하기</button><div class="apply-note">마감된 강좌라 신청 버튼이 비활성화되어 있어요.</div>'
+    : '<a class="apply-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">신청하기 ↗</a><div class="apply-note">새 창에서 기관 공식 신청 페이지가 열려요. 접수·변경·취소는 기관 페이지에서 확인해 주세요.</div>';
+  return '<div class="detail-lead">' + esc(String(it.summary || "").replace(/[,\s]+$/, "")) + '</div>'
+    + '<dl class="detail-list">'
+    + detailRow("운영기간", d.op)
+    + detailRow("대상", d.tg)
+    + detailRow("장소", d.place)
+    + detailRow("참가비·재료비", d.fee)
+    + detailRow("접수기간·접수방법", d.reg)
+    + detailRow("문의", d.ask)
+    + '</dl>'
+    + '<div class="apply-row">' + apply + '</div>';
+}
+
+function toggleCard(id){
+  if (openCards.has(id)) openCards.delete(id); else openCards.add(id);
+  const open = openCards.has(id);
+  $$('[data-toggle="' + id + '"]').forEach((el) => el.setAttribute("aria-expanded", open ? "true" : "false"));
+  $$('[data-card="' + id + '"]').forEach((card) => {
+    card.classList.toggle("open", open);
+    const panel = $(".detail-panel", card);
+    if (panel) panel.hidden = !open;
+  });
+  if (open) {
+    const panel = document.getElementById("detail-" + id);
+    if (panel) setTimeout(() => { try { panel.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch(e){} }, 60);
+  }
+}
+
 function cardHtml(it){
   const saved = isBM(it.id), done = isDone(it.id), closed = it.status === "closed";
+  const isOpen = openCards.has(it.id);
+  const detailId = "detail-" + esc(it.id);
   return `
-      <article class="card${closed ? " closed" : ""}">
+      <article class="card${closed ? " closed" : ""}${isOpen ? " open" : ""}" data-card="${esc(it.id)}">
         <div class="badges">
           ${statusBadge(it)}
           <span class="badge ${it.cat === "kid" ? "kid" : "adult"}">${it.cat === "kid" ? "어린이·가족" : "성인·청년"}</span>
@@ -1175,14 +1456,13 @@ function cardHtml(it){
           ${feeBadge(it)}
         </div>
         <div class="org">${esc(it.org)}</div>
-        <h2>${esc(it.title)}</h2>
+        <h2 class="card-title" data-toggle="${esc(it.id)}" role="button" tabindex="0" aria-expanded="${isOpen}" aria-controls="${detailId}">${esc(it.title)}</h2>
         <div class="desc">${esc(it.guide || it.summary)}</div>
         <div class="meta-line">비용: ${esc(it.fee)}</div>
         <div class="date-line">${esc(dateLine(it))}</div>
         ${srcLine(it)}
-        <div class="actions">
-          <a class="btn primary" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${closed ? "종료 안내 보기" : "신청 페이지 가기"}</a>
-        </div>
+        <button class="detail-toggle" type="button" data-toggle="${esc(it.id)}" aria-expanded="${isOpen}" aria-controls="${detailId}">상세 안내 <span class="chev">▾</span></button>
+        <div class="detail-panel" id="${detailId}"${isOpen ? "" : " hidden"}>${detailHtml(it)}</div>
         <div class="toggles">
           <button class="tbtn${saved ? " on" : ""}" type="button" data-bm="${esc(it.id)}" aria-pressed="${saved}">${saved ? "★ 찜됨" : "☆ 찜"}</button>
           <button class="tbtn done${done ? " on" : ""}" type="button" data-done="${esc(it.id)}" aria-pressed="${done}">${done ? "✓ 신청완료" : "신청완료"}</button>
@@ -1507,6 +1787,7 @@ function switchTab(tab){
   try { sessionStorage.setItem("kclassall_tab_v1", tab); } catch(e){}
   $$(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + tab));
   $$("#tabbar button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+  $$("#hero-nav [data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
   if (tab === "map") {
     if (!mapInited) initMap();
     setTimeout(() => { if (map) map.invalidateSize(); }, 80);
@@ -1520,6 +1801,8 @@ function switchTab(tab){
 
 /* ===================== events ===================== */
 document.addEventListener("click", (e) => {
+  const tg = e.target.closest("[data-toggle]");
+  if (tg) { toggleCard(tg.dataset.toggle); return; }
   const bm = e.target.closest("[data-bm]");
   if (bm) {
     const id = bm.dataset.bm;
@@ -1571,7 +1854,13 @@ $("#cal-all").addEventListener("change", (e) => {
 
 $("#sheet-close").addEventListener("click", closeCalSheet);
 $("#sheet-bg").addEventListener("click", (e) => { if (e.target === $("#sheet-bg")) closeCalSheet(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCalSheet(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeCalSheet();
+  if ((e.key === "Enter" || e.key === " ") && e.target && e.target.matches && e.target.matches("h2[data-toggle]")) {
+    e.preventDefault();
+    toggleCard(e.target.dataset.toggle);
+  }
+});
 
 $$("#map-status-row .chip").forEach((b) => {
   b.addEventListener("click", () => {
@@ -1599,6 +1888,10 @@ $$("#fee-row .chip").forEach((b) => {
   });
 });
 $$("#tabbar button").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+$$("#hero-nav [data-tab]").forEach((b) => b.addEventListener("click", () => {
+  switchTab(b.dataset.tab);
+  try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch(e){}
+}));
 
 const qEl = $("#q");
 qEl.value = state.q || "";
