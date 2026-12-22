@@ -2015,7 +2015,7 @@
   <!-- SEO-INDEX-END -->
 
   <footer class="footer" id="banner-notice">
-    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 <span class="js-data-date">2026-12-23</span> (공식 공고 97건 + 공공데이터 271건 + 지자체·교육청 통합예약 289건 + 평생교육진흥원 52건 + 타 시·도 교육청 통합도서관 52건 · 총 761건)<br/>
+    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 <span class="js-data-date">2026-12-23</span> <span class="js-data-time">오전 8시</span> (공식 공고 97건 + 공공데이터 271건 + 지자체·교육청 통합예약 289건 + 평생교육진흥원 52건 + 타 시·도 교육청 통합도서관 52건 · 총 761건)<br/>
     정보는 기관 공개 시점 기준이며 정확한 접수 여부는 원본 링크에서 확인해 주세요.<br/>
     모든 접수·일정·정원·수강료는 각 운영 기관 공식 페이지 기준이며, 수시로 변동될 수 있습니다.<br/>
     신청·변경·취소 및 정보 오류에 대한 최종 책임은 각 운영 기관에 있습니다.<br/>
@@ -2085,6 +2085,8 @@ const ITEMS = window.__KCA_ITEMS__ || [];
   if (hu) hu.textContent = md;
   const ht = document.getElementById("hero-updated-time");
   if (ht && timeLabel) ht.textContent = timeLabel;
+  const hm = timeLabel ? timeLabel.replace(/\s*기준$/, "") : "";
+  document.querySelectorAll(".js-data-time").forEach((el) => { if (hm) el.textContent = hm; });
   document.querySelectorAll(".js-data-date").forEach((el) => { el.textContent = ds; });
 })();
 
