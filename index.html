@@ -471,9 +471,21 @@
     0%,100%{box-shadow:var(--kca-shadow-base, 0 0 0 0 transparent);}
     50%{box-shadow:0 0 16px 3px var(--kca-glow, rgba(0,168,150,.40)), var(--kca-shadow-base, 0 0 0 0 transparent);}
   }
-  .side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card{
+  .side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card, #district-wrap{
     position:relative;overflow:hidden;animation:kcaGlowPulse 2.4s ease-in-out infinite;
   }
+  /* v21: 지역구 선택 줄(#district-wrap) 강조 — 앰버 배경·테두리 빛맥동+광택 스윕+✨ 스파클 */
+  #district-wrap{
+    background:#FFFBEB;border:1px solid #FCD34D;border-radius:12px;
+    --kca-glow:rgba(245,158,11,.42);--kca-shadow-base:0 2px 8px rgba(17,24,39,.06);
+  }
+  #district-wrap::before{
+    content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;pointer-events:none;z-index:2;
+    background:linear-gradient(110deg, transparent 35%, rgba(255,255,255,.58) 50%, transparent 65%);
+    transform:translateX(-160%) skewX(-12deg);
+    animation:kcaShimSweep 2.6s ease-in-out infinite;
+  }
+  #district-wrap::after{background:linear-gradient(to left,#FFFBEB 0%,rgba(255,251,235,0) 100%);}
   .side-affiliate .sa-card::after, #list .feed-ad::after, #bottom-affiliate-slot .ba-card::after{
     content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:55%;pointer-events:none;z-index:4;
     background:linear-gradient(110deg, transparent 35%, rgba(255,255,255,.58) 50%, transparent 65%);
@@ -498,9 +510,11 @@
   .kca-spark.sp2{bottom:4px;left:5px;font-size:11px;animation-delay:.8s;}
   #bottom-affiliate-slot .kca-spark.sp1,#list .feed-ad .kca-spark.sp1{top:6px;right:8px;}
   #bottom-affiliate-slot .kca-spark.sp2,#list .feed-ad .kca-spark.sp2{bottom:6px;left:8px;}
+  #district-wrap .kca-spark.sp1{top:1px;right:34px;}
+  #district-wrap .kca-spark.sp2{bottom:1px;left:6px;font-size:10px;}
   @media (prefers-reduced-motion: reduce){
-    .side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card{animation:none !important;}
-    .side-affiliate .sa-card::after, #list .feed-ad::after, #bottom-affiliate-slot .ba-card::after{display:none !important;animation:none !important;}
+    .side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card, #district-wrap{animation:none !important;}
+    .side-affiliate .sa-card::after, #list .feed-ad::after, #bottom-affiliate-slot .ba-card::after, #district-wrap::before{display:none !important;animation:none !important;}
     .kca-spark{display:none !important;animation:none !important;}
   }
   .coupang-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#C81E1E;color:#FFFFFF;border:1px solid #B91C1C;font-size:12px;font-weight:800;line-height:1.35;padding:2px 7px;border-radius:5px;letter-spacing:-0.01em;white-space:nowrap;}
@@ -796,6 +810,8 @@
     .rec-section{background:#2A2311;border-color:#F59E0B;box-shadow:none;}
     .rec-title{background:#3A2F12;border-color:#F59E0B;color:#F59E0B;}
     .rec-sub{color:#FCD34D;}
+    #district-wrap{background:#2A2311;border-color:#F59E0B;}
+    #district-wrap::after{background:linear-gradient(to left,#2A2311 0%,rgba(42,35,17,0) 100%);}
     .desc.desc-hook{color:#5EEAD4;}
     #rec-grid .card{border-color:#4A3A16;box-shadow:none;}
   }
@@ -2347,7 +2363,7 @@ function decorateFeedAdSlots(){
 }
 /* v21: 광고 배너(사이드바·중간·하단) 반짝 스파클 ✨ 2개 장식 — 추천 클래스 배지에는 넣지 않음 */
 function decorateSparkles(root){
-  $$("#side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card", root || document).forEach((el) => {
+  $$("#side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card, #district-wrap", root || document).forEach((el) => {
     if (el.querySelector(":scope > .kca-spark")) return;
     ["sp1", "sp2"].forEach((cls) => {
       const s = document.createElement("span");
