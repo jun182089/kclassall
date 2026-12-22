@@ -390,12 +390,10 @@
   .coupang-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#C81E1E;color:#FFFFFF;border:1px solid #B91C1C;font-size:12px;font-weight:800;line-height:1.35;padding:2px 7px;border-radius:5px;letter-spacing:-0.01em;white-space:nowrap;}
   .side-affiliate .sa-name .coupang-badge{font-size:11px;padding:2px 6px;margin-right:5px;vertical-align:1px;}
   .feed-ad .ba-disclosure{margin:4px 0 0;text-align:center;font-size:10.5px;line-height:1.4;color:#9CA3AF;}
-  /* v12: 20·40·60번째 쿠팡 파트너스 캐러셀 슬롯(id 577509) */
-  .feed-ad-coupang{flex-direction:column;padding:12px 12px 10px;}
-  .feed-ad-coupang .coupang-carousel-frame{width:100%;max-width:800px;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-  .feed-ad-coupang .coupang-carousel-frame ins{display:flex !important;align-items:center;justify-content:center;width:100%;max-width:800px;text-decoration:none;}
-  .feed-ad-coupang .coupang-carousel-frame iframe{width:100% !important;max-width:800px;height:150px !important;border:0;border-radius:10px;display:block;margin:0 auto;background:transparent;}
-  .feed-ad-coupang .ba-disclosure{margin:6px 0 0;}
+  /* v14: 8종 통합 슬라이드 — 8번째 항목 쿠팡 파트너스 캐러셀 iframe(id 577509) */
+  .feed-ad .feed-ad-carousel{width:100%;max-width:680px;margin:0 auto;}
+  .feed-ad .feed-ad-carousel iframe{width:100%;max-width:680px;height:140px;border:0;border-radius:10px;display:block;margin:0 auto;background:transparent;}
+  .feed-ad .feed-ad-carousel .ba-disclosure{margin:6px 0 0;text-align:center;font-size:10.5px;line-height:1.4;color:#9CA3AF;}
   /* v12: 배너 수동 좌우 넘기기 — 화살표(‹ ›) + 모바일 스와이프 */
   .bnav{
     position:absolute;top:50%;transform:translateY(-50%);z-index:2;
@@ -1765,7 +1763,7 @@ function cardHtml(it, idPrefix, toggleKey){
       </article>`;
 }
 
-/* ===== v10/v12 중간 제휴 배너(10개 이상일 때 10개 카드마다 1장, 마지막 카드 뒤 제외) · 10·30·50… 7종 10초 회전 / 20·40·60… 쿠팡 캐러셀 ===== */
+/* ===== v14 중간 제휴 배너(10개 이상일 때 10개 카드마다 1장, 마지막 카드 뒤 제외) · 모든 슬롯이 8종 통합 슬라이드(링크프라이스·홀리데이·산타 7종 + 쿠팡 캐러셀 iframe) 10초 회전 ===== */
 const FEED_ADS = [
   { href: "https://click.linkprice.com/click.php?m=myrealtrip&a=A100712796&l=jGwo&u_id=", img: "https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png", alt: "마이리얼트립 제휴 배너" },
   { href: "https://click.linkprice.com/click.php?m=babybjorn&a=A100712796&l=65zU&u_id=", img: "https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png", alt: "Babybjorn 제휴 배너" },
@@ -1773,11 +1771,14 @@ const FEED_ADS = [
   { type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jGGayRNeRo", title: "🎄 출산·유아동 크리스마스 홀리데이 특가", sub: "아이 선물·겨울 육아템 기획전 한눈에 보기", cta: "특가 보기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jGIMM2mLpk", title: "🎁 산타 선물 OPEN", sub: "연말·크리스마스 아이 선물 모음", cta: "보러 가기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { href: "https://click.linkprice.com/click.php?m=tossshop&a=A100712796&l=aQP5&u_id=", img: "https://img.linkprice.com/files/glink/tossshop/20261209/63f9a5f75385e7ea.png", alt: "토스쇼핑 제휴 배너" },
-  { href: "https://click.linkprice.com/click.php?m=ypbooks&a=A100712796&l=ripq&u_id=", img: "https://img.linkprice.com/files/glink/ypbooks/20250206/67a43806d24d0_728x90.png", alt: "인터넷영풍문고 제휴 배너" }
+  { href: "https://click.linkprice.com/click.php?m=ypbooks&a=A100712796&l=ripq&u_id=", img: "https://img.linkprice.com/files/glink/ypbooks/20250206/67a43806d24d0_728x90.png", alt: "인터넷영풍문고 제휴 배너" },
+  { type: "coupang_carousel", src: "https://ads-partners.coupang.com/widgets.html?id=577509&template=carousel&trackingCode=AF7035269&subId=&width=680&height=140&tsource=", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." }
 ];
-let _feedAdSeed = Math.floor(Math.random() * FEED_ADS.length);
 function feedAdInnerHtml(seq){
   const ad = FEED_ADS[((seq % FEED_ADS.length) + FEED_ADS.length) % FEED_ADS.length];
+  if (ad.type === "coupang_carousel") {
+    return '<div class="feed-ad-carousel" aria-label="쿠팡 파트너스 추천 상품"><iframe src="' + ad.src.replace(/&/g, "&amp;") + '" width="680" height="140" loading="lazy" referrerpolicy="unsafe-url" scrolling="no" title="쿠팡 파트너스 추천 상품" style="width:100%;max-width:680px;height:140px;border:0;border-radius:10px;display:block;margin:0 auto;"></iframe><p class="ba-disclosure">' + esc(ad.note) + '</p></div>';
+  }
   if (ad.type === "holiday") {
     const badge = ad.badge ? '<span class="coupang-badge">' + esc(ad.badge) + '</span>' : '';
     const aria = (ad.badge ? ad.badge + ' ' : '') + ad.title;
@@ -1789,54 +1790,10 @@ function feedAdHtml(seq){
   const idx = ((seq % FEED_ADS.length) + FEED_ADS.length) % FEED_ADS.length;
   return '<div class="feed-ad" data-feed-seq="' + idx + '"><div class="feed-ad-inner">' + feedAdInnerHtml(idx) + '</div></div>';
 }
-/* ===== v12: 20·40·60번째 슬롯 — 쿠팡 파트너스 캐러셀(577509) 1개씩 ===== */
-const COUPANG_CAROUSEL = { id: 577509, template: "carousel", trackingCode: "AF7035269", width: "800", height: "150", SubParam: "21436179db" };
-const COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
-function coupangCarouselHtml(){
-  return '<div class="feed-ad feed-ad-coupang" aria-label="쿠팡 파트너스 추천 상품"><div class="coupang-carousel-frame"></div><p class="ba-disclosure">' + esc(COUPANG_DISCLOSURE) + '</p></div>';
-}
-let _coupangGReady = null;
-function ensureCoupangG(){
-  if (window.PartnersCoupang) return Promise.resolve();
-  if (!_coupangGReady){
-    _coupangGReady = new Promise((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = "https://ads-partners.coupang.com/g.js";
-      s.async = true;
-      s.onload = () => resolve();
-      s.onerror = () => { _coupangGReady = null; reject(new Error("coupang g.js load failed")); };
-      document.head.appendChild(s);
-    });
-  }
-  return _coupangGReady;
-}
-function mountFeedCoupangSlot(slot){
-  if (!slot || slot.dataset.loaded === "1") return;
-  const box = slot.querySelector(".coupang-carousel-frame");
-  if (!box) return;
-  slot.dataset.loaded = "1";
-  ensureCoupangG().then(() => {
-    if (!slot.isConnected || !window.PartnersCoupang) return;
-    try {
-      new PartnersCoupang.G(Object.assign({ container: box }, COUPANG_CAROUSEL));
-    } catch(e){ slot.dataset.loaded = "0"; }
-  }).catch(() => { slot.dataset.loaded = "0"; });
-}
-let _feedCoupangObserver = null;
-function mountFeedCoupangSlots(){
-  if (_feedCoupangObserver){ _feedCoupangObserver.disconnect(); _feedCoupangObserver = null; }
-  const slots = $$("#list .feed-ad-coupang");
-  if (!slots.length) return;
-  if (!("IntersectionObserver" in window)){ slots.forEach(mountFeedCoupangSlot); return; }
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      obs.unobserve(en.target);
-      mountFeedCoupangSlot(en.target);
-    });
-  }, { rootMargin: "600px 0px" });
-  _feedCoupangObserver = obs;
-  slots.forEach((s) => obs.observe(s));
+/* v14: 슬롯 번호별 시작 배너 분산 — 20·40·60…번째 카드 뒤 슬롯(slotIdx 1·3·5…)은 쿠팡 캐러셀(idx 7)로 시작, 나머지 슬롯은 7종 배너를 골고루 분산 */
+function feedAdStartSeq(slotIdx){
+  if (slotIdx % 2 === 1) return FEED_ADS.length - 1;
+  return (Math.floor(slotIdx / 2) * 3) % (FEED_ADS.length - 1);
 }
 /* ===== 중간 배너 10초 자동 회전 (각 슬롯 다른 배너로 시작 · 호버 시 해당 슬롯 일시정지 · 비활성 탭 정지 · 수동 넘김 시 타이머 리셋) ===== */
 const FEED_AD_ROTATE_MS = 10000;
@@ -1983,26 +1940,22 @@ function renderList(){
   const list = $("#list");
   const filtered = filteredItems();
   if (!filtered.length) {
-    if (_feedCoupangObserver){ _feedCoupangObserver.disconnect(); _feedCoupangObserver = null; }
     list.innerHTML = '<div class="empty">조건에 맞는 체험이 없어요. 검색어나 필터를 바꿔 보세요.</div>';
     return;
   }
   const withAds = filtered.length >= 10;
-  _feedAdSeed = (_feedAdSeed + 1) % FEED_ADS.length;
   let adSeq = 0;
   let html = "";
   filtered.forEach((it, i) => {
     html += cardHtml(it);
     const pos = i + 1;
     if (withAds && pos % 10 === 0 && pos < filtered.length) {
-      if (pos % 20 === 0) html += coupangCarouselHtml();
-      else html += feedAdHtml(_feedAdSeed + adSeq++);
+      html += feedAdHtml(feedAdStartSeq(adSeq++));
     }
   });
   list.innerHTML = html;
   decorateFeedAdSlots();
   startFeedAdRotation();
-  mountFeedCoupangSlots();
 }
 
 function syncChips(){
