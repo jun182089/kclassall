@@ -104,6 +104,13 @@
   }
   .hero-nav a:hover,.hero-nav button:hover{background:#fff;border-color:#9ED9D0;color:#008B7B;}
   .hero-nav button.active{background:#ECF8F6;color:#008B7B;border-color:#8FD6CC;box-shadow:0 2px 6px rgba(0,139,123,.12);}
+  /* v21: 상단 가이드 버튼 — 파스텔 피치·코랄 강조 + 글씨 1.5배(18px) */
+  .hero-nav a.guide-top-btn{
+    background:#FFF0EB;border:1.5px solid #FFCAB8;color:#C2410C;
+    font-size:18px;font-weight:800;min-height:44px;padding:0 18px;border-radius:999px;
+    letter-spacing:-0.01em;
+  }
+  .hero-nav a.guide-top-btn:hover{background:#FFE3D9;border-color:#FFB199;color:#9A3412;}
   .hero-badges{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 9px;}
   .hero-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;}
   .hero-badge.b1{background:#ECF8F6;color:#008B7B;border:1px solid #CDEDE8;}
@@ -710,6 +717,8 @@
     .chip-scroll::after{background:linear-gradient(to left,#122B28 0%,rgba(18,43,40,0) 100%);}
     .chip-nav{background:rgba(21,46,43,.90);border-color:#2F5D57;color:#5EEAD4;box-shadow:0 2px 6px rgba(0,0,0,.40);}
     .chip-nav:hover{background:#163A35;}
+    .hero-nav a.guide-top-btn{background:#3B231D;border-color:#7A4335;color:#FF9A7F;}
+    .hero-nav a.guide-top-btn:hover{background:#4A2C24;border-color:#9A5543;color:#FFB199;}
     .chip{background:var(--surface);border-color:#2F5D57;color:var(--text);}
     .chip:hover{background:#163A35;border-color:#3E857B;color:var(--accent);}
     .chip.sub2{background:#152E2B;border-color:#2F5D57;color:var(--text);}
@@ -804,7 +813,7 @@
       <nav class="hero-nav" id="hero-nav" aria-label="상단 미니 내비게이션">
         <button type="button" data-tab="list" class="active">강좌 보기</button>
         <button type="button" data-tab="map">지도</button>
-        <a href="/guide/">가이드</a>
+        <a class="guide-top-btn" href="/guide/">가이드</a>
         <a href="/about/">소개</a>
       </nav>
     </div>
