@@ -70,38 +70,35 @@
   body{padding:16px 14px calc(104px + env(safe-area-inset-bottom));}
   .wrap{max-width:1080px;margin:0 auto;}
 
-  /* ===== v2 hero header (warm orange~peach gradient) ===== */
+  /* ===== v3 hero header (bright cream→peach gradient) ===== */
   .hero{
-    position:relative;overflow:hidden;text-align:left;color:#fff;
-    background:linear-gradient(135deg,#FF9A4D 0%,#FF7420 46%,#FFB77E 100%);
-    border:none;border-radius:22px;padding:18px 18px 16px;margin-bottom:14px;
-    box-shadow:0 10px 26px rgba(255,111,15,.22);
+    position:relative;overflow:hidden;text-align:left;color:#1F2937;
+    background:linear-gradient(180deg,#FFFBF7 0%,#FFEFE2 50%,#FFD6B8 100%);
+    border:1px solid #F7DFCC;border-radius:22px;padding:18px 18px 16px;margin-bottom:14px;
+    box-shadow:0 6px 18px rgba(190,120,70,.10);
   }
-  .hero::before{content:"";position:absolute;right:-64px;top:-84px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.16);pointer-events:none;}
-  .hero::after{content:"";position:absolute;left:-46px;bottom:-96px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none;}
   .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;}
   .hero-brand{display:flex;flex-direction:column;gap:1px;min-width:0;}
-  .hero-brand .logo{font-size:23px;font-weight:900;letter-spacing:-0.03em;line-height:1.15;color:#fff;}
-  .hero-brand .tag{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.92);}
+  .hero-brand .logo{font-size:23px;font-weight:900;letter-spacing:-0.03em;line-height:1.15;color:#1F2937;}
+  .hero-brand .tag{font-size:11.5px;font-weight:600;color:#78716C;}
   .hero-nav{display:flex;gap:6px;flex-wrap:wrap;}
   .hero-nav a,.hero-nav button{
     display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:999px;
-    border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.18);color:#fff;
+    border:1px solid rgba(217,91,0,.16);background:rgba(255,255,255,.62);color:#57534E;
     font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap;
+    backdrop-filter:blur(4px);
   }
-  .hero-nav a:hover,.hero-nav button:hover{background:rgba(255,255,255,.32);}
-  .hero-nav button.active{background:#fff;color:#B84300;border-color:#fff;}
+  .hero-nav a:hover,.hero-nav button:hover{background:#fff;border-color:rgba(217,91,0,.3);color:#D95B00;}
+  .hero-nav button.active{background:#fff;color:#D95B00;border-color:#F2C4A2;box-shadow:0 2px 6px rgba(190,120,70,.12);}
   .hero-badges{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 9px;}
   .hero-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;}
-  .hero-badge.b1{background:#FFF3E0;color:#B84300;}
-  .hero-badge.b2{background:#E6F7EE;color:#0B7A4B;}
-  .hero-badge.b3{background:#EEF2FF;color:#3B4FA8;}
-  .hero-h1{position:relative;margin:0 0 4px;font-size:24px;font-weight:900;letter-spacing:-0.03em;line-height:1.28;color:#fff;text-shadow:0 1px 1px rgba(160,60,0,.16);}
-  .hero-sub{position:relative;margin:0;font-size:12.5px;color:rgba(255,255,255,.94);line-height:1.55;}
-  .hero-stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px;}
-  .hero-stat{background:rgba(255,255,255,.95);border-radius:14px;padding:8px 4px 7px;text-align:center;color:#191F28;box-shadow:0 2px 8px rgba(120,50,0,.13);min-width:0;}
-  .hero-stat .lbl{display:block;font-size:10.5px;font-weight:700;color:#5B6472;line-height:1.25;white-space:nowrap;}
-  .hero-stat .num{display:block;margin-top:1px;font-size:19px;font-weight:900;letter-spacing:-0.02em;color:#E8590C;line-height:1.2;white-space:nowrap;}
+  .hero-badge.b1{background:rgba(255,255,255,.7);color:#B45309;border:1px solid #F8DCC8;}
+  .hero-h1{position:relative;margin:0 0 4px;font-size:24px;font-weight:900;letter-spacing:-0.03em;line-height:1.3;color:#1F2937;word-break:keep-all;overflow-wrap:anywhere;}
+  .hero-sub{position:relative;margin:0;font-size:12.5px;color:#57534E;line-height:1.55;word-break:keep-all;}
+  .hero-stats{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px;}
+  .hero-stat{background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:10px 6px 9px;text-align:center;color:#1F2937;box-shadow:0 2px 8px rgba(190,120,70,.10);min-width:0;}
+  .hero-stat .lbl{display:block;font-size:11px;font-weight:700;color:#57534E;line-height:1.25;white-space:nowrap;}
+  .hero-stat .num{display:block;margin-top:1px;font-size:21px;font-weight:900;letter-spacing:-0.02em;color:#D95B00;line-height:1.2;white-space:nowrap;}
   @media (max-width:420px){
     .hero{padding:14px 12px 12px;border-radius:18px;}
     .hero-brand .logo{font-size:21px;}
@@ -111,36 +108,31 @@
     .hero-badge{font-size:11px;padding:3px 9px;}
     .hero-h1{font-size:20px;}
     .hero-sub{font-size:12px;}
-    .hero-stats{gap:6px;}
-    .hero-stat{padding:7px 2px 6px;border-radius:12px;}
-    .hero-stat .num{font-size:17px;}
-    .hero-stat .lbl{font-size:10px;}
+    .hero-stats{gap:8px;}
+    .hero-stat{padding:9px 4px 8px;border-radius:12px;}
+    .hero-stat .num{font-size:19px;}
+    .hero-stat .lbl{font-size:10.5px;}
   }
 
-  .search-wrap{margin-bottom:10px;}
+  .search-wrap{margin-bottom:0;}
   .search{
     width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);
     background:var(--surface);color:var(--text);padding:0 15px;font-size:14px;font-family:inherit;outline:none;
   }
   .search:focus{border-color:var(--accent);}
 
-  /* ===== v2 제휴 배너: 목록 하단 스트립 ===== */
-  .bottom-affiliate-slot{
-    display:block;margin:18px 0 0;padding:14px;
-    border:1px dashed #FFC9A8;border-radius:16px;background:linear-gradient(135deg,#FFF8F3,#FFF2E8);
-  }
-  .bottom-affiliate-slot .ba-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-width:0;}
-  .bottom-affiliate-slot .sb-tag{
-    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 7px;
-    border-radius:6px;background:#FFE8DC;color:#B84300;font-size:10.5px;font-weight:800;letter-spacing:.04em;
-  }
-  .bottom-affiliate-slot .sb-copy{display:flex;flex-direction:column;line-height:1.35;min-width:0;}
-  .bottom-affiliate-slot .sb-copy strong{font-size:12.5px;font-weight:800;color:#7A4A2B;}
-  .bottom-affiliate-slot .sb-copy span{font-size:11px;color:var(--muted);}
+  /* ===== v3 제휴 배너: 초심플 (배너 이미지 1장 + 최소 고지 한 줄) ===== */
+  .bottom-affiliate-slot{display:block;margin:18px 0 0;padding:0;border:none;background:none;}
   .ba-grid{display:grid;grid-template-columns:1fr;gap:10px;}
   .ba-grid > .ba-card{display:none;}
-  .ba-grid > .ba-card.is-picked{display:flex;}
-  .ba-card.coupang-card iframe{max-width:100%;margin:0 auto;}
+  .ba-grid > .ba-card.is-picked{display:block;}
+  .ba-card{min-width:0;}
+  .ba-link{display:block;line-height:0;}
+  .ba-link img{display:block;width:100%;max-width:100%;height:auto;border-radius:10px;border:0;box-shadow:0 1px 4px rgba(17,24,39,.08);}
+  .ba-card.klook .ba-link{display:flex;justify-content:center;}
+  .ba-card.klook .ba-link img{max-width:468px;}
+  .coupang-card iframe{max-width:100%;margin:0 auto;border-radius:10px;display:block;}
+  .ba-disclosure{margin:8px 0 0;text-align:center;font-size:10.5px;line-height:1.4;color:#9CA3AF;}
   details.seo-fold{margin:10px 0 0;border:none;background:transparent;}
   details.seo-fold > summary{
     list-style:none;cursor:pointer;text-align:center;font-size:12px;color:#9CA3AF;padding:6px 10px;
@@ -148,17 +140,6 @@
   details.seo-fold > summary::-webkit-details-marker{display:none;}
   details.seo-fold > summary:hover{color:#6B7280;}
   details.seo-fold[open] > summary{margin-bottom:8px;color:#6B7280;}
-  .ba-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;
-    display:flex;flex-direction:column;gap:6px;min-width:0;
-  }
-  .ba-card.span2{grid-column:1/-1;}
-  .ba-link{display:block;line-height:0;}
-  .ba-link img{display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:0;}
-  .ba-card.klook .ba-link{display:flex;justify-content:center;}
-  .ba-card.klook .ba-link img{max-width:468px;}
-  .ba-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);padding:0 2px;}
-  .ba-cap strong{font-size:11.5px;font-weight:800;color:var(--text);}
 
   /* ===== v2 제휴 배너: PC 넓은 화면 왼쪽 여백 사이드 카드 (1420px 이상에서만 노출, 모바일·태블릿 자동 숨김) ===== */
   .side-affiliate{display:none;}
@@ -349,13 +330,29 @@
     box-shadow:0 -4px 18px rgba(0,0,0,.07);
   }
   .tabbar button{
-    flex:1;min-height:56px;border:none;background:transparent;color:var(--muted);
+    position:relative;flex:1;min-height:56px;border:none;background:transparent;color:var(--muted);
     font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;
   }
   .tabbar button .ico{font-size:20px;line-height:1;}
   .tabbar button.active{color:var(--accent);}
   .tabbar button:active{background:var(--bg);}
+  .tabbar .tab-badge{
+    position:absolute;top:5px;left:50%;margin-left:4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+    background:var(--accent);color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center;box-sizing:border-box;
+  }
+  .tabbar .tab-badge[hidden]{display:none;}
+
+  /* ===== v3 찜한 체험 탭 ===== */
+  .saved-head{margin:2px 2px 10px;}
+  .saved-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;color:var(--text);}
+  .saved-title span{color:var(--accent);font-weight:800;}
+  .saved-sub{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.5;}
+  /* ===== v3 목록 중간 슬림 제휴 배너(8개마다 1장) ===== */
+  .feed-ad{grid-column:1/-1;min-width:0;}
+  .feed-ad a{display:block;line-height:0;}
+  .feed-ad img{display:block;width:100%;height:auto;max-height:72px;object-fit:cover;border-radius:10px;border:0;box-shadow:0 1px 4px rgba(17,24,39,.08);}
+  .feed-ad .ba-disclosure{margin:4px 0 0;text-align:center;font-size:10.5px;line-height:1.4;color:#9CA3AF;}
   @media (min-width:720px){
     .tabbar{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:420px;border:1px solid var(--line);border-radius:18px;padding-bottom:4px;}
   }
@@ -594,15 +591,11 @@
     </div>
     <div class="hero-badges">
       <span class="hero-badge b1">✨ 전국 공공 체험 큐레이션</span>
-      <span class="hero-badge b2">무료·원데이</span>
-      <span class="hero-badge b3">매일 업데이트</span>
     </div>
     <h1 class="hero-h1">전국 무료 체험·겨울방학 특강·원데이 클래스 한눈에</h1>
     <p class="hero-sub">도서관·박물관·청년센터에서 접수 중인 프로그램을 지역·대상·수강료로 빠르게 찾아보세요.</p>
     <div class="hero-stats" aria-label="요약 통계">
       <div class="hero-stat"><span class="lbl">접수 중</span><span class="num" id="cnt-all">358</span></div>
-      <div class="hero-stat"><span class="lbl">무료</span><span class="num" id="cnt-free">180+</span></div>
-      <div class="hero-stat"><span class="lbl">지역</span><span class="num" id="cnt-reg">12곳</span></div>
       <div class="hero-stat"><span class="lbl">업데이트</span><span class="num">12.22</span></div>
     </div>
   </header>
@@ -627,18 +620,18 @@
       <div class="coupang-banner-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
     </div>
 
-    <div class="search-wrap">
-      <input class="search" id="q" type="search" placeholder="기관명·체험명·지역 검색 (예: 박물관, 독서, 라탄, 부산)" />
-    </div>
-
     <div class="filters">
+      <div class="chip-row" id="reg-row" aria-label="지역 필터"></div>
+      <div class="chip-row district-row" id="district-row" aria-label="세부 지역 필터" hidden></div>
+      <div class="search-wrap">
+        <input class="search" id="q" type="search" placeholder="기관명·체험명·지역 검색 (예: 박물관, 독서, 라탄, 부산)" />
+      </div>
       <div class="chip-row" id="cat-row">
         <button class="chip active" data-cat="all">전체</button>
+        <button class="chip" data-cat="soon">마감 임박</button>
         <button class="chip" data-cat="kid">어린이·가족</button>
         <button class="chip" data-cat="adult">성인·청년</button>
-        <button class="chip" data-cat="soon">마감 임박</button>
         <button class="chip" data-cat="closed">마감</button>
-        <button class="chip" data-cat="bm">찜한 체험</button>
         <button class="chip" data-cat="done">신청완료</button>
       </div>
       <div class="chip-row" id="fee-row" aria-label="수강료 필터">
@@ -646,48 +639,36 @@
         <button class="chip" data-fee="free">무료</button>
         <button class="chip" data-fee="paid">유료</button>
       </div>
-      <div class="chip-row" id="reg-row" aria-label="지역 필터"></div>
-      <div class="chip-row district-row" id="district-row" aria-label="세부 지역 필터" hidden></div>
     </div>
 
     <main class="grid" id="list"></main>
 
     <!-- 제휴 배너 전용 자리(강좌 목록 맨 아래): 링크프라이스 검증 배너 3종(마이리얼트립 jGwo · 클룩 0015 · Babybjorn 65zU) -->
     <div class="bottom-affiliate-slot" id="bottom-affiliate-slot" aria-label="제휴 추천 배너">
-      <div class="ba-head">
-        <span class="sb-tag">AD</span>
-        <div class="sb-copy">
-          <strong id="bottom-affiliate-title">전국 체험과 함께 보는 여행·액티비티 추천</strong>
-          <span>이 영역은 제휴마케팅 광고입니다. 링크를 통해 예약·구매하시면 일정액의 커미션을 지급받습니다.</span>
-        </div>
-      </div>
       <div class="ba-grid">
         <div class="ba-card">
           <a class="ba-link" href="https://click.linkprice.com/click.php?m=myrealtrip&amp;a=A100712796&amp;l=jGwo&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="마이리얼트립 제휴 배너">
             <img src="https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png" alt="마이리얼트립 제휴 배너" width="728" height="90" loading="lazy" />
           </a>
           <img src="http://track.linkprice.com/lpshow.php?m_id=myrealtrip&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=jGwo&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
-          <div class="ba-cap"><strong>마이리얼트립</strong><span>여행·액티비티</span></div>
         </div>
         <div class="ba-card">
           <a class="ba-link" href="https://click.linkprice.com/click.php?m=babybjorn&amp;a=A100712796&amp;l=65zU&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="Babybjorn 제휴 배너">
             <img src="https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png" alt="Babybjorn 제휴 배너" width="728" height="90" loading="lazy" />
           </a>
           <img src="http://track.linkprice.com/lpshow.php?m_id=babybjorn&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=65zU&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
-          <div class="ba-cap"><strong>Babybjorn</strong><span>아이와 함께</span></div>
         </div>
         <div class="ba-card klook">
           <a class="ba-link" href="https://click.linkprice.com/click.php?m=klook&amp;a=A100712796&amp;l=0015&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="클룩 제휴 배너">
             <img src="http://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg" alt="클룩 제휴 배너" width="468" height="60" loading="lazy" />
           </a>
           <img src="http://track.linkprice.com/lpshow.php?m_id=klook&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=0015&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
-          <div class="ba-cap"><strong>클룩</strong><span>투어·입장권·액티비티</span></div>
         </div>
         <div class="ba-card coupang-card" data-slot="coupang">
           <div class="coupang-frame" id="bottom-coupang-slot" style="width:100%;display:flex;justify-content:center;overflow:hidden;"></div>
-          <div class="ba-cap"><strong>쿠팡 파트너스</strong><span>준비물·추천 상품</span></div>
         </div>
       </div>
+      <p class="ba-disclosure">이 영역의 링크는 제휴 광고로 일정액의 수수료를 받을 수 있습니다.</p>
     </div>
   </section>
 
@@ -724,6 +705,15 @@
     <div class="cal-grid" id="cal-grid"></div>
     <div class="cal-day-head" id="cal-day-title"></div>
     <div class="grid" id="cal-list"></div>
+  </section>
+
+  <!-- ================= 찜한 체험 탭 ================= -->
+  <section class="view" id="view-saved">
+    <div class="saved-head">
+      <h2 class="saved-title">❤️ 찜한 체험 <span id="saved-count"></span></h2>
+      <p class="saved-sub">찜해 둔 강좌를 모아 두었어요. 카드를 눌러 상세 안내와 신청 링크를 확인해 보세요.</p>
+    </div>
+    <div class="grid" id="saved-list"></div>
   </section>
 
   <div class="hub-links">
@@ -1166,6 +1156,7 @@
   <button type="button" data-tab="list" class="active"><span class="ico">📋</span><span>목록</span></button>
   <button type="button" data-tab="map"><span class="ico">🗺️</span><span>지도</span></button>
   <button type="button" data-tab="cal"><span class="ico">📅</span><span>캘린더</span></button>
+  <button type="button" data-tab="saved"><span class="ico">❤️</span><span>찜</span><span class="tab-badge" id="saved-badge" hidden>0</span></button>
 </nav>
 
 <div class="sheet-bg" id="sheet-bg" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
@@ -1227,13 +1218,14 @@ try {
   if (!state.fee) state.fee = "all";
   if (!state.district) state.district = "all";
 } catch(e){}
+if (state.cat === "bm") state.cat = "all";
 try {
   const t = sessionStorage.getItem("kclassall_tab_v1");
-  if (t === "list" || t === "map" || t === "cal") state.tab = t;
+  if (t === "list" || t === "map" || t === "cal" || t === "saved") state.tab = t;
 } catch(e){}
 try {
   const qt = new URLSearchParams(location.search).get("tab");
-  if (qt === "list" || qt === "map" || qt === "cal") state.tab = qt;
+  if (qt === "list" || qt === "map" || qt === "cal" || qt === "saved") state.tab = qt;
 } catch(e){}
 
 function saveState(){
@@ -1316,16 +1308,9 @@ function applyFilters(){
 function setText(sel, v){ const el = $(sel); if (el) el.textContent = v; }
 function initCounts(){
   const active = ITEMS.filter((x) => x.status !== "closed");
-  const freeCnt = active.filter((x) => x.fee_type === "free").length;
-  const regCnt = new Set(active.map((x) => x.region)).size;
   setText("#cnt-all", active.length);
-  setText("#cnt-free", Math.floor(freeCnt / 10) * 10 + "+");
-  setText("#cnt-reg", regCnt + "곳");
-  setText("#cnt-kid", active.filter((x) => x.cat === "kid").length);
-  setText("#cnt-adult", active.filter((x) => x.cat === "adult").length);
-  setText("#cnt-soon", ITEMS.filter((x) => x.status === "soon").length);
-  setText("#cnt-closed", ITEMS.filter((x) => x.status === "closed").length);
   renderRegionRow();
+  updateSavedBadge();
 }
 
 let _lastBottomBannerIdx = -1;
@@ -1355,30 +1340,6 @@ function rotateBottomBanner(){
 }
 function updateBanner(){
   rotateBottomBanner();
-  const bt = $("#bottom-affiliate-title");
-  if (bt) {
-    let label = "전국 체험과 함께 보는 여행·액티비티 추천";
-    if (state.reg !== "all") label = state.reg + " 나들이와 함께 보는 제휴 추천";
-    else if (state.cat === "kid") label = "겨울방학, 아이와 함께할 여행·액티비티 추천";
-    else if (state.cat === "adult") label = "원데이 클래스와 함께하는 주말 나들이 추천";
-    else if (state.cat === "closed") label = "지난 체험과 함께 보는 다음 나들이 추천";
-    bt.textContent = label;
-  }
-  const t = $("#b-title"), s = $("#b-sub");
-  if (!t || !s) return;
-  if (state.cat === "kid") {
-    t.textContent = "겨울방학 체험 준비물 · 추천 도서 배너 자리";
-    s.textContent = "어린이·가족 탭에 맞는 쿠팡 파트너스 링크 연결 영역";
-  } else if (state.cat === "adult") {
-    t.textContent = "라탄·글라스아트 홈공예 DIY 키트 배너 자리";
-    s.textContent = "성인·청년 원데이 탭에 맞는 쿠팡 파트너스 링크 연결 영역";
-  } else if (state.cat === "closed") {
-    t.textContent = "지난 체험 주제 도서 · 준비물 배너 자리";
-    s.textContent = "마감 탭에 맞는 쿠팡 파트너스 링크 연결 영역";
-  } else {
-    t.textContent = "쿠팡 파트너스 추천 배너 자리";
-    s.textContent = "탭에 맞춰 방학 준비물 · 추천 도서 · 공예 DIY 키트 연결 영역";
-  }
 }
 
 function filteredItems(){
@@ -1506,15 +1467,17 @@ function toggleCard(id){
     if (panel) panel.hidden = !open;
   });
   if (open) {
-    const panel = document.getElementById("detail-" + id);
+    const cards = $$('[data-card="' + id + '"]');
+    const vis = cards.find((c) => c.offsetParent !== null) || cards[0];
+    const panel = vis ? $(".detail-panel", vis) : document.getElementById("detail-" + id);
     if (panel) setTimeout(() => { try { panel.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch(e){} }, 60);
   }
 }
 
-function cardHtml(it){
+function cardHtml(it, idPrefix){
   const saved = isBM(it.id), done = isDone(it.id), closed = it.status === "closed";
   const isOpen = openCards.has(it.id);
-  const detailId = "detail-" + esc(it.id);
+  const detailId = (idPrefix || "") + "detail-" + esc(it.id);
   return `
       <article class="card${closed ? " closed" : ""}${isOpen ? " open" : ""}" data-card="${esc(it.id)}">
         <div class="badges">
@@ -1540,6 +1503,18 @@ function cardHtml(it){
       </article>`;
 }
 
+/* ===== v3 중간 슬림 제휴 배너(8개 이상일 때 8개 카드마다 1장, 마지막 카드 뒤 제외) ===== */
+const FEED_ADS = [
+  { href: "https://click.linkprice.com/click.php?m=myrealtrip&a=A100712796&l=jGwo&u_id=", img: "https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png", alt: "마이리얼트립 제휴 배너" },
+  { href: "https://click.linkprice.com/click.php?m=babybjorn&a=A100712796&l=65zU&u_id=", img: "https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png", alt: "Babybjorn 제휴 배너" },
+  { href: "https://click.linkprice.com/click.php?m=klook&a=A100712796&l=0015&u_id=", img: "http://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg", alt: "클룩 제휴 배너" }
+];
+let _feedAdSeed = Math.floor(Math.random() * FEED_ADS.length);
+function feedAdHtml(seq){
+  const ad = FEED_ADS[seq % FEED_ADS.length];
+  return '<div class="feed-ad"><a href="' + ad.href + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ad.alt) + '"><img src="' + esc(ad.img) + '" alt="' + esc(ad.alt) + '" width="728" height="90" loading="lazy" /></a><p class="ba-disclosure">제휴 광고로 일정액의 수수료를 받을 수 있습니다.</p></div>';
+}
+
 function renderList(){
   const list = $("#list");
   const filtered = filteredItems();
@@ -1547,8 +1522,16 @@ function renderList(){
     list.innerHTML = '<div class="empty">조건에 맞는 체험이 없어요. 검색어나 필터를 바꿔 보세요.</div>';
     return;
   }
-  // 카드 6개마다 반복되던 mid-banner는 제거하고, 제휴 배너는 목록 맨 아래 #bottom-affiliate-slot 1곳에만 둔다.
-  list.innerHTML = filtered.map(cardHtml).join("");
+  const withAds = filtered.length >= 8;
+  _feedAdSeed = (_feedAdSeed + 1) % FEED_ADS.length;
+  let adSeq = 0;
+  let html = "";
+  filtered.forEach((it, i) => {
+    html += cardHtml(it);
+    const pos = i + 1;
+    if (withAds && pos % 8 === 0 && pos < filtered.length) html += feedAdHtml(_feedAdSeed + adSeq++);
+  });
+  list.innerHTML = html;
 }
 
 function syncChips(){
@@ -1572,6 +1555,27 @@ function refreshToggle(id){
     b.setAttribute("aria-pressed", on);
     b.textContent = on ? "✓ 신청완료" : "신청완료";
   });
+}
+
+/* ===================== 찜한 체험 탭 ===================== */
+function savedItems(){ return ITEMS.filter((it) => isBM(it.id)); }
+function updateSavedBadge(){
+  const n = savedItems().length;
+  const b = $("#saved-badge");
+  if (b) { b.textContent = n; b.hidden = n === 0; }
+  const c = $("#saved-count");
+  if (c) c.textContent = n ? "(" + n + ")" : "";
+}
+function renderSaved(){
+  const list = $("#saved-list");
+  if (!list) return;
+  const items = savedItems();
+  updateSavedBadge();
+  if (!items.length) {
+    list.innerHTML = '<div class="empty">아직 찜한 체험이 없어요. 마음에 드는 강좌의 ☆ 찜 버튼을 눌러 담아 보세요!</div>';
+    return;
+  }
+  list.innerHTML = items.map((it) => cardHtml(it, "saved-")).join("");
 }
 
 /* ===================== calendar ===================== */
@@ -1863,6 +1867,8 @@ function switchTab(tab){
     setTimeout(() => { if (map) map.invalidateSize(); }, 350);
   } else if (tab === "cal") {
     renderCalendar();
+  } else if (tab === "saved") {
+    renderSaved();
   } else {
     renderList();
   }
@@ -1877,7 +1883,9 @@ document.addEventListener("click", (e) => {
     const id = bm.dataset.bm;
     setFlag(bmKey(id), !isBM(id));
     refreshToggle(id);
+    updateSavedBadge();
     if (state.tab === "list") renderList();
+    if (state.tab === "saved") renderSaved();
     if (state.tab === "cal") renderCalendar();
     return;
   }
@@ -1887,6 +1895,7 @@ document.addEventListener("click", (e) => {
     setFlag(doneKey(id), !isDone(id));
     refreshToggle(id);
     if (state.tab === "list") renderList();
+    if (state.tab === "saved") renderSaved();
     if (state.tab === "cal") renderCalendar();
     return;
   }
@@ -1974,6 +1983,7 @@ initCounts();
 syncChips();
 renderList();
 renderCalendar();
+renderSaved();
 switchTab(state.tab);
 
 // PWA Service Worker & Install Prompt
