@@ -283,6 +283,8 @@
   .card h2{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-0.015em;line-height:1.38;}
   .org{font-size:12.5px;color:var(--muted);font-weight:600;}
   .desc{font-size:12.8px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  /* v20: 카드 앞면 후킹 태그 줄 — (접수중) (선착순 10명) (잔여석 2명) 강조 */
+  .desc.desc-hook{font-weight:700;color:#0F766E;letter-spacing:-0.01em;}
   .meta-line{font-size:12.5px;color:var(--text);font-weight:600;margin-top:auto;padding-top:4px;}
   .date-line{font-size:12px;color:var(--muted);font-weight:600;}
   .date-line .dseg{white-space:nowrap;}
@@ -691,6 +693,7 @@
     .badge.seat{background:#3A2A10;color:#FBBF24;}
     .rec-section{background:var(--surface);border-color:var(--line);box-shadow:none;}
     .rec-title{color:var(--text);}
+    .desc.desc-hook{color:#5EEAD4;}
     #rec-grid .card{border-color:var(--line);box-shadow:none;}
   }
 
@@ -1991,10 +1994,93 @@ function toggleCard(id){
   }
 }
 
+/* ===== v20: 카드 앞면 후킹 태그 — 원문(status·summary·guide)에서 실제 확인되는 값만 골라 한 줄로 =====
+   예: (접수중) (선착순 10명) (잔여석 2명) → 상세 안내를 열지 않아도 핵심이 바로 보이게 */
+const HOOK_WAIT_RE = /(?:마감|차서|모두\s*차|다\s*차|만원)[^.]{0,40}?대기(?:자)?\s*(?:신청|접수)|대기(?:자)?\s*(?:신청|접수)[^.]{0,20}?(?:받고|접수\s*중|가능)|대기[^.]{0,12}접수\s*중/;
+const HOOK_CHU_RE = /추첨제|추첨\s*(?:접수|모집|선발|선정)|(?:접수|모집)[^.]{0,12}추첨/;
+const HOOK_LIVE_RE = /(?:신청해|신청하여)[^.]{0,20}(?:남아|잔여)/;
+function hookUnit(u){ return (u === "석" || u === "자리") ? "명" : u; }
+function hookCapacity(text){
+  const pats = [
+    /정원\s*(\d+)\s*(명|팀|가족|석|자리)/,
+    /모집\s*(\d+)\s*(명|팀|가족)/,
+    /회차당\s*(\d+)\s*(명|팀|가족)/,
+    /(\d+)\s*(명|팀|가족)\s*(?:가운데|중)/,
+    /선착순\s*(\d+)\s*(명|팀|가족)/
+  ];
+  for (const p of pats){
+    const m = text.match(p);
+    if (m){
+      const n = parseInt(m[1], 10);
+      // 999999·9999는 공공데이터의 무제한 표기 → 정원 정보 없음으로 간주 (추정 금지)
+      if (n > 0 && n < 9999) return { n: String(n), unit: hookUnit(m[2]) };
+    }
+  }
+  return null;
+}
+function hookRemain(text){
+  let m = text.match(/잔여\s*(\d+)\s*(석|명|자리|팀|가족)/);
+  if (m) return { n: m[1], unit: hookUnit(m[2]) };
+  m = text.match(/(\d+)\s*(자리|석|명|팀|가족)\s*(?:가|이)\s*남(?:아|았|음)/);
+  if (m) return { n: m[1], unit: hookUnit(m[2]) };
+  m = text.match(/(\d+)\s*(명|팀|가족)\s*(?:가운데|중)\s*(\d+)\s*(?:명|팀|가족)?\s*(?:이|가)?\s*신청해[^.]{0,12}?남아/);
+  if (m){
+    const left = parseInt(m[1], 10) - parseInt(m[3], 10);
+    if (left > 0) return { n: String(left), unit: hookUnit(m[2]) };
+  }
+  return null;
+}
+function hookRegStart(text){
+  let m = text.match(/접수[^.]{0,20}?(\d{4})[-.](\d{1,2})[-.](\d{1,2})\s*~/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = text.match(/접수[^.]{0,25}?(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = text.match(/접수[^.]{0,25}?(\d{1,2})월\s*(\d{1,2})일/);
+  if (m){
+    const now = new Date();
+    const y = (+m[1] >= now.getMonth() + 1) ? now.getFullYear() : now.getFullYear() + 1;
+    return new Date(y, +m[1] - 1, +m[2]);
+  }
+  return null;
+}
+function hookStatusTag(it, text){
+  if (it.status === "closed") return "마감";
+  if (it.status === "soon"){
+    // 원문에 현재 접수/모집 중이라고 적혀 있으면 그 표현을 따른다
+    if (/현재\s*(?:접수|모집)\s*중|(?:접수|모집)\s*중(?:입니다|이며|이에요|이어요|이고)/.test(text)) return "접수중";
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const sd = hookRegStart(text);
+    if (sd && sd > today) return "접수예정";
+    if (/회차별\s*접수|아직\s*접수\s*전|접수\s*시작\s*전|접수\s*예정|접수\s*전(?:이며|이에요|입니다)|부터\s*(?:시작|온라인|선착순)/.test(text)) return "접수예정";
+    return "마감임박";
+  }
+  return "접수중";
+}
+function buildCardHook(it){
+  const firstPara = esc(paraList((it && (it.guide || it.summary)) || "")[0] || "");
+  if (!it) return { html: firstPara, strong: false };
+  const text = [it.summary || "", it.guide || "", it.title || ""].join(" ");
+  const status = hookStatusTag(it, text);
+  const cap = hookCapacity(text);
+  const rem = hookRemain(text);
+  const wait = HOOK_WAIT_RE.test(text);
+  if (!cap && !rem && !wait) return { html: firstPara, strong: false }; // 정원·잔여석 정보가 없으면 기존 첫 문단 그대로
+  const tags = ["(" + status + ")"];
+  if (cap){
+    const kind = HOOK_CHU_RE.test(text) ? "추첨" : ((text.indexOf("선착순") >= 0 || HOOK_LIVE_RE.test(text)) ? "선착순" : "정원");
+    tags.push("(" + kind + " " + cap.n + cap.unit + ")");
+  }
+  if (rem) tags.push("(잔여석 " + rem.n + rem.unit + ")");
+  else if (wait) tags.push("(대기 접수)");
+  return { html: tags.join(" "), strong: true };
+}
+
 function cardHtml(it, idPrefix, toggleKey){
   const key = toggleKey || it.id;
   const saved = isBM(it.id), done = isDone(it.id), closed = it.status === "closed";
   const isOpen = openCards.has(key);
+  const hook = buildCardHook(it);
   const detailId = (idPrefix || "") + "detail-" + esc(it.id);
   return `
       <article class="card${closed ? " closed" : ""}${isOpen ? " open" : ""}" data-card="${esc(key)}">
@@ -2010,7 +2096,7 @@ function cardHtml(it, idPrefix, toggleKey){
         </div>
         <div class="org">${esc(it.org)}</div>
         <h2 class="card-title" data-toggle="${esc(key)}" role="button" tabindex="0" aria-expanded="${isOpen}" aria-controls="${detailId}">${esc(it.title)}</h2>
-        <div class="desc">${esc(paraList(it.guide || it.summary)[0] || "")}</div>
+        <div class="desc${hook.strong ? " desc-hook" : ""}">${hook.html}</div>
         <div class="meta-line">비용: ${esc(it.fee)}</div>
         <div class="date-line">${dateCardHtml(it)}</div>
         ${srcLine(it)}
