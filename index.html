@@ -120,6 +120,7 @@
   .hero-stat{background:#FFFFFF;border:1px solid #D6EFEB;border-radius:14px;padding:10px 6px 9px;text-align:center;color:#1F2937;box-shadow:0 2px 8px rgba(0,139,123,.07);min-width:0;}
   .hero-stat .lbl{display:block;font-size:11px;font-weight:700;color:#64748B;line-height:1.25;white-space:nowrap;}
   .hero-stat .num{display:block;margin-top:1px;font-size:21px;font-weight:900;letter-spacing:-0.02em;color:#00A896;line-height:1.2;white-space:nowrap;}
+  .hero-stat .sub{display:block;margin-top:1px;font-size:10px;font-weight:600;color:#64748B;line-height:1.2;white-space:nowrap;}
   @media (max-width:420px){
     .hero{padding:14px 12px 12px;border-radius:18px;}
     .hero-brand .tag{font-size:11px;}
@@ -1005,7 +1006,7 @@
     <p class="hero-sub">도서관·박물관·청년센터에서 접수 중인 프로그램을 지역·대상·수강료로 빠르게 찾아보세요.</p>
     <div class="hero-stats" aria-label="요약 통계">
       <div class="hero-stat"><span class="lbl">접수 중</span><span class="num" id="cnt-all">751</span></div>
-      <div class="hero-stat"><span class="lbl">업데이트</span><span class="num" id="hero-updated">12.23</span></div>
+      <div class="hero-stat"><span class="lbl">업데이트</span><span class="num" id="hero-updated">12.23</span><span class="sub" id="hero-updated-time">오전 8시 기준</span></div>
     </div>
     <div class="hero-soon-row">
       <p class="hero-soon">📱 어플/앱 출시 예정</p>
@@ -2061,13 +2062,29 @@
 <script src="data-11.js"></script>
 <script>
 const ITEMS = window.__KCA_ITEMS__ || [];
-/* v27: 데이터 기준일 표시 — data-meta.js의 data_date(YYYY-MM-DD)를 헤더(MM.DD)·푸터(YYYY-MM-DD)에 반영 */
+/* v27: 데이터 기준일·시각 표시 — data-meta.js의 updated_at/data_date를 헤더(12.23 · 오전 8시 기준)·푸터(2026-12-23)에 반영 */
 (function syncDataDate(){
   const meta = window.__KCA_DATA_META__ || {};
-  const ds = /^\d{4}-\d{2}-\d{2}$/.test(meta.data_date || "") ? meta.data_date : "2026-12-23";
+  const up = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(meta.updated_at || "") ? meta.updated_at : "";
+  let ds = up ? up.slice(0, 10) : "";
+  let timeLabel = "";
+  if (up) {
+    const d = new Date(up);
+    if (!isNaN(d.getTime())) {
+      try {
+        const parts = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "numeric", hour12: true }).formatToParts(d);
+        const ap = (parts.find((p) => p.type === "dayPeriod") || {}).value || "";
+        const hh = (parts.find((p) => p.type === "hour") || {}).value || "";
+        if (hh) timeLabel = (ap ? ap + " " : "") + hh + "시 기준";
+      } catch(e){}
+    }
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) ds = /^\d{4}-\d{2}-\d{2}$/.test(meta.data_date || "") ? meta.data_date : "2026-12-23";
   const md = ds.slice(5, 7) + "." + ds.slice(8, 10);
   const hu = document.getElementById("hero-updated");
   if (hu) hu.textContent = md;
+  const ht = document.getElementById("hero-updated-time");
+  if (ht && timeLabel) ht.textContent = timeLabel;
   document.querySelectorAll(".js-data-date").forEach((el) => { el.textContent = ds; });
 })();
 
