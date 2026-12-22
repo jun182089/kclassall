@@ -18,6 +18,14 @@
 <link rel="icon" type="image/png" href="/icon-192.png" />
 <link rel="shortcut icon" type="image/png" href="/icon-192.png" />
 <meta name="theme-color" content="#FF6F0F" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BTGXXQRV7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BTGXXQRV7X');
+</script>
 <style>
   :root{--bg:#F6F7F9;--surface:#fff;--text:#191F28;--muted:#5B6472;--line:#E5E8EB;--accent:#FF6F0F;--accent-soft:#FFF2E8;--green:#059669;--green-soft:#ECFDF5;--blue:#2563EB;--blue-soft:#EFF6FF;--red:#DC2626;--red-soft:#FEF2F2;}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -64,6 +72,11 @@
   details.closed-box ul.courses{margin-top:10px;}
   details.closed-box li.course{background:var(--bg);}
   details.closed-box a.c-title{color:var(--muted);}
+  .affiliate-slot{display:flex;align-items:center;gap:10px;min-height:48px;margin:16px 0 0;padding:8px 14px;border:1px dashed #FFC9A8;border-radius:14px;background:linear-gradient(135deg,#FFF8F3,#FFF2E8);}
+  .affiliate-slot .sb-tag{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 7px;border-radius:6px;background:#FFE8DC;color:#B84300;font-size:10.5px;font-weight:800;letter-spacing:.04em;}
+  .affiliate-slot .sb-copy{display:flex;flex-direction:column;line-height:1.3;min-width:0;}
+  .affiliate-slot .sb-copy strong{font-size:12.5px;font-weight:700;color:#7A4A2B;}
+  .affiliate-slot .sb-copy span{font-size:11px;color:var(--muted);}
   .link-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;}
   .link-box h3{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--muted);}
   .seo-links{display:flex;flex-wrap:wrap;gap:6px;}
@@ -1971,6 +1984,15 @@
       </li>
     </ul>
   </details>
+
+  <div class="affiliate-slot" id="bottom-affiliate-slot" aria-label="제휴 추천 배너 자리">
+    <span class="sb-tag">AD</span>
+    <div class="sb-copy">
+      <strong>제휴 추천 배너 준비 중</strong>
+      <span>링크프라이스 제휴 상품이 연결되면 이 자리에 바로 표시돼요</span>
+    </div>
+  </div>
+
 
   <div class="link-box">
     <h3>이 지역의 구·군별 페이지</h3>
