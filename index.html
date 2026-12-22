@@ -216,12 +216,21 @@
     background:#E8F4F2;border:1.5px solid #B8DDD7;
     box-shadow:0 4px 14px rgba(0,139,123,.10);
   }
-  .chip-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;min-width:0;scrollbar-width:none;}
+  /* v20: 가로 스크롤 + 오른쪽 페이드 힌트("옆으로 넘기면 더 있어요") */
+  .chip-scroll{position:relative;min-width:0;max-width:100%;}
+  .chip-scroll[hidden]{display:none;}
+  .chip-scroll::after{
+    content:"";position:absolute;top:0;right:0;bottom:2px;width:30px;pointer-events:none;z-index:1;
+    background:linear-gradient(to left,#E8F4F2 0%,rgba(232,244,242,0) 100%);
+    opacity:0;transition:opacity .2s ease;
+  }
+  .chip-scroll.has-overflow::after{opacity:1;}
+  .chip-row{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:2px;min-width:0;scrollbar-width:none;}
   .chip-row::-webkit-scrollbar{display:none;}
   .chip{
-    flex:0 0 auto;min-height:38px;padding:0 16px;border-radius:999px;
+    flex:0 0 auto;min-height:36px;padding:0 13px;border-radius:999px;white-space:nowrap;
     border:1.5px solid #9FCBC4;background:#FFFFFF;color:#1E293B;
-    font-size:14px;font-weight:700;letter-spacing:-0.01em;cursor:pointer;font-family:inherit;
+    font-size:13px;font-weight:700;letter-spacing:-0.01em;cursor:pointer;font-family:inherit;
     box-shadow:0 1px 2px rgba(17,24,39,.05);
     transition:transform .12s ease,background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
   }
@@ -233,7 +242,7 @@
   #district-row[hidden]{display:none;}
   #district-row::-webkit-scrollbar{display:none;}
   .chip.sub2{
-    min-height:36px;padding:0 14px;font-size:13.5px;font-weight:700;
+    min-height:34px;padding:0 11px;font-size:12.5px;font-weight:700;
     background:#FFFFFF;border:1.5px solid #B8DDD7;color:#1E293B;
     box-shadow:0 1px 2px rgba(17,24,39,.05);
     transition:transform .12s ease,background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
@@ -672,6 +681,7 @@
   @media (prefers-color-scheme: dark){
     .chip.active,.chip.sub.active,.chip.sub2.active{color:#06211E;}
     .filters{background:#122B28;border-color:#26504A;box-shadow:none;}
+    .chip-scroll::after{background:linear-gradient(to left,#122B28 0%,rgba(18,43,40,0) 100%);}
     .chip{background:var(--surface);border-color:#2F5D57;color:var(--text);}
     .chip:hover{background:#163A35;border-color:#3E857B;color:var(--accent);}
     .chip.sub2{background:#152E2B;border-color:#2F5D57;color:var(--text);}
@@ -789,20 +799,21 @@
     <a class="guide-slim-btn" href="/guide/">📚 무료 체험·특강 신청 가이드 5편 보기</a>
 
     <div class="filters">
-      <div class="chip-row" id="reg-row" aria-label="지역 필터"></div>
-      <div class="chip-row district-row" id="district-row" aria-label="세부 지역 필터" hidden></div>
-      <div class="chip-row" id="fee-row" aria-label="수강료 필터">
+      <div class="chip-scroll"><div class="chip-row" id="reg-row" aria-label="지역 필터"></div></div>
+      <div class="chip-scroll" id="district-wrap"><div class="chip-row district-row" id="district-row" aria-label="세부 지역 필터" hidden></div></div>
+      <div class="chip-scroll"><div class="chip-row" id="fee-row" aria-label="수강료 필터">
         <button class="chip" data-fee="all">전체</button>
-        <button class="chip" data-fee="free">무료</button>
-        <button class="chip" data-fee="paid">유료</button>
-      </div>
-      <div class="chip-row" id="cat-row">
+        <button class="chip" data-fee="free">🆓 무료</button>
+        <button class="chip" data-fee="paid">💳 유료</button>
+      </div></div>
+      <div class="chip-scroll"><div class="chip-row" id="cat-row">
         <button class="chip active" data-cat="all">전체</button>
-        <button class="chip" data-cat="kid">어린이·가족</button>
-        <button class="chip" data-cat="adult">성인</button>
-        <button class="chip" data-cat="youth">청년</button>
-        <button class="chip" data-cat="closed">마감</button>
-      </div>
+        <button class="chip" data-cat="kid">👨‍👩‍👧 어린이·가족</button>
+        <button class="chip" data-cat="vacation">🎒 방학특강<span class="chip-cnt" id="vac-cnt"></span></button>
+        <button class="chip" data-cat="adult">🧑 성인</button>
+        <button class="chip" data-cat="youth">🌱 청년</button>
+        <button class="chip" data-cat="closed">🔒 마감</button>
+      </div></div>
       <div class="search-wrap">
         <input class="search" id="q" type="search" placeholder="기관명·체험명·지역 검색 (예: 박물관, 독서, 라탄, 부산)" />
       </div>
@@ -1409,7 +1420,7 @@ function dateLine(it){
 
 /* ===== v15: 필터 다중 선택 + 재클릭 해제(토글) — state.cats / state.regions / state.districts 배열 ===== */
 let state = { cats: [], regions: [], districts: [], fee: "all", q: "", tab: "list" };
-const CAT_MULTI = ["kid", "adult", "youth"];
+const CAT_MULTI = ["kid", "adult", "youth", "vacation"];
 const CAT_SPECIAL = ["closed"]; // 마감은 단독 모드 토글 (신청완료는 v17 찜·신청 탭으로 통합)
 /* 이전 버전(state.region·state.reg·state.district·state.cat 단일값) 저장본도 안전하게 배열 상태로 마이그레이션 */
 function normalizeFilterState(src){
@@ -1460,12 +1471,19 @@ function isYouth(it){
   return YOUTH_RE.test([it.org, it.title, it.summary, it.guide].join(" "));
 }
 function isClosedOnly(){ return state.cats.length === 1 && state.cats[0] === "closed"; }
+/* v20: 🎒 방학특강 — 제목·요약·안내·대상에 방학 키워드 포함 시 매칭 (621건 원본 데이터는 그대로) */
+const VACATION_RE = /방학|겨울방학|여름방학|봄방학|방학특강|방학학교/;
+function isVacationCourse(it){
+  if (!it) return false;
+  return VACATION_RE.test([it.title, it.summary, it.guide, it.target].join(" "));
+}
 function matchCat(it){
   if (!state.cats.length) return true;
   const c = state.cats[0];
   if (c === "closed") return it.status === "closed";
   for (const k of state.cats){
     if (k === "kid" && it.cat === "kid") return true;
+    if (k === "vacation" && isVacationCourse(it)) return true;
     if (k === "adult" && it.cat === "adult" && !isYouth(it)) return true;
     if (k === "youth" && isYouth(it)) return true;
   }
@@ -1502,7 +1520,9 @@ function renderDistrictRow(){
   if (!state.regions.length) {
     state.districts = [];
     row.hidden = true;
+    if (row.parentElement && row.parentElement.id === "district-wrap") row.parentElement.hidden = true;
     row.innerHTML = "";
+    updateChipFades();
     return;
   }
   const base = ITEMS.filter((it) => (isClosedOnly() || it.status !== "closed") && matchNonPlace(it) && state.regions.indexOf(it.region) >= 0);
@@ -1515,6 +1535,7 @@ function renderDistrictRow(){
   state.districts.forEach((k) => { if (!(k in cnt)) cnt[k] = 0; });
   const ds = Object.keys(cnt).sort((a, b) => (cnt[b] - cnt[a]) || a.localeCompare(b, "ko"));
   row.hidden = false;
+  if (row.parentElement && row.parentElement.id === "district-wrap") row.parentElement.hidden = false;
   row.innerHTML = [`<button class="chip sub2 ${state.districts.length ? "" : "active"}" data-district="all">전체 (${base.length})</button>`]
     .concat(ds.map((k) => `<button class="chip sub2 ${state.districts.indexOf(k) >= 0 ? "active" : ""}" data-district="${esc(k)}">${esc(k)} (${cnt[k]})</button>`))
     .join("");
@@ -1532,6 +1553,7 @@ function renderDistrictRow(){
       applyFilters();
     });
   });
+  updateChipFades();
 }
 
 function renderRegionRow(){
@@ -1566,6 +1588,7 @@ function applyFilters(){
   renderRegionRow();
   syncChips();
   renderList();
+  updateChipFades();
   if (mapInited) renderMapMarkers();
 }
 
@@ -1573,8 +1596,23 @@ function setText(sel, v){ const el = $(sel); if (el) el.textContent = v; }
 function initCounts(){
   const active = ITEMS.filter((x) => x.status !== "closed");
   setText("#cnt-all", active.length);
+  /* v20: 방학특강 칩에 실제 매칭 건수 표시 */
+  const vacCnt = $("#vac-cnt");
+  if (vacCnt) vacCnt.textContent = " (" + ITEMS.filter(isVacationCourse).length + ")";
   renderRegionRow();
   updateSavedBadge();
+  updateChipFades();
+}
+
+/* v20: 필터 칩 가로 스크롤 — 오른쪽에 더 넘길 내용이 있을 때만 페이드 표시 (끝까지 넘기면 사라짐) */
+function updateChipFades(){
+  $$(".chip-scroll").forEach((wrap) => {
+    const row = wrap.querySelector(".chip-row");
+    if (!row || row.hidden || wrap.hidden || !row.clientWidth) { wrap.classList.remove("has-overflow"); return; }
+    const more = row.scrollWidth - row.clientWidth > 2;
+    const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+    wrap.classList.toggle("has-overflow", more && !atEnd);
+  });
 }
 
 let _lastBottomBannerIdx = -1;
@@ -2592,8 +2630,15 @@ function switchTab(tab){
     renderSaved();
   } else {
     renderList();
+    updateChipFades();
   }
 }
+
+$$(".chip-scroll").forEach((wrap) => {
+  const row = wrap.querySelector(".chip-row");
+  if (row) row.addEventListener("scroll", updateChipFades, { passive: true });
+});
+window.addEventListener("resize", updateChipFades);
 
 /* ===== v13: /class/{id}/ 공유(링크 복사) · 토스트 ===== */
 let kcaToastTimer = null;
