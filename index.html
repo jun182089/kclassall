@@ -1763,7 +1763,7 @@ function cardHtml(it, idPrefix, toggleKey){
       </article>`;
 }
 
-/* ===== v14 중간 제휴 배너(10개 이상일 때 10개 카드마다 1장, 마지막 카드 뒤 제외) · 모든 슬롯이 8종 통합 슬라이드(링크프라이스·홀리데이·산타 7종 + 쿠팡 캐러셀 iframe) 10초 회전 ===== */
+/* ===== v14 중간 제휴 배너(20개 이상일 때 20개 카드마다 1장, 마지막 카드 뒤 제외) · 모든 슬롯이 8종 통합 슬라이드(링크프라이스·홀리데이·산타 7종 + 쿠팡 캐러셀 iframe) 10초 회전 ===== */
 const FEED_ADS = [
   { href: "https://click.linkprice.com/click.php?m=myrealtrip&a=A100712796&l=jGwo&u_id=", img: "https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png", alt: "마이리얼트립 제휴 배너" },
   { href: "https://click.linkprice.com/click.php?m=babybjorn&a=A100712796&l=65zU&u_id=", img: "https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png", alt: "Babybjorn 제휴 배너" },
@@ -1790,9 +1790,9 @@ function feedAdHtml(seq){
   const idx = ((seq % FEED_ADS.length) + FEED_ADS.length) % FEED_ADS.length;
   return '<div class="feed-ad" data-feed-seq="' + idx + '"><div class="feed-ad-inner">' + feedAdInnerHtml(idx) + '</div></div>';
 }
-/* v14: 슬롯 번호별 시작 배너 분산 — 8종을 3칸 간격으로 순환해 이웃 슬롯이 겹치지 않게 골고루 배치, 20·40·60번째 카드 뒤 슬롯(slotIdx 1·3·5)은 쿠팡 캐러셀(idx 7)로 시작 */
+/* v14: 슬롯 번호별 시작 배너 분산 — 8종을 3칸 간격으로 순환해 이웃 슬롯이 겹치지 않게 골고루 배치, 첫 번째 슬롯(20번째 카드 뒤, slotIdx 0)은 쿠팡 캐러셀(idx 7)로 시작 */
 function feedAdStartSeq(slotIdx){
-  if (slotIdx === 1 || slotIdx === 3) return FEED_ADS.length - 1;
+  if (slotIdx === 0) return FEED_ADS.length - 1;
   return (slotIdx * 3) % FEED_ADS.length;
 }
 /* ===== 중간 배너 10초 자동 회전 (각 슬롯 다른 배너로 시작 · 호버 시 해당 슬롯 일시정지 · 비활성 탭 정지 · 수동 넘김 시 타이머 리셋) ===== */
@@ -1943,13 +1943,13 @@ function renderList(){
     list.innerHTML = '<div class="empty">조건에 맞는 체험이 없어요. 검색어나 필터를 바꿔 보세요.</div>';
     return;
   }
-  const withAds = filtered.length >= 10;
+  const withAds = filtered.length >= 20;
   let adSeq = 0;
   let html = "";
   filtered.forEach((it, i) => {
     html += cardHtml(it);
     const pos = i + 1;
-    if (withAds && pos % 10 === 0 && pos < filtered.length) {
+    if (withAds && pos % 20 === 0 && pos < filtered.length) {
       html += feedAdHtml(feedAdStartSeq(adSeq++));
     }
   });
