@@ -91,7 +91,7 @@
   }
   .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;}
   .hero-brand{display:flex;flex-direction:column;gap:1px;min-width:0;}
-  .hero-brand .logo{font-size:23px;font-weight:900;letter-spacing:-0.03em;line-height:1.15;color:#1F2937;white-space:nowrap;}
+  .hero-brand .logo{font-size:clamp(36px, 8.5vw, 54px);font-weight:900;letter-spacing:-0.04em;line-height:1.05;color:#1F2937;white-space:nowrap;}
   .hero-brand .logo .lg-k{color:#00A896;font-weight:900;display:inline-block;transform:skewX(-7deg);margin-right:2px;letter-spacing:-0.05em;}
   .hero-brand .logo .lg-o{color:#FF6B4A;}
   .hero-brand .tag{font-size:11.5px;font-weight:600;color:#64748B;letter-spacing:0.01em;}
@@ -107,7 +107,7 @@
   .hero-badges{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 9px;}
   .hero-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;}
   .hero-badge.b1{background:#ECF8F6;color:#008B7B;border:1px solid #CDEDE8;}
-  .hero-h1{position:relative;margin:0 0 4px;font-size:24px;font-weight:900;letter-spacing:-0.03em;line-height:1.3;color:#1F2937;word-break:keep-all;overflow-wrap:anywhere;}
+  .hero-h1{position:relative;margin:0 0 4px;font-size:15.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.45;color:#1F2937;word-break:keep-all;overflow-wrap:anywhere;}
   .hero-sub{position:relative;margin:0;font-size:12.5px;color:#64748B;line-height:1.55;word-break:keep-all;}
   .hero-stats{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px;}
   .hero-stat{background:#FFFFFF;border:1px solid #D6EFEB;border-radius:14px;padding:10px 6px 9px;text-align:center;color:#1F2937;box-shadow:0 2px 8px rgba(0,139,123,.07);min-width:0;}
@@ -115,12 +115,11 @@
   .hero-stat .num{display:block;margin-top:1px;font-size:21px;font-weight:900;letter-spacing:-0.02em;color:#00A896;line-height:1.2;white-space:nowrap;}
   @media (max-width:420px){
     .hero{padding:14px 12px 12px;border-radius:18px;}
-    .hero-brand .logo{font-size:21px;}
     .hero-brand .tag{font-size:11px;}
     .hero-nav a,.hero-nav button{min-height:32px;padding:0 10px;font-size:12px;}
     .hero-badges{margin:10px 0 8px;}
     .hero-badge{font-size:11px;padding:3px 9px;}
-    .hero-h1{font-size:20px;}
+    .hero-h1{font-size:14px;}
     .hero-sub{font-size:12px;}
     .hero-stats{gap:8px;}
     .hero-stat{padding:9px 4px 8px;border-radius:12px;}
@@ -225,8 +224,33 @@
     opacity:0;transition:opacity .2s ease;
   }
   .chip-scroll.has-overflow::after{opacity:1;}
-  .chip-row{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:2px;min-width:0;scrollbar-width:none;}
+  /* v21: PC 필터 가로 스크롤 — 좌우 ‹ › 원형 화살표 버튼 + 드래그 커서 */
+  .chip-nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:28px;height:28px;padding:0 0 2px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.88);color:#006B5E;
+    border:1px solid #BFE6E0;box-shadow:0 2px 6px rgba(0,107,94,.20);
+    font-family:inherit;font-size:20px;font-weight:800;line-height:1;
+    cursor:pointer;z-index:3;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .18s ease,background .15s ease,transform .12s ease;
+  }
+  .chip-nav.prev{left:2px;}
+  .chip-nav.next{right:2px;}
+  .chip-nav:hover{background:#E4F6F3;}
+  .chip-nav:active{transform:translateY(-50%) scale(.94);}
+  .chip-nav:focus-visible{outline:2px solid #00A896;outline-offset:1px;}
+  .chip-scroll.can-left > .chip-nav.prev,
+  .chip-scroll.can-right > .chip-nav.next{opacity:1;visibility:visible;pointer-events:auto;}
+  /* v21: 끝까지 스크롤했을 때 맨 끝 칩(충북·제주 등)이 화살표·페이드에 가리지 않도록 좌우 여백 */
+  .chip-row{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:0 44px 2px 8px;min-width:0;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;}
+  .chip-row.is-dragging,.chip-row.is-dragging .chip{cursor:grabbing;}
   .chip-row::-webkit-scrollbar{display:none;}
+  @media (hover:none) and (pointer:coarse) and (max-width:760px){
+    .chip-nav{display:none;}
+    .chip-row,#district-row{padding-right:12px;}
+  }
   .chip{
     flex:0 0 auto;min-height:36px;padding:0 13px;border-radius:999px;white-space:nowrap;
     border:1.5px solid #9FCBC4;background:#FFFFFF;color:#1E293B;
@@ -238,7 +262,7 @@
   .chip:active{transform:scale(0.97);}
   .chip.active{background:#00A896;color:#FFFFFF;border-color:#00A896;font-weight:800;box-shadow:0 2px 8px rgba(0,168,150,.28);}
   .chip.sub.active{background:#00A896;color:#FFFFFF;border-color:#00A896;font-weight:800;box-shadow:0 2px 8px rgba(0,168,150,.28);}
-  #district-row{display:flex;gap:7px;overflow-x:auto;padding:3px 0 3px 10px;border-left:3px solid #00A896;min-width:0;scrollbar-width:none;}
+  #district-row{display:flex;gap:7px;overflow-x:auto;padding:3px 44px 3px 10px;border-left:3px solid #00A896;min-width:0;scrollbar-width:none;}
   #district-row[hidden]{display:none;}
   #district-row::-webkit-scrollbar{display:none;}
   .chip.sub2{
@@ -684,6 +708,8 @@
     .chip.active,.chip.sub.active,.chip.sub2.active{color:#06211E;}
     .filters{background:#122B28;border-color:#26504A;box-shadow:none;}
     .chip-scroll::after{background:linear-gradient(to left,#122B28 0%,rgba(18,43,40,0) 100%);}
+    .chip-nav{background:rgba(21,46,43,.90);border-color:#2F5D57;color:#5EEAD4;box-shadow:0 2px 6px rgba(0,0,0,.40);}
+    .chip-nav:hover{background:#163A35;}
     .chip{background:var(--surface);border-color:#2F5D57;color:var(--text);}
     .chip:hover{background:#163A35;border-color:#3E857B;color:var(--accent);}
     .chip.sub2{background:#152E2B;border-color:#2F5D57;color:var(--text);}
@@ -802,21 +828,21 @@
     <a class="guide-slim-btn" href="/guide/">📚 무료 체험·특강 신청 가이드 5편 보기</a>
 
     <div class="filters">
-      <div class="chip-scroll"><div class="chip-row" id="reg-row" aria-label="지역 필터"></div></div>
-      <div class="chip-scroll" id="district-wrap"><div class="chip-row district-row" id="district-row" aria-label="세부 지역 필터" hidden></div></div>
-      <div class="chip-scroll"><div class="chip-row" id="fee-row" aria-label="수강료 필터">
+      <div class="chip-scroll"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row" id="reg-row" aria-label="지역 필터"></div><button type="button" class="chip-nav next" aria-label="오른쪽으로 스크롤">›</button></div>
+      <div class="chip-scroll" id="district-wrap"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row district-row" id="district-row" aria-label="세부 지역 필터" hidden></div><button type="button" class="chip-nav next" aria-label="오른쪽으로 스크롤">›</button></div>
+      <div class="chip-scroll"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row" id="fee-row" aria-label="수강료 필터">
         <button class="chip" data-fee="all">전체</button>
         <button class="chip" data-fee="free">🆓 무료</button>
         <button class="chip" data-fee="paid">💳 유료</button>
-      </div></div>
-      <div class="chip-scroll"><div class="chip-row" id="cat-row">
+      </div><button type="button" class="chip-nav next" aria-label="오른쪽으로 스크롤">›</button></div>
+      <div class="chip-scroll"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row" id="cat-row">
         <button class="chip active" data-cat="all">전체</button>
         <button class="chip" data-cat="kid">👨‍👩‍👧 어린이·가족</button>
         <button class="chip" data-cat="vacation">🎒 방학특강<span class="chip-cnt" id="vac-cnt"></span></button>
         <button class="chip" data-cat="adult">🧑 성인</button>
         <button class="chip" data-cat="youth">🌱 청년</button>
         <button class="chip" data-cat="closed">🔒 마감</button>
-      </div></div>
+      </div><button type="button" class="chip-nav next" aria-label="오른쪽으로 스크롤">›</button></div>
       <div class="search-wrap">
         <input class="search" id="q" type="search" placeholder="기관명·체험명·지역 검색 (예: 박물관, 독서, 라탄, 부산)" />
       </div>
@@ -1607,14 +1633,20 @@ function initCounts(){
   updateChipFades();
 }
 
-/* v20: 필터 칩 가로 스크롤 — 오른쪽에 더 넘길 내용이 있을 때만 페이드 표시 (끝까지 넘기면 사라짐) */
+/* v20/v21: 필터 칩 가로 스크롤 — 오른쪽 페이드 + 좌우 ‹ › 화살표 자동 표시/숨김 */
 function updateChipFades(){
   $$(".chip-scroll").forEach((wrap) => {
     const row = wrap.querySelector(".chip-row");
-    if (!row || row.hidden || wrap.hidden || !row.clientWidth) { wrap.classList.remove("has-overflow"); return; }
-    const more = row.scrollWidth - row.clientWidth > 2;
-    const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
-    wrap.classList.toggle("has-overflow", more && !atEnd);
+    if (!row || row.hidden || wrap.hidden || !row.clientWidth) {
+      wrap.classList.remove("has-overflow", "can-left", "can-right");
+      return;
+    }
+    const overflow = row.scrollWidth > row.clientWidth + 2;
+    const canLeft = overflow && row.scrollLeft > 4;
+    const canRight = overflow && row.scrollLeft + row.clientWidth < row.scrollWidth - 4;
+    wrap.classList.toggle("has-overflow", canRight);
+    wrap.classList.toggle("can-left", canLeft);
+    wrap.classList.toggle("can-right", canRight);
   });
 }
 
@@ -2725,6 +2757,63 @@ $$(".chip-scroll").forEach((wrap) => {
   if (row) row.addEventListener("scroll", updateChipFades, { passive: true });
 });
 window.addEventListener("resize", updateChipFades);
+
+/* ===== v21: PC 필터 가로 스크롤 — ‹ › 버튼 · 마우스 드래그 · 세로 휠→가로 스크롤 ===== */
+$$(".chip-scroll").forEach((wrap) => {
+  const row = wrap.querySelector(".chip-row");
+  if (!row) return;
+
+  /* 좌우 화살표: 한 번에 260px 부드럽게 이동 */
+  const prevBtn = wrap.querySelector(".chip-nav.prev");
+  const nextBtn = wrap.querySelector(".chip-nav.next");
+  if (prevBtn) prevBtn.addEventListener("click", (e) => { e.preventDefault(); row.scrollBy({ left: -260, behavior: "smooth" }); });
+  if (nextBtn) nextBtn.addEventListener("click", (e) => { e.preventDefault(); row.scrollBy({ left: 260, behavior: "smooth" }); });
+
+  /* 마우스 드래그 스크롤: 6px 이상 움직였을 때만 드래그로 판정 → 칩 클릭과 충돌 없음 */
+  let down = false, dragged = false, suppressClick = false, startX = 0, startLeft = 0;
+  row.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+    down = true; dragged = false; startX = e.clientX; startLeft = row.scrollLeft;
+  });
+  row.addEventListener("mousemove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (!dragged && Math.abs(dx) >= 6) { dragged = true; row.classList.add("is-dragging"); }
+    if (dragged) { e.preventDefault(); row.scrollLeft = startLeft - dx; }
+  });
+  const endDrag = () => {
+    if (!down) return;
+    down = false;
+    if (dragged) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
+    dragged = false;
+    row.classList.remove("is-dragging");
+  };
+  row.addEventListener("mouseup", endDrag);
+  row.addEventListener("mouseleave", endDrag);
+  window.addEventListener("mouseup", endDrag);
+  row.addEventListener("click", (e) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  /* 세로 휠 → 가로 스크롤 (양 끝에 닿으면 일반 페이지 세로 스크롤에 양보) */
+  row.addEventListener("wheel", (e) => {
+    if (row.scrollWidth <= row.clientWidth + 2) return;
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    if (e.ctrlKey) return;
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    const max = row.scrollWidth - row.clientWidth;
+    if (dy > 0 && row.scrollLeft >= max - 0.5) return;
+    if (dy < 0 && row.scrollLeft <= 0.5) return;
+    e.preventDefault();
+    row.scrollLeft += dy;
+  }, { passive: false });
+});
 
 /* ===== v13: /class/{id}/ 공유(링크 복사) · 토스트 ===== */
 let kcaToastTimer = null;
