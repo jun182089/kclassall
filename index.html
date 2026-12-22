@@ -138,7 +138,16 @@
   .bottom-affiliate-slot .sb-copy strong{font-size:12.5px;font-weight:800;color:#7A4A2B;}
   .bottom-affiliate-slot .sb-copy span{font-size:11px;color:var(--muted);}
   .ba-grid{display:grid;grid-template-columns:1fr;gap:10px;}
-  @media (min-width:720px){.ba-grid{grid-template-columns:1fr 1fr;}}
+  .ba-grid > .ba-card{display:none;}
+  .ba-grid > .ba-card.is-picked{display:flex;}
+  .ba-card.coupang-card iframe{max-width:100%;margin:0 auto;}
+  details.seo-fold{margin:10px 0 0;border:none;background:transparent;}
+  details.seo-fold > summary{
+    list-style:none;cursor:pointer;text-align:center;font-size:12px;color:#9CA3AF;padding:6px 10px;
+  }
+  details.seo-fold > summary::-webkit-details-marker{display:none;}
+  details.seo-fold > summary:hover{color:#6B7280;}
+  details.seo-fold[open] > summary{margin-bottom:8px;color:#6B7280;}
   .ba-card{
     background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;
     display:flex;flex-direction:column;gap:6px;min-width:0;
@@ -656,12 +665,16 @@
           <img src="http://track.linkprice.com/lpshow.php?m_id=babybjorn&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=65zU&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
           <div class="ba-cap"><strong>Babybjorn</strong><span>아이와 함께</span></div>
         </div>
-        <div class="ba-card klook span2">
+        <div class="ba-card klook">
           <a class="ba-link" href="https://click.linkprice.com/click.php?m=klook&amp;a=A100712796&amp;l=0015&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="클룩 제휴 배너">
             <img src="http://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg" alt="클룩 제휴 배너" width="468" height="60" loading="lazy" />
           </a>
           <img src="http://track.linkprice.com/lpshow.php?m_id=klook&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=0015&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
           <div class="ba-cap"><strong>클룩</strong><span>투어·입장권·액티비티</span></div>
+        </div>
+        <div class="ba-card coupang-card" data-slot="coupang">
+          <div class="coupang-frame" id="bottom-coupang-slot" style="width:100%;display:flex;justify-content:center;overflow:hidden;"></div>
+          <div class="ba-cap"><strong>쿠팡 파트너스</strong><span>준비물·추천 상품</span></div>
         </div>
       </div>
     </div>
@@ -708,6 +721,8 @@
   </div>
 
   <!-- SEO-INDEX-START -->
+  <details class="seo-fold">
+  <summary>전체 지역·강좌 목록 보기</summary>
   <section class="seo-index" id="seo-index" aria-label="지역별 강좌 바로가기와 강좌 목록">
     <h2>지역별 무료·원데이 강좌 바로가기</h2>
     <p class="seo-lead">시·도와 구·군 페이지에서 접수 중인 무료 체험·겨울방학 특강·원데이 클래스를 텍스트 목록으로 바로 확인하실 수 있어요. (기준일 2026-12-22 · 접수 중·마감 임박 358건)</p>
@@ -1121,6 +1136,7 @@
       </ul>
     </details>
   </section>
+  </details>
   <!-- SEO-INDEX-END -->
 
   <footer class="footer" id="banner-notice">
@@ -1300,7 +1316,33 @@ function initCounts(){
   renderRegionRow();
 }
 
+let _lastBottomBannerIdx = -1;
+function rotateBottomBanner(){
+  const cards = $$("#bottom-affiliate-slot .ba-card");
+  if (!cards.length) return;
+  let idx = Math.floor(Math.random() * cards.length);
+  if (cards.length > 1 && idx === _lastBottomBannerIdx) idx = (idx + 1) % cards.length;
+  _lastBottomBannerIdx = idx;
+  cards.forEach((c, i) => c.classList.toggle("is-picked", i === idx));
+  const picked = cards[idx];
+  if (picked && picked.dataset.slot === "coupang"){
+    const box = $("#bottom-coupang-slot");
+    if (box && !box.dataset.loaded){
+      box.dataset.loaded = "1";
+      const ifr = document.createElement("iframe");
+      ifr.src = "https://ads-partners.coupang.com/widgets.html?id=577509&template=carousel&trackingCode=AF7035269&subId=&width=680&height=140&tsource=";
+      ifr.width = "680";
+      ifr.height = "140";
+      ifr.frameBorder = "0";
+      ifr.scrolling = "no";
+      ifr.referrerPolicy = "unsafe-url";
+      ifr.title = "쿠팡 파트너스 추천 상품";
+      box.appendChild(ifr);
+    }
+  }
+}
 function updateBanner(){
+  rotateBottomBanner();
   const bt = $("#bottom-affiliate-title");
   if (bt) {
     let label = "전국 체험과 함께 보는 여행·액티비티 추천";
