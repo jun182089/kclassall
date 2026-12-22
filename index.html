@@ -1621,16 +1621,40 @@ function normalizeFilterState(src){
   state.fee = ["all", "free", "paid"].indexOf(src.fee) >= 0 ? src.fee : "all";
   state.q = typeof src.q === "string" ? src.q : "";
 }
+/* v22: 새로고침(reload·당겨서 새로고침)으로 열면 필터는 항상 '전체 지역·전체·전체'로 초기화 — ⭐찜·✓신청완료(kca_bm_*/kca_done_* localStorage)는 그대로 유지 */
+let NAV_TYPE = "navigate";
 try {
-  const saved = sessionStorage.getItem("kclassall_filter_v5") || sessionStorage.getItem("kclassall_filter_v4");
-  if (saved) normalizeFilterState(JSON.parse(saved));
+  const navApp = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || null;
+  NAV_TYPE = (navApp && navApp.type) || ((performance.navigation && performance.navigation.type === 1) ? "reload" : "navigate");
 } catch(e){}
-try {
-  // (구버전 호환) localStorage에 남은 단일값 저장본도 한 번만 읽어 마이그레이션
-  const legacy = (!state.regions.length && !state.cats.length && state.fee === "all" && !state.q)
-    ? (localStorage.getItem("kclassall_filter_v5") || localStorage.getItem("kclassall_filter_v4") || localStorage.getItem("kclassall_filter")) : null;
-  if (legacy) normalizeFilterState(JSON.parse(legacy));
-} catch(e){}
+const IS_RELOAD = NAV_TYPE === "reload";
+if (IS_RELOAD) {
+  try {
+    sessionStorage.removeItem("kclassall_filter_v5");
+    sessionStorage.removeItem("kclassall_filter_v4");
+  } catch(e){}
+  try {
+    localStorage.removeItem("kclassall_filter_v5");
+    localStorage.removeItem("kclassall_filter_v4");
+    localStorage.removeItem("kclassall_filter");
+  } catch(e){}
+} else {
+  try {
+    const saved = sessionStorage.getItem("kclassall_filter_v5") || sessionStorage.getItem("kclassall_filter_v4");
+    if (saved) normalizeFilterState(JSON.parse(saved));
+  } catch(e){}
+  try {
+    // (구버전 호환) localStorage에 남은 단일값 저장본은 한 번만 읽어 마이그레이션 후 제거
+    const legacy = (!state.regions.length && !state.cats.length && state.fee === "all" && !state.q)
+      ? (localStorage.getItem("kclassall_filter_v5") || localStorage.getItem("kclassall_filter_v4") || localStorage.getItem("kclassall_filter")) : null;
+    if (legacy) {
+      normalizeFilterState(JSON.parse(legacy));
+      localStorage.removeItem("kclassall_filter_v5");
+      localStorage.removeItem("kclassall_filter_v4");
+      localStorage.removeItem("kclassall_filter");
+    }
+  } catch(e){}
+}
 try {
   const t = sessionStorage.getItem("kclassall_tab_v1");
   if (t === "list" || t === "map" || t === "cal" || t === "saved") state.tab = t;
