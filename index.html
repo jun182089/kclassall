@@ -1621,7 +1621,7 @@ function normalizeFilterState(src){
   state.fee = ["all", "free", "paid"].indexOf(src.fee) >= 0 ? src.fee : "all";
   state.q = typeof src.q === "string" ? src.q : "";
 }
-/* v22: 새로고침(reload·당겨서 새로고침)으로 열면 필터는 항상 '전체 지역·전체·전체'로 초기화 — ⭐찜·✓신청완료(kca_bm_*/kca_done_* localStorage)는 그대로 유지 */
+/* v22: 새로고침(reload·당겨서 새로고침)으로 열면 필터는 항상 '전체 지역·전체·전체'로 초기화 — ⭐찜(kca_bm_)·✓신청완료(kca_done_) localStorage 데이터는 그대로 유지 */
 let NAV_TYPE = "navigate";
 try {
   const navApp = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || null;
