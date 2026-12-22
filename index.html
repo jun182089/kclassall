@@ -276,6 +276,7 @@
   .desc{font-size:12.8px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .meta-line{font-size:12.5px;color:var(--text);font-weight:600;margin-top:auto;padding-top:4px;}
   .date-line{font-size:12px;color:var(--muted);font-weight:600;}
+  .date-line .dseg{white-space:nowrap;}
   .actions{display:flex;gap:8px;margin-top:4px;}
   .btn{
     flex:1;min-height:44px;border-radius:11px;border:none;font-family:inherit;
@@ -590,6 +591,7 @@
   .detail-panel[hidden]{display:none;}
   .detail-lead{margin:0;font-size:12.5px;color:var(--text);line-height:1.55;background:var(--bg);border-radius:10px;padding:9px 11px;}
   .detail-lead.detail-date{background:var(--accent-soft);color:var(--accent-dark);font-weight:800;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .detail-lead.detail-date .dseg{white-space:nowrap;}
   .detail-guide{margin:0;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
   .detail-guide p{margin:0;}
   .detail-summary{margin:0;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;}
@@ -1759,9 +1761,84 @@ const PARA_SPLIT_RE = /\s+·\s*/;
 function paraList(s){
   return String(s || "").split(PARA_SPLIT_RE).map((x) => x.replace(/^[\s·]+|[\s·]+$/g, "")).filter(Boolean);
 }
+/* ===== v19: build_class_pages.py split_mid와 동일한 3규칙 문단 분리 =====
+   1) '~요일 ' + 시간 표현 → 분리
+   2) 날짜·요일·시간 뒤 쉼표 + 실제 본문 → 분리 (단순 나열 제외)
+   3) 장소 뒤 '에서 ' + 본문 → 분리 (장소가 아닌 '에서' 제외) */
+const V19_P1 = /(요일(?:\([^)]*\))?)\s+(?=(?:오전|오후|저녁|낮|밤|\d{1,2}\s*[:시]))/g;
+const V19_COMMA = /,\s+/g;
+const V19_P2_LEFT = /(?:\d{1,4}년|\d{1,2}월|\d{1,2}일(?:\s*\([^)]*\))?|\d{1,2}\s*:\s*\d{2}|\d{1,2}\s*시(?:\s*\d{1,2}\s*분)?|\d{1,2}\s*분|요일|까지|부터|평일|주말)(?:\s*\([^)]*\))?\s*\)?\s*$/;
+const V19_P2_LIST = /^(?:매주\s*|매일\s*|매월\s*|매년\s*|[월화수목금토일](?:[·~\-]?[월화수목금토일])*요일|[월화수목금토일](?=\s*(?:[,·~]|까지|부터|$))|\d{4}년(?:\s*\d{1,2}월)?|\d{1,2}월(?:\s*\d{1,2}일)?|\d{1,2}일|오전|오후|저녁|낮|밤|아침|새벽|\d+\s*(?:회차|차|회)|\d+\s*[Tt]|\d{1,2}\s*[:시분])/;
+const V19_ETSEO = /에서\s+/g;
+const V19_PLACE_TOKEN = /(?:실|관|센터|도서관|층|홀|회관|학교|공원|광장|마당|강당|교실|배움터|자람터|나눔터|쉼터|학습관|학습원|문화원|박물관|미술관|과학관|수목원|공방|체험장|공연장|영상관|체험관|전시관|전시실|도서실|자료실|주민센터|복지관|학습장|탐방로|입구|놀이터|체육관|테마파크|빌리지|스터디룸|멀티룸|체험존|학당|극장|강연장|문화관|교육관|문화의집|어린이집|유치원|운동장|수영장|본관|별관|식당|연습실|작업실|상담실|놀이실|독서실|영어실|수학실|과학실|음악실|미술실|공예실|컴퓨터실|요리실|조리실|시청각실|세미나실|다목적실|동아리실|프로그램실|교육실|강좌실|어학실|소강의실|강의실|예술실|체험실|실습실)(?:\s*\d+)?(?:\s*\(.*)?$/;
+const V19_BLOCK_TOKEN = /누리집|홈페이지|페이지|웹사이트|사이트|포털|정보망|플랫폼|수강신청|신청서|링크|공고|게시판|블로그|예약|신청|접수/;
+const V19_BLOCK_PHRASE = /홈페이지|누리집|웹사이트|페이지|사이트|포털|정보망|플랫폼|수강신청|신청서|게시판|블로그/;
+function v19DepthOk(s, pos){
+  let d = 0;
+  for (let i = 0; i < pos; i++){ const c = s.charCodeAt(i); if (c === 40) d++; else if (c === 41) d--; }
+  return d === 0;
+}
+function v19R1(s){
+  const out = []; let last = 0, m; V19_P1.lastIndex = 0;
+  while ((m = V19_P1.exec(s))){
+    const c = m.index + m[1].length;
+    if (c <= last || !v19DepthOk(s, c)) continue;
+    out.push(s.slice(last, c)); last = m.index + m[0].length;
+  }
+  out.push(s.slice(last));
+  return out;
+}
+function v19R2(s){
+  const out = []; let last = 0, m; V19_COMMA.lastIndex = 0;
+  while ((m = V19_COMMA.exec(s))){
+    const pos = m.index;
+    if (pos < last || !v19DepthOk(s, pos)) continue;
+    const left = s.slice(last, pos), right = s.slice(m.index + m[0].length);
+    if (!V19_P2_LEFT.test(left) || V19_P2_LIST.test(right)) continue;
+    out.push(left); last = m.index + m[0].length;
+  }
+  out.push(s.slice(last));
+  return out;
+}
+function v19PlaceBefore(s, pos){
+  const left = s.slice(0, pos);
+  let end = 0, mm;
+  const bre = /[.!?]\s+/g;
+  while ((mm = bre.exec(left))) end = mm.index + mm[0].length;
+  const phrase = left.slice(end);
+  if (V19_BLOCK_PHRASE.test(phrase)) return false;
+  const toks = phrase.trim().split(/\s+/).filter(Boolean).slice(-2);
+  if (!toks.length || toks.some((t) => V19_BLOCK_TOKEN.test(t))) return false;
+  return toks.some((t) => V19_PLACE_TOKEN.test(t.replace(/[)\]}]+$/, "")));
+}
+function v19R3(s){
+  const out = []; let last = 0, m; V19_ETSEO.lastIndex = 0;
+  while ((m = V19_ETSEO.exec(s))){
+    const pos = m.index;
+    if (pos < last || !v19DepthOk(s, pos) || !v19PlaceBefore(s, pos)) continue;
+    if (s.slice(m.index + m[0].length).trim().length <= 10) continue;
+    out.push(s.slice(last, pos + 2)); last = m.index + m[0].length;
+  }
+  out.push(s.slice(last));
+  return out;
+}
+function splitParasV19(s){
+  const out = [];
+  for (const seg of paraList(s)){
+    for (const a of v19R1(seg)){
+      for (const b of v19R2(a)){
+        for (const c of v19R3(b)){
+          const t = c.trim();
+          if (t) out.push(t);
+        }
+      }
+    }
+  }
+  return out;
+}
 function paraHtml(s, cls){
   const tag = cls ? '<p class="' + cls + '">' : "<p>";
-  return paraList(s).map((x) => tag + esc(x) + "</p>").join("");
+  return splitParasV19(s).map((x) => tag + esc(x) + "</p>").join("");
 }
 function dateSegs(it){
   const per = String(it.period || "").trim();
@@ -1773,11 +1850,14 @@ function dateSegs(it){
   return [dateLine(it).replace(/^일정:\s*/, "")];
 }
 function dateBlockHtml(it){
-  return dateSegs(it).map(esc).join("<br>");
+  return dateSegs(it).map((x) => '<span class="dseg">' + esc(x) + "</span>").join("<br>");
+}
+function dateCardHtml(it){
+  return dateSegs(it).map((x, i) => '<span class="dseg">' + (i === 0 ? "일정: " : "") + esc(x) + "</span>").join("<br>");
 }
 function detailInfo(it){
-  const g = paraList(it.guide);
-  const su = paraList(it.summary);
+  const g = splitParasV19(it.guide);
+  const su = splitParasV19(it.summary);
   const per = it.period || "";
   // 1) 운영기간: period의 운영/교육 구간 → event_dates → 없으면 공식 페이지 확인
   let op = "";
@@ -1828,7 +1908,7 @@ function detailInfo(it){
 
 function detailRow(label, val, opts){
   const unknown = val === OFFICIAL_CHECK;
-  const body = (opts && opts.br) ? paraList(val).map(esc).join("<br>") : esc(val);
+  const body = (opts && opts.br) ? splitParasV19(val).map(esc).join("<br>") : esc(val);
   return '<div class="detail-row"><dt>' + label + '</dt><dd' + (unknown ? ' class="unknown"' : '') + '>' + body + '</dd></div>';
 }
 
@@ -1894,7 +1974,7 @@ function cardHtml(it, idPrefix, toggleKey){
         <h2 class="card-title" data-toggle="${esc(key)}" role="button" tabindex="0" aria-expanded="${isOpen}" aria-controls="${detailId}">${esc(it.title)}</h2>
         <div class="desc">${esc(paraList(it.guide || it.summary)[0] || "")}</div>
         <div class="meta-line">비용: ${esc(it.fee)}</div>
-        <div class="date-line">${esc(dateLine(it))}</div>
+        <div class="date-line">${dateCardHtml(it)}</div>
         ${srcLine(it)}
         <button class="detail-toggle" type="button" data-toggle="${esc(key)}" aria-expanded="${isOpen}" aria-controls="${detailId}">상세 안내 <span class="chev">▾</span></button>
         <div class="detail-panel" id="${detailId}"${isOpen ? "" : " hidden"}>${detailHtml(it)}</div>
