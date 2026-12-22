@@ -1355,7 +1355,10 @@ function filteredItems(){
 
 function feeBadge(it){
   const ft = it.fee_type === "free" ? "free" : "paid";
-  const label = it.fee || (ft === "free" ? "무료" : "유료");
+  let label = (it.fee || (ft === "free" ? "무료" : "유료")).trim();
+  if (/^\d[\d,~원\s]+$/.test(label) && !/수강료|재료비|무료|참가비|입장료|체험비|비용/.test(label)) {
+    label = (String(it.id || "").startsWith("pd_") ? "수강료 " : "비용 ") + label;
+  }
   return `<span class="badge fee-${ft}">${esc(label)}</span>`;
 }
 function deadlineBadge(it){
@@ -1484,6 +1487,8 @@ function cardHtml(it, idPrefix){
           ${statusBadge(it)}
           <span class="badge reg">${esc(it.region)}${it.district ? " · " + esc(it.district) : ""}</span>
           <span class="badge ${it.cat === "kid" ? "kid" : "adult"}">${it.cat === "kid" ? "어린이·가족" : "성인·청년"}</span>
+        </div>
+        <div class="badges" style="margin-top:-2px;">
           ${deadlineBadge(it)}
           ${feeBadge(it)}
         </div>
