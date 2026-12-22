@@ -354,12 +354,13 @@
   }
 
   /* 상단 쿠팡 배너 바로 위 슬림 가이드 버튼 */
-  /* v22: 큰 가이드 버튼(📚 무료 체험·특강 신청 가이드 5편 보기) — 파스텔 피치·코랄 강조 */
+  /* v22: 큰 가이드 버튼(📚 무료 체험·특강 신청 가이드 5편 보기) — 파스텔 피치·코랄 강조 + 글씨 1.2배·버튼 확대(모바일에서도 한 줄 유지) */
   .guide-slim-btn{
     display:flex;align-items:center;justify-content:center;gap:4px;
-    min-height:46px;margin:0 0 10px;padding:0 16px;border-radius:12px;
+    min-height:56px;margin:0 0 10px;padding:12px 18px;border-radius:16px;
     background:#FFF0EB;border:1.5px solid #FFCAB8;
-    color:#C2410C;text-decoration:none;font-size:16.5px;font-weight:800;letter-spacing:-.01em;
+    color:#C2410C;text-decoration:none;font-size:clamp(16.5px, 4.6vw, 19.5px);font-weight:800;letter-spacing:-.01em;
+    white-space:nowrap;
     box-shadow:0 2px 8px rgba(255,107,74,.12);transition:border-color .15s ease,background .15s ease,color .15s ease;
   }
   .guide-slim-btn:hover{border-color:#FFB199;background:#FFE3D9;color:#9A3412;}
