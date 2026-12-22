@@ -144,8 +144,16 @@
   #district-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0 2px 10px;border-left:3px solid var(--accent);min-width:0;scrollbar-width:none;}
   #district-row[hidden]{display:none;}
   #district-row::-webkit-scrollbar{display:none;}
-  .chip.sub2{min-height:34px;padding:0 12px;font-size:12.5px;background:var(--accent-soft);border-color:transparent;}
-  .chip.sub2.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .chip.sub2{
+    min-height:36px;padding:0 13px;font-size:12.5px;font-weight:600;
+    background:#FFF6F1;border:1.5px solid #FFDCC8;color:#7A4A2B;
+    box-shadow:0 1px 2px rgba(25,31,40,.05);
+    transition:transform .12s ease,background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .chip.sub2:hover{background:#FFE8DC;border-color:#FF9F66;color:#B84300;box-shadow:0 2px 6px rgba(255,111,15,.16);}
+  .chip.sub2:active{transform:scale(0.97);background:#FFDCC8;border-color:var(--accent);color:#8A3400;box-shadow:0 1px 3px rgba(255,111,15,.24);}
+  .chip.sub2.active{background:#FFE8DC;border-color:var(--accent);color:#B84300;font-weight:800;box-shadow:0 2px 7px rgba(255,111,15,.22),0 0 0 1.5px rgba(255,111,15,.18);}
+  .chip.sub2.active:active{transform:scale(0.97);background:#FFDCC8;color:#8A3400;}
 
   .grid{display:grid;grid-template-columns:1fr;gap:12px;}
   @media (min-width:640px){.grid{grid-template-columns:1fr 1fr;}}
@@ -372,6 +380,32 @@
     .cal-head button{font-size:11.5px;padding:0 5px;min-width:38px;}
     .cal-head .cal-title{font-size:14.5px;}
   }
+
+  /* ===== SEO 정적 지역·강좌 인덱스 ===== */
+  .seo-index{
+    margin-top:20px;padding:16px 16px 12px;border:1px solid var(--line);
+    border-radius:18px;background:var(--surface);
+  }
+  .seo-index h2{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-0.02em;}
+  .seo-index .seo-lead{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.55;}
+  .seo-index .seo-sub{margin:12px 0 6px;font-size:12.5px;font-weight:700;color:var(--muted);}
+  .seo-links{display:flex;flex-wrap:wrap;gap:6px;}
+  .seo-link{
+    display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 11px;
+    border:1px solid #FFDCC8;border-radius:999px;background:#FFF6F1;color:#7A4A2B;
+    font-size:12.5px;font-weight:700;text-decoration:none;
+  }
+  .seo-link:hover{background:#FFE8DC;border-color:var(--accent);color:#B84300;}
+  .seo-link span{font-weight:600;font-size:11.5px;color:var(--muted);}
+  .seo-details{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;}
+  .seo-details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--text);padding:4px 0;}
+  .seo-details summary:hover{color:var(--accent);}
+  .seo-region-head{margin:12px 0 2px;font-size:12.5px;font-weight:700;color:var(--text);}
+  .seo-courses{margin:4px 0 4px;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.65;}
+  .seo-courses li{margin:3px 0;}
+  .seo-courses a{color:var(--text);font-weight:600;text-decoration:none;}
+  .seo-courses a:hover{color:var(--accent);text-decoration:underline;}
+  .seo-courses .seo-date{color:var(--muted);}
 </style>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
@@ -381,7 +415,7 @@
     <h1>K클래스올</h1>
     <p>kclassall.com · 전국 무료·원데이 체험 · 도서관·박물관·청년센터 접수 중 모음</p>
     <div class="stats">
-      <span>전체 <strong id="cnt-all">0</strong>건</span>
+      <span>접수 중·마감 임박 <strong id="cnt-all">0</strong>건</span>
       <span>어린이·가족 <strong id="cnt-kid">0</strong>건</span>
       <span>성인·청년 <strong id="cnt-adult">0</strong>건</span>
       <span>마감 임박 <strong id="cnt-soon">0</strong>건</span>
@@ -430,7 +464,7 @@
         <button class="chip" data-fee="paid">유료</button>
       </div>
       <div class="chip-row" id="reg-row" aria-label="지역 필터"></div>
-      <div class="chip-row" id="district-row" aria-label="세부 지역 필터" hidden></div>
+      <div class="chip-row district-row" id="district-row" aria-label="세부 지역 필터" hidden></div>
     </div>
 
     <main class="grid" id="list"></main>
@@ -474,6 +508,422 @@
   <div class="hub-links">
     <a class="hub-btn" href="https://cafe.daangn.com/hasdilbang-choe" target="_blank" rel="noopener noreferrer">당근 카페 · 핫딜방 최저가만 알려드려요</a>
   </div>
+
+  <!-- SEO-INDEX-START -->
+  <section class="seo-index" id="seo-index" aria-label="지역별 강좌 바로가기와 강좌 목록">
+    <h2>지역별 무료·원데이 강좌 바로가기</h2>
+    <p class="seo-lead">시·도와 구·군 페이지에서 접수 중인 무료 체험·겨울방학 특강·원데이 클래스를 텍스트 목록으로 바로 확인하실 수 있어요. (기준일 2026-12-22 · 접수 중·마감 임박 358건)</p>
+    <h3 class="seo-sub">시·도별 페이지</h3>
+    <div class="seo-links"><a class="seo-link" href="gyeongnam/">경남 <span>168</span></a><a class="seo-link" href="seoul/">서울 <span>100</span></a><a class="seo-link" href="busan/">부산 <span>35</span></a><a class="seo-link" href="gwangju/">광주 <span>26</span></a><a class="seo-link" href="gyeonggi/">경기 <span>10</span></a><a class="seo-link" href="jeju/">제주 <span>6</span></a><a class="seo-link" href="gangwon/">강원 <span>5</span></a><a class="seo-link" href="daegu/">대구 <span>3</span></a><a class="seo-link" href="chungnam/">충남 <span>2</span></a><a class="seo-link" href="gyeongbuk/">경북 <span>1</span></a><a class="seo-link" href="daejeon/">대전 <span>1</span></a><a class="seo-link" href="incheon/">인천 <span>1</span></a></div>
+    <h3 class="seo-sub">구·군별 인기 페이지 (건수 상위 10곳)</h3>
+    <div class="seo-links"><a class="seo-link" href="gyeongnam/changwon-seongsan/">경남 창원시 성산구 <span>138</span></a><a class="seo-link" href="seoul/seocho/">서울 서초구 <span>60</span></a><a class="seo-link" href="gwangju/gwangsan/">광주 광산구 <span>26</span></a><a class="seo-link" href="gyeongnam/changwon-uichang/">경남 창원시 의창구 <span>22</span></a><a class="seo-link" href="busan/bukgu/">부산 북구 <span>15</span></a><a class="seo-link" href="seoul/nowon/">서울 노원구 <span>9</span></a><a class="seo-link" href="gyeongnam/geochang/">경남 거창군 <span>7</span></a><a class="seo-link" href="seoul/jongno/">서울 종로구 <span>6</span></a><a class="seo-link" href="seoul/songpa/">서울 송파구 <span>5</span></a><a class="seo-link" href="busan/seogu/">부산 서구 <span>4</span></a></div>
+    <details class="seo-details" id="seo-all-courses">
+      <summary>접수 중·마감 임박 강좌 358건 텍스트 목록 보기</summary>
+      <h3 class="seo-region-head">경남 (168건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://lib.jinju.go.kr/front/index.php?g_page=event&amp;m_page=event02&amp;act=lecture_view&amp;lgCode=6&amp;leCode=4017&amp;cate=&amp;siteCode=ST03&amp;allLec=&amp;bstart=&amp;dateType=&amp;slDateS=&amp;slDateE=&amp;sValue=" target="_blank" rel="noopener noreferrer">(겨울방학특강)겨울 독서교실(초등 3~4학년)</a> · 진주시립도서관 · 진주시립 어린이전문도서관 · 경남 진주시 · <span class="seo-date">2027-01-12 ~ 2027-01-14 (3일)</span> · 재료비 15,000원 · 마감 임박</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">(왕)초보 영어 교실</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">2·3학년말랑말랑독서논술</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">4D프레임 수리과학 창의교실</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 28,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">4D프레임수리과학</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">4학년 말랑말랑독서논술</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">5·6학년 말랑말랑독서논술</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">NIE 논술 4-6학년</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 60,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">고고장구</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">과학실험교실(유치)</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 28,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">과학실험교실(초등)</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 28,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">그림책 읽기</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">글밥먹는아이 1반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">글밥먹는아이 2반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">금요캘리그라피오전반</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">기타레슨(저녁반)</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">꿈그림크레파스</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">꿈꾸는 기타리스트</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 35,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">논리글쓰기</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 35,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">다문화멘토링</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">뎃생&amp;수채화A</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 35,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">뎃생&amp;수채화B</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 35,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">도예교실</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">독서&amp;글쓰기 2-3학년</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 60,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">독서&amp;글쓰기1-2학년</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 60,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">라인댄스</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">맘스 영어 교실</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">목요기타레슨</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">민화(자격반)</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 70,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">민화(취미반)</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">바른자세요가A반</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">바른자세요가B반</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">박선생창의역사 기초반(세계사)</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">박선생창의역사 중급반(세계사)</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">생활속 아로마테라피</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">서양화교실</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/sangnam0517" target="_blank" rel="noopener noreferrer">서예교실</a> · 상남평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 80,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">세계사</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">소르본한국사</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">수리과학창의교실</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">수요캘리그라피저녁반</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">수채화 기초반</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">수채화교실</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/sangnam0517" target="_blank" rel="noopener noreferrer">수채화교실</a> · 상남평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">숟가락난타(중급)</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">스페인어 중급반</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 75,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">스페인어 초급반</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 75,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">시대별한국사</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/sangnam0517" target="_blank" rel="noopener noreferrer">신나는미술교실(유아)</a> · 상남평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 75,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">아동 창의요리 클래스</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">아동힐링원예클래스</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 28,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">아로마테라피스트 2급</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 400,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">어린이하브루타</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">어반스케치</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 35,000원</li>
+        <li><a href="https://blog.naver.com/sangnam0517" target="_blank" rel="noopener noreferrer">어반스케치교실</a> · 상남평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">영어랑놀자</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">오늘은내가요리사</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 75,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">우리소리 우리가락</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 60,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">우쿨렐레&amp;기타</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">유아놀이영어</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">유아주산과 암산</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">유아창의미술</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">이야기한국사</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">일본어 생활회화(기초반)B</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">일본어 생활회화(초급반)A</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">일본어 생활회화(초급반)C</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">일본어 생활회화(초급반)D</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="https://blog.naver.com/sangnam0517" target="_blank" rel="noopener noreferrer">일본어교실</a> · 상남평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 60,000원</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">일본어회화</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">자연활용미술(독서오감놀이)-수요일</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 28,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">자연활용미술(독서오감놀이)-토요일</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 28,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">재미난 논술 1반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">재미난 논술 2반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">재미있는 한자급수</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 32,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">주니어고수바둑반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">주니어기초바둑반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">주산&amp;암산교실</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">주산암산</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">주산암산교실(수)</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 28,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">주산암산교실(월)</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 28,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">주제별한국사유은경</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">중등한자속독(자격반</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 33,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">즐거운 놀이미술</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 75,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">즐거운가야금</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">창의교구블럭(킹콩코딩블럭)</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 28,000원</li>
+        <li><a href="https://blog.naver.com/sangnam0517" target="_blank" rel="noopener noreferrer">채색화교실</a> · 상남평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">천상의소리크로마하프</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">초등 저학년 읽기영어</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">초등주산과암산</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">초등창의미술</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">초등파닉스영어</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">초등한자속독(자격반</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">초중등 영문법 입문 기초</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">초중등 영어 독서 토론반-목</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">초중등 영어 독서 토론반-토</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">캘리그라피</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">캘리그라피</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/sangnam0517" target="_blank" rel="noopener noreferrer">캘리그라피교실</a> · 상남평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 60,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">키움 꿈사랑 교실</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">토요기타레슨</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">토요미술 A</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 60,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">토요미술 B</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 60,000원</li>
+        <li><a href="https://blog.naver.com/sangnam0517" target="_blank" rel="noopener noreferrer">토요미술교실</a> · 상남평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 75,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">통기타 A</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">통기타 B</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">통기타우쿨렐레</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 105,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">통기타초급</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 35,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">통합창의미술</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">트롯노래</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 15,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">하모니카 기초반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">하모니카 중급반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">하브루타(유치)</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">하브루타(초등)</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">한국어 교실</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">한글교실(배움반)</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/sapa1623" target="_blank" rel="noopener noreferrer">한글교실(소망반)</a> · 사파평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/sw2870667" target="_blank" rel="noopener noreferrer">한글서예</a> · 신월평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 90,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">한글학당 기초1반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">한글학당 왕기초2반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">한글학당 중급반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">한자속독 1반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 26,000원</li>
+        <li><a href="https://blog.naver.com/uichang5604" target="_blank" rel="noopener noreferrer">한자속독 2반</a> · 의창평생학습센터 · 경남 창원시 의창구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 26,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">해외여행 마스터교실</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/kaeumjeong" target="_blank" rel="noopener noreferrer">힐링원예클래스</a> · 가음정평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">요가A</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-02~2026-12-26</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">요가B</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-02~2026-12-26</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">유아창의미술A</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-03~2026-12-26</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">유아창의미술B</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-03~2026-12-26</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">한자속독(토)80분A</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-03~2026-12-26</span> · 33,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">한자속독(토)80분B</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-03~2026-12-26</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">유아가베</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-05~2026-12-26</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">주산암산교실A</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-05~2026-12-26</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">주산암산교실B</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-06~2026-12-26</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">과학교실(유아)</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-07~2026-12-26</span> · 25,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">수요연필화</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-07~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">수채화캘리그라피</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-07~2026-12-26</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">어린이중국어</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-07~2026-12-26</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">영어그림책으로 놀자/목</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-08~2026-12-26</span> · 40,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">어반스케치</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-09~2026-12-18</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">영어그림책으로 놀자/금</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-09~2026-12-26</span> · 40,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">낭만기타</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-17~2026-12-31</span> · 20,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">인문학교실</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-27~2026-12-31</span> · 무료</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">시낭송,힐링이필요한시간</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-30~2026-12-31</span> · 10,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">통합돌봄&amp;생활지원사자격과정</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-31~2026-12-31</span> · 120,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">예쁜글-캘리그라피</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-02-03~2026-12-31</span> · 25,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">보태니컬</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-02-04~2026-12-26</span> · 30,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">토요한별나라</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-02-14~2026-12-26</span> · 무료</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">통합돌봄&amp;인지행동개선지도자격과정</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-02-21~2026-12-31</span> · 120,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">영화와음악을좋아하는사람들</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-03-09~2026-12-31</span> · 10,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">한자속독교실 월1부</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-03-09~2026-12-28</span> · 33,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">한자속독교실 월2부</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-03-09~2026-12-28</span> · 33,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">종이접기</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-03-10~2026-12-29</span> · 30,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">숟가락난타(초급)</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-03-17~2026-12-31</span> · 20,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">라틴댄스&amp;고고춤</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-04-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">에어로빅&amp;라인댄스</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-04-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">병원동행&amp;산모신생아건강관리전문가자격과정</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-04-11~2026-12-31</span> · 120,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">짐볼난타</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-04-11~2026-12-31</span> · 20,000원</li>
+        <li><a href="http://band.us/@cwjungang" target="_blank" rel="noopener noreferrer">목요수채화</a> · 중앙평생학습센터 · 중앙평생교육센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-04-16~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://educity.geochang.go.kr" target="_blank" rel="noopener noreferrer">[평생교육이용권] AI활용하기</a> · 한국컴퓨터학원 · 경남 거창군 · <span class="seo-date">접수 2026-07-20~2026-12-31 · 교육 2026-05-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://educity.geochang.go.kr" target="_blank" rel="noopener noreferrer">[평생교육이용권] ITQ 자격증 취득</a> · 한국컴퓨터학원 · 경남 거창군 · <span class="seo-date">접수 2026-07-20~2026-12-31 · 교육 2026-05-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://educity.geochang.go.kr" target="_blank" rel="noopener noreferrer">[평생교육이용권] PPT활용하기</a> · 한국컴퓨터학원 · 경남 거창군 · <span class="seo-date">접수 2026-07-20~2026-12-31 · 교육 2026-05-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://educity.geochang.go.kr" target="_blank" rel="noopener noreferrer">[평생교육이용권] 엑셀활용하기</a> · 한국컴퓨터학원 · 경남 거창군 · <span class="seo-date">접수 2026-07-20~2026-12-31 · 교육 2026-05-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://educity.geochang.go.kr" target="_blank" rel="noopener noreferrer">[평생교육이용권] 컴퓨터활용능력2급 실기</a> · 한국컴퓨터학원 · 경남 거창군 · <span class="seo-date">접수 2026-07-20~2026-12-31 · 교육 2026-05-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://educity.geochang.go.kr" target="_blank" rel="noopener noreferrer">[평생교육이용권] 포토샵활용하기</a> · 한국컴퓨터학원 · 경남 거창군 · <span class="seo-date">접수 2026-07-20~2026-12-31 · 교육 2026-05-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://educity.geochang.go.kr" target="_blank" rel="noopener noreferrer">[평생교육이용권] 한글 활용하기</a> · 한국컴퓨터학원 · 경남 거창군 · <span class="seo-date">접수 2026-07-20~2026-12-31 · 교육 2026-05-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">영어회화 기초반</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-05-01~2026-12-31</span> · 75,000원</li>
+        <li><a href="https://blog.naver.com/daebangbook" target="_blank" rel="noopener noreferrer">캘리그라피</a> · 대방평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-05-01~2026-12-31</span> · 75,000원</li>
+        <li><a href="https://blog.naver.com/daewonlove96" target="_blank" rel="noopener noreferrer">AI와 함께하는 인생 2막</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-05-07~2026-12-24</span> · 무료</li>
+      </ul>
+      <h3 class="seo-region-head">서울 (100건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261209104519206355" target="_blank" rel="noopener noreferrer">(노원정원지원센터)(원데이클래스)보타니컬 드로잉 그린스케치(성인)</a> · 노원정원지원센터 · 서울 노원구 · <span class="seo-date">2026-12-22 ~ 2026-12-23 (2일)</span> · 유료(신청 페이지 확인) · 마감 임박</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261130101012871186" target="_blank" rel="noopener noreferrer">(원데이클래스)아크릴 달 액자 만들기(성인)</a> · 마포365천문대 · 서울 마포구 · <span class="seo-date">2026-12-22</span> · 재료비 14,500원 · 마감 임박</li>
+        <li><a href="https://sema.seoul.go.kr/kr/whatson/education/detail?acadmyEeNo=1621116" target="_blank" rel="noopener noreferrer">(서울시립미술관)(SeMA 아카데미)로봇과 함께 사는 법(성인)</a> · 서울시립미술관 · 서울시립미술관 서소문본관 · 서울 중구 · <span class="seo-date">2026-12-23</span> · 무료 · 마감 임박</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261114141549193620" target="_blank" rel="noopener noreferrer">(원데이클래스)오늘의 집으로 내방 꾸미기(성인)</a> · 송파 청년아티스트센터 · 서울 송파구 · <span class="seo-date">2026-12-23 ~ 2026-12-29 (2일)</span> · 무료 · 마감 임박</li>
+        <li><a href="https://youth.seoul.go.kr/infoData/sprtInfo/view.do?key=2309130006&amp;sprtInfoId=76471" target="_blank" rel="noopener noreferrer">(원데이클래스)라탄화병 만들기(청년)</a> · 서울청년센터 관악 신림동쓰리룸 · 서울청년센터 관악 청년문화공간신림동쓰리룸 · 서울 관악구 · <span class="seo-date">2026-12-26</span> · 상세 확인 · 마감 임박</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=912&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=912&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">(중급)맑고 깨끗한 소리, 단소(1)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=911&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=911&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">(중급)맑고 깨끗한 소리, 단소(2)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=915&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=915&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">(중급)세상에서 가장 쉬운 해금 교실</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=862&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=862&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">(초급)세상에서 가장 쉬운 단소 교실</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=914&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=914&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">(초급)세상에서 가장 쉬운 대금 교실</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=916&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=916&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">(초급)세상에서 가장 쉬운 해금 교실</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=917&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=917&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">(초등)세상에서 가장 쉬운 소금 교실</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=923&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=923&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">국악e음</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=919&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=919&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">국악의 이해(이론편)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=910&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=910&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">높고 맑은 소리, 소금(1)- 기초편</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=909&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=909&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">높고 맑은 소리, 소금(1)- 동요편</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=908&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=908&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">높고 맑은 소리, 소금(1)- 민요편</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=890&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=890&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">높고 맑은 소리, 소금(2)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=870&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=870&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">단아한 현의 울림, 가야금</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=889&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=889&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">대바람 소리, 대금 - 곡 배우기편</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=888&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=888&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">대바람 소리, 대금 - 기초편</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=863&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=863&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">더불어 함께하는 우리 노래, 민요</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=887&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=887&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">명인의 비법전수, 상령산풀이</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=907&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=907&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">명인이야기 - 박용호편</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=906&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=906&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">명인이야기 - 안숙선편</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=905&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=905&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">명인이야기 - 황병기편</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=904&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=904&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">무용 장구반주</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=921&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=921&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">배워봐요 우리 민요</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=903&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=903&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">부채춤</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=884&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=884&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">선비의 악기, 거문고</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=881&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=881&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">소중한 우리의 소리, 판소리(1)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=872&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=872&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">소중한 우리의 소리, 판소리(2)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=882&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=882&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">소중한 우리의 소리, 판소리(3)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=902&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=902&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">신나는 사물놀이 한마당 - 영남농악가락</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=885&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=885&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">신나는 사물놀이 한마당 - 웃다리 풍물</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=901&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=901&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">아는 만큼 쉬워지는 국악아카데미</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=864&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=864&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">아름다운 노래, 민요</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=873&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=873&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">아름다운 우리 선율, 가곡</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=900&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=900&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">오 판소리(강좌편)- 심청가</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=899&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=899&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">오 판소리(강좌편)- 흥보가</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=898&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=898&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">오 판소리(기초편)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=875&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=875&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">우리악기 이해하기 1(가야금,거문고,아쟁)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=876&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=876&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">우리악기 이해하기 2(대금,피리,해금)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=878&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=878&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">우리악기 이해하기 3(악기분류법,타악기 등)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=897&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=897&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">우리음악 길라잡이</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=883&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=883&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">우리음악 보고듣기</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=874&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=874&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">우리음악 이해하기</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=896&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=896&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">전통음악의 첫걸음, 설장구</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=867&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=867&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">정중동의 멋과 흥, 살풀이춤</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=895&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=895&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">창사</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=894&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=894&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">춘앵전</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=886&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=886&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">학교 교육용 강좌(2010년 제작)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=868&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=868&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">학교 교육용 강좌(2022년 신규)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=893&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=893&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">한국 음악의 장단</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=913&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=913&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">한국음악의 이해-역사편(2023년 신규)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=920&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=920&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">한국음악의 장단 &lt;민속악편&gt;</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=918&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=918&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">한국음악의 장단 &lt;정악편&gt;</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=879&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=879&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">한국의 풍류, 시조(1)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=880&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=880&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">한국의 풍류, 시조(2)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=922&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=922&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">한국의 현악기, 가야금</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=924&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=924&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">한국의 현악기, 거문고</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=892&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=892&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">한량무</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=891&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=891&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">현과 활의 조화, 해금(1)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=869&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=869&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">현과 활의 조화, 해금(2)</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="http://academy.gugak.go.kr/course/active/detail.do?courseActiveSeq=865&amp;srchCategoryTypeCd=CATEGORY_TYPE::NONDEGREE&amp;courseMasterSeq=865&amp;currentMenuId=900001001" target="_blank" rel="noopener noreferrer">호방함과 섬세함의 조화, 피리</a> · 국립국악원 · 서울 서초구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261118164457493480" target="_blank" rel="noopener noreferrer">정원이 즐겁다 겨울 나무(성인)</a> · 서울숲 · 서울 성동구 · <span class="seo-date">2026-12-08 ~ 2026-12-29 (4일)</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261130124919268264" target="_blank" rel="noopener noreferrer">(원데이클래스)자개 미니어처 소반 만들기(성인)</a> · 잠실한강공원 사각사각플레이스 · 사각사각플레이스 · 서울 송파구 · <span class="seo-date">2026-12-18 ~ 2026-12-31 (14일)</span> · 재료비 25,000원</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261209162649136153" target="_blank" rel="noopener noreferrer">(서울시립과학관)내 손 안의 과학 겨울을 담다(가족)</a> · 서울시립과학관 · 서울 노원구 · <span class="seo-date">2026-12-19 ~ 2027-01-22 (2일)</span> · 1인 10,000원</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261221125641173390" target="_blank" rel="noopener noreferrer">(주말) 슈링클스 &lt;캐릭터 네임 키링 만들기&gt;</a> · 잠실한강공원 사각사각플레이스 · 서울 송파구 · <span class="seo-date">접수 2026-12-21~2026-12-27 · 운영 2026-12-21~2026-12-27</span> · 1인 20,000원</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261209145303949093" target="_blank" rel="noopener noreferrer">(성인 대상 과정) 내 손 안의 과학, 겨울을 담다</a> · 서울시립과학관 · 서울 노원구 · <span class="seo-date">접수 2026-12-11~2027-01-26 · 운영 2026-12-22~2027-01-26</span> · 10,000원</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261222134607543221" target="_blank" rel="noopener noreferrer">[강서습지] 강서습지 새를 보다</a> · 강서습지생태공원 · 강서습지생태공원 안내센터 · 서울 강서구 · <span class="seo-date">접수 2026-12-22~2027-01-31 · 운영 2026-12-22~2027-01-31</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124150749104338" target="_blank" rel="noopener noreferrer">(토) 광화문역사탐험대</a> · 광화문광장 · 광화문광장 감사의 정원 프리덤홀 · 서울 종로구 · <span class="seo-date">접수 2026-12-18~2027-02-27 · 운영 2026-12-26~2027-02-27</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120091247104905" target="_blank" rel="noopener noreferrer">(고덕)(일) 한강을 찾아온 겨울철새</a> · 고덕수변생태공원 · 광나루한강공원 고덕수변생태공원 · 서울 강동구 · <span class="seo-date">접수 2026-11-24~2026-12-27 · 운영 2026-12-27</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261219102455644131" target="_blank" rel="noopener noreferrer">2027 백인제가옥 전시해설 예약</a> · 서울역사박물관 백인제가옥 · 서울 종로구 · <span class="seo-date">접수 2026-12-19~2027-01-30 · 운영 2027-01-01~2027-01-31</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261208150306221494" target="_blank" rel="noopener noreferrer">[1월] 아뜰리에 [RAIM] 서울로봇인공지능과학관</a> · 서울로봇인공지능과학관 · 서울 도봉구 · <span class="seo-date">접수 2026-12-10~2027-01-31 · 운영 2027-01-01~2027-01-31</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261203140152669589" target="_blank" rel="noopener noreferrer">북촌문화센터 해설(한국어)</a> · 북촌문화센터 · 서울 종로구 · <span class="seo-date">접수 2026-12-18~2027-12-30 · 운영 2027-01-01~2027-12-31</span> · 무료</li>
+        <li><a href="https://gfac.or.kr/site/main/program/edu/view?id=1202" target="_blank" rel="noopener noreferrer">(관악문화재단 싱글벙글교육센터)꿈꾸는 AI 영상작가(초등학생)</a> · 관악문화재단 싱글벙글교육센터 · 싱글벙글 교육센터 · 서울 관악구 · <span class="seo-date">2027-01-02 ~ 2027-03-27 (13일)</span> · 강좌별 상이</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124094217488897" target="_blank" rel="noopener noreferrer">[개인예약] 2027년 어린이체험실 &#x27;옴팡&#x27; 관람 예약</a> · 서울생활사박물관 · 서울 노원구 · <span class="seo-date">접수 2026-12-19~2027-12-31 · 운영 2027-01-02~2027-12-31</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261222111931710662" target="_blank" rel="noopener noreferrer">겨울이랑 전래하자</a> · 암사생태공원 · 서울 강동구 · <span class="seo-date">접수 2026-12-22~2027-01-16 · 운영 2027-01-04~2027-01-16</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261221165812098974" target="_blank" rel="noopener noreferrer">암사생태공원의 겨울이야기</a> · 암사생태공원 · 서울 강동구 · <span class="seo-date">접수 2026-12-21~2027-01-29 · 운영 2027-01-04~2027-01-29</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261218151924062192" target="_blank" rel="noopener noreferrer">(겨울방학특강)백제왕성, 수상한 우물의 비밀(초등 가족)</a> · 한성백제박물관 · 서울 송파구 · <span class="seo-date">2027-01-05 ~ 2027-01-23 (2일)</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261210140537110053" target="_blank" rel="noopener noreferrer">(서울역사박물관)2027 겨울방학 우리 가족 박물관 여행(초등)</a> · 서울역사박물관 · 서울 종로구 · <span class="seo-date">2027-01-05 ~ 2027-01-08 (4일)</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261209112602895714" target="_blank" rel="noopener noreferrer">(수/금) 겨울방학 특별 프로그램 - 곤충 디스커버리</a> · 불암산나비정원 · 서울 노원구 · <span class="seo-date">접수 2026-12-14~2027-02-25 · 운영 2027-01-06~2027-02-26</span> · 10,000원</li>
+        <li><a href="https://gfac.or.kr/site/main/program/edu/view?id=1199" target="_blank" rel="noopener noreferrer">(관악문화재단 싱글벙글교육센터)(원데이클래스)오늘의 작업실(성인)</a> · 관악문화재단 싱글벙글교육센터 · 싱글벙글 교육센터 · 서울 관악구 · <span class="seo-date">2027-01-07 ~ 2027-03-25 (12일)</span> · 강좌별 상이</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260318140757709753" target="_blank" rel="noopener noreferrer">(원데이클래스)원데이 플랜트 열두달의 꽃잎(성인)</a> · 노원정원지원센터 · 서울 노원구 · <span class="seo-date">2027-01-07 ~ 2027-01-21 (2일)</span> · 10,000원</li>
+        <li><a href="https://www.presseum.or.kr/program/programs/current-education/2026winter-edu-2/" target="_blank" rel="noopener noreferrer">(신문박물관)(겨울방학특강)토요놀이교실(초등 1~3학년)</a> · 신문박물관 · 서울 종로구 · <span class="seo-date">2027-01-09 ~ 2027-01-23 (3일)</span> · 17,000원</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261211183623485512" target="_blank" rel="noopener noreferrer">(토) 네이쳐 LAB - 겨울잠을 자는 동물들</a> · 불암산나비정원 · 서울 노원구 · <span class="seo-date">접수 2026-12-14~2027-02-26 · 운영 2027-01-09~2027-02-27</span> · 10,000원</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261218093407908135" target="_blank" rel="noopener noreferrer">(토) 다함께 숲·향·차</a> · 한남공원이용지원센터 · 남산한남웨딩가든(한국숲정원) · 서울 용산구 · <span class="seo-date">접수 2026-12-20~2027-01-28 · 운영 2027-01-09~2027-01-30</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261218100612195250" target="_blank" rel="noopener noreferrer">(토) 호시탐탐 남산탐험 - 꽁꽁 겨울숲, 얼쑤 가족놀이!</a> · 한남공원이용지원센터 · 서울 용산구 · <span class="seo-date">접수 2026-12-20~2027-01-28 · 운영 2027-01-09~2027-01-30</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261217141334982364" target="_blank" rel="noopener noreferrer">사대부본색 정원용 전시 연계 특강(성인)</a> · 서울역사박물관 · 서울 종로구 · <span class="seo-date">2027-01-09</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261218102145451698" target="_blank" rel="noopener noreferrer">(일) 호시탐탐 남산탐험 - 새들의 겨울 생존법</a> · 한남공원이용지원센터 · 서울 용산구 · <span class="seo-date">접수 2026-12-20~2027-01-28 · 운영 2027-01-10~2027-01-31</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261222133847347298" target="_blank" rel="noopener noreferrer">겨울숲 서바이벌</a> · 암사생태공원 · 서울 강동구 · <span class="seo-date">접수 2026-12-22~2027-01-17 · 운영 2027-01-10~2027-01-17</span> · 무료</li>
+        <li><a href="https://modu.museum.go.kr/learn/detail/10652" target="_blank" rel="noopener noreferrer">(국립중앙박물관)공간 오감 전시 학습(성인)</a> · 국립중앙박물관 · 서울 용산구 · <span class="seo-date">2027-01-12 ~ 2027-01-30 (9일)</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261211092928229718" target="_blank" rel="noopener noreferrer">(청계천박물관)2027 겨울방학 청계천 판잣집 모형 만들기(예비 초2~4)</a> · 청계천박물관 · 서울 성동구 · <span class="seo-date">2027-01-12 ~ 2027-01-21 (6일)</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261203103220195107" target="_blank" rel="noopener noreferrer">2027 겨울방학특강 과학 실험 교육(예비 중1~3)</a> · 서울시립과학관 · 서울 노원구 · <span class="seo-date">접수 2026-12-10~2027-01-22 · 운영 2027-01-12~2027-01-22</span> · 10,000원</li>
+        <li><a href="https://forms.gle/8ZAA9PYeufCNJXZR9" target="_blank" rel="noopener noreferrer">붓끝의 풍경 산수화 그리기(성인)</a> · 명원박물관 · 국민대학교 명원박물관 · 서울 성북구 · <span class="seo-date">2027-01-12 ~ 2027-01-26 (3일)</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261219144652011483" target="_blank" rel="noopener noreferrer">서울형 키즈카페 한성백제박물관점 2027년 1월 운영</a> · 서울백제어린이박물관 · 서울 송파구 · <span class="seo-date">접수 2026-12-22~2027-01-30 · 운영 2027-01-12~2027-01-30</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261208133827350573" target="_blank" rel="noopener noreferrer">(서울생활사박물관)2027 겨울방학 가족 캔버스 액자 만들기(초등·무료)</a> · 서울생활사박물관 · 서울 노원구 · <span class="seo-date">2027-01-13 ~ 2027-01-22 (6일)</span> · 무료</li>
+        <li><a href="https://namu.sdm.go.kr/web/main/education/class/view?epIdx=26367" target="_blank" rel="noopener noreferrer">(서대문자연사박물관)(박물관교실)꿀잠, 겨울잠(유치부 7세)</a> · 서대문자연사박물관 · 서울 서대문구 · <span class="seo-date">2027-01-16</span> · 16,000원(연간회원 13,000원·서대문구민 11,000원)</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261111102156024368" target="_blank" rel="noopener noreferrer">배틀봇 워리어스 로봇 체험(초등)</a> · 서울퓨처랩 · 서울 강서구 · <span class="seo-date">공식 페이지 확인</span> · 무료</li>
+      </ul>
+      <h3 class="seo-region-head">부산 (35건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://www.sasang.go.kr/user/apply/view.sasang?couIdx=14221&amp;menuCd=DOM_000001003014000000&amp;pageIndex=1" target="_blank" rel="noopener noreferrer">한지 가면 만들기(유아·초등 가족)</a> · 사상생활사박물관 · 부산 사상구 · <span class="seo-date">2026-12-26</span> · 무료 · 마감 임박</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1110045" target="_blank" rel="noopener noreferrer">(겨울방학특강)부캉이와 떠나는 부산 바다 대탐험(초등 1~3학년)</a> · 화명도서관 · 부산 북구 · <span class="seo-date">2027-01-05 ~ 2027-01-23 (2일)</span> · 재료비 20,000원 · 마감 임박</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1110042" target="_blank" rel="noopener noreferrer">(겨울방학특강)처음 만나는 학교, 처음 쓰는 일기(예비 초등 1학년)</a> · 화명도서관 · 부산 북구 · <span class="seo-date">2027-01-05 ~ 2027-01-26 (2일)</span> · 재료비 10,000원 · 마감 임박</li>
+        <li><a href="https://reserve.busan.go.kr/exprn/view.do?progrmSn=20&amp;resveGroupSn=49" target="_blank" rel="noopener noreferrer">【화명수목원】 주말 테마가 있는 자연물 만들기</a> · 푸른도시가꾸기사업소 화명수목원 · 화명수목원 · 부산 북구 · <span class="seo-date">접수 2026-12-20~2027-01-20 · 운영 2027-01-01~2027-01-31</span> · 무료</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1110121" target="_blank" rel="noopener noreferrer">[금곡 겨울방학특강] 나노의 세계, 현미경 속 작은 우주(초등 3~6학년)</a> · 금곡도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-15~2026-12-31 · 운영 2027-01-02~2027-01-23</span> · 무료 · 재료비 25,000원</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1110120" target="_blank" rel="noopener noreferrer">[금곡 겨울방학특강] 돈의 비밀을 찾아라! 경제 탐험대(초등 3~4학년)</a> · 금곡도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-15~2026-12-31 · 운영 2027-01-02~2027-01-23</span> · 무료 · 재료비 20,000원</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1110118" target="_blank" rel="noopener noreferrer">[금곡 겨울방학특강] 지구지키미 환경원정대(초등 1~2학년)</a> · 금곡도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-15~2026-12-31 · 운영 2027-01-02~2027-01-23</span> · 무료 · 재료비 22,000원</li>
+        <li><a href="https://reserve.busan.go.kr/exprn/view.do?progrmSn=2801&amp;resveGroupSn=43" target="_blank" rel="noopener noreferrer">부산근현대역사관 상설전시 도슨트 전시해설(2027년 1월)</a> · 부산근현대역사관 · 부산근현대역사관 본관 · 부산 중구 · <span class="seo-date">접수 2026-12-17~2027-01-22 · 운영 2027-01-02~2027-01-31</span> · 무료</li>
+        <li><a href="https://reserve.busan.go.kr/lctre/view.do?progrmSn=25893&amp;resveGroupSn=112" target="_blank" rel="noopener noreferrer">[겨울방학특강] 맛있는 상상, 즐거운 요리!(초등 1~4학년)</a> · 아동보호종합센터 · 부산광역시 아동보호종합센터 · 부산 서구 · <span class="seo-date">접수 2026-12-16~2027-01-03 · 운영 2027-01-04~2027-01-18</span> · 무료 · 재료비 18,000원</li>
+        <li><a href="https://reserve.busan.go.kr/lctre/view.do?progrmSn=25892&amp;resveGroupSn=112" target="_blank" rel="noopener noreferrer">[겨울방학특강] 알쏭달쏭 과학, 알록달록 미술(초등 1~4학년)</a> · 아동보호종합센터 · 부산광역시 아동보호종합센터 · 부산 서구 · <span class="seo-date">접수 2026-12-16~2027-01-03 · 운영 2027-01-04~2027-01-18</span> · 무료 · 재료비 10,000원</li>
+        <li><a href="https://www.ndswc.or.kr/07/03.php" target="_blank" rel="noopener noreferrer">낙동복지관 2027년 1월 교육문화 프로그램, 12월 21일(월)오전 9시 선착순 접수</a> · 낙동종합사회복지관 · 부산 강서구 · <span class="seo-date">2027-01-04 ~ 2027-01-22 (2일)</span> · 수강료·재료비 강좌별 상이</li>
+        <li><a href="https://home.pen.go.kr/yeyak/exprn/selectExprnInfo.do?contestAt=N&amp;exprnSeq=1874&amp;exprnPeriodSeq=6473" target="_blank" rel="noopener noreferrer">(부산 부산진구)부산수학문화관 겨울방학 3D프린팅 무료 체험(초등 1~6 가족)</a> · 부산수학문화관 · 부산 부산진구 · <span class="seo-date">2027-01-05 ~ 2027-01-22 (12일)</span> · 무료</li>
+        <li><a href="https://home.pen.go.kr/yeyak/edu/lib/selectEduInfo.do?eduSeq=16343" target="_blank" rel="noopener noreferrer">(부산 해운대구)해운대도서관 2027 겨울방학특강, 신나는 영어 놀이터(초등 4~6)</a> · 해운대도서관 · 부산광역시해운대도서관 본관 · 부산 해운대구 · <span class="seo-date">2027-01-05 ~ 2027-01-08 (4일)</span> · 무료 · 교재비·재료비 5,000원</li>
+        <li><a href="https://home.pen.go.kr/yeyak/exprn/selectExprnInfo.do?exprnSeq=1875&amp;exprnPeriodSeq=6482" target="_blank" rel="noopener noreferrer">(부산교육역사관)(겨울방학특강)역사학습탐험대(초등 3~6학년)</a> · 부산교육역사관 · 부산 사하구 · <span class="seo-date">2027-01-05 ~ 2027-01-15 (2일)</span> · 무료</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1109549" target="_blank" rel="noopener noreferrer">[2027 겨울방학특강] 문해력 탄탄! 그림책 한글놀이(유아·2027년 초등 입학예정자)</a> · 만덕도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-16~2027-01-04 · 운영 2027-01-05~2027-01-21</span> · 무료 · 재료비 10,000원</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1109909" target="_blank" rel="noopener noreferrer">[솔밭작은도서관 겨울방학특강] 생각이 자라는 AI 창작교실(초등 1~3학년)</a> · 솔밭작은도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-16~2026-12-26 · 운영 2027-01-05~2027-01-14</span> · 무료</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1110043" target="_blank" rel="noopener noreferrer">[화명 겨울방학특강] 반가워요! 놀이로 시작하는 AI코딩 첫걸음(초등 1~2학년)</a> · 화명도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-15~2026-12-24 · 운영 2027-01-05~2027-01-21</span> · 무료</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1109770" target="_blank" rel="noopener noreferrer">[덕천도서관] 2027년 어린이 겨울방학특강 그리스로마신화로 여는 세계(초등 3~6학년)</a> · 덕천도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-09~2026-12-24 · 운영 2027-01-06~2027-01-22</span> · 무료 · 재료비 7,000원</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1109700" target="_blank" rel="noopener noreferrer">[겨울방학] 과학으로 떠나는 신나는 탐험(초등 1~3학년)</a> · 상학작은도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-15~2027-01-05 · 운영 2027-01-07~2027-01-19</span> · 무료 · 재료비 20,000원</li>
+        <li><a href="https://reserve.busan.go.kr/lctre/view.do?progrmSn=25894&amp;resveGroupSn=112" target="_blank" rel="noopener noreferrer">[겨울방학특강] Winter Story with Songs(초등 1~3학년)</a> · 아동보호종합센터 · 부산광역시 아동보호종합센터 · 부산 서구 · <span class="seo-date">접수 2026-12-16~2027-01-06 · 운영 2027-01-07~2027-01-28</span> · 무료</li>
+        <li><a href="https://library.busan.go.kr/busanlibrary/module/teach/detail.do?teach_idx=4818&amp;menu_idx=68" target="_blank" rel="noopener noreferrer">(부산 사상구)부산도서관 2027 겨울방학특강, 어린이 삼국유사 탐험대(초등 1~3)</a> · 부산도서관 · 부산 사상구 · <span class="seo-date">2027-01-08 ~ 2027-01-29 (4일)</span> · 무료 · 재료비 10,000원</li>
+        <li><a href="https://www.bsseogu.go.kr/amlib/portal/edu/list.do?mid=0704000000" target="_blank" rel="noopener noreferrer">(부산 서구)서구아미드림도서관 2027 겨울방학특강 모집(유아·초등)</a> · 서구아미드림도서관 · 부산 서구 · <span class="seo-date">2027-01-08 ~ 2027-01-30 (2일)</span> · 무료~재료비 18,000원</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1110167" target="_blank" rel="noopener noreferrer">[2027년 겨울방학특강] 신나는 전래놀이 탐험대(A)(초등 1~3학년)</a> · 덕천도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-16~2026-12-29 · 운영 2027-01-08~2027-01-29</span> · 무료 · 재료비 3,000원</li>
+        <li><a href="https://naver.me/FYrZ1iRn" target="_blank" rel="noopener noreferrer">(부산 중구)보수동어린이도서관 1월 무료 동화구연 &#x27;향기나는 동화구연&#x27;(4~6세)</a> · 보수동어린이도서관 · 보수동책방골목어린이도서관 · 부산 중구 · <span class="seo-date">2027-01-09 ~ 2027-01-30 (4일)</span> · 무료</li>
+        <li><a href="https://cafe.daangn.com/hasdilbang-choe/posts/북두칠성도서관-도담도담-아카데미-1월-원데이-특강-초등-25학년-무료-A0ngbzKd" target="_blank" rel="noopener noreferrer">북두칠성도서관 도담도담 아카데미 1월 원데이 특강, 초등 2~5학년 무료</a> · 북두칠성도서관 · 부산 동구 · <span class="seo-date">2027-01-09 ~ 2027-01-23 (3일)</span> · 무료</li>
+        <li><a href="https://library.gijang.go.kr/portal/edu/gijang/view.do?idx=1690&amp;mId=1101000000" target="_blank" rel="noopener noreferrer">(겨울방학특강)지구촌 여행 세계 속, 내가 쏙!(초등 3~4학년)</a> · 기장도서관 · 부산 기장군 · <span class="seo-date">2027-01-12 ~ 2027-01-14 (3일)</span> · 재료비 10,000원</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1109734" target="_blank" rel="noopener noreferrer">[덕천도서관] 2027년 겨울방학독서교실 어린이 건축교실(초등 3~5학년)</a> · 덕천도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-10~2026-12-24 · 운영 2027-01-12~2027-01-14</span> · 무료 · 재료비 15,000원</li>
+        <li><a href="https://cafe.daangn.com/hasdilbang-choe/posts/북두칠성도서관-1월-원데이클래스-허브꽃식초-만들기-1월-14일-dlkVx6eP" target="_blank" rel="noopener noreferrer">북두칠성도서관 1월 원데이클래스, 허브꽃식초 만들기(1월 14일)</a> · 북두칠성도서관 · 부산 동구 · <span class="seo-date">2027-01-14</span> · 1인 30,000원</li>
+        <li><a href="https://www.sasang.go.kr/user/apply/view.sasang?menuCd=DOM_000001003026000000&amp;couIdx=14210&amp;pageIndex=1" target="_blank" rel="noopener noreferrer">옥효진 선생님과 함께하는 경제특강A(초등 2~3학년)</a> · 주례3동 행정복지센터 · 주례3동행정복지센터 · 부산 사상구 · <span class="seo-date">2027-01-14 ~ 2027-01-15 (2일)</span> · 재료비 별도</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1110344" target="_blank" rel="noopener noreferrer">[화명도서관] 2027년 가람슬기 어린이 독서회 신규회원모집</a> · 화명도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-22~2027-01-04 · 운영 2027-01-15~2027-12-10</span> · 무료</li>
+        <li><a href="https://www.bsbukgu.go.kr/reservation/index.bsbukgu?menuCd=DOM_000001801003000000&amp;mode=view&amp;programIdx=1110123" target="_blank" rel="noopener noreferrer">[금곡도서관] 겨울방학 독서교실 &lt;역사타임머신 방탈출형 캠프&gt;(초등 3~5학년)</a> · 금곡도서관 · 부산 북구 · <span class="seo-date">접수 2026-12-15~2027-01-10 · 운영 2027-01-19~2027-01-21</span> · 무료 · 재료비 18,000원</li>
+        <li><a href="https://www.sasang.go.kr/user/apply/view.sasang?menuCd=DOM_000001003026000000&amp;couIdx=14212&amp;pageIndex=1" target="_blank" rel="noopener noreferrer">(원데이클래스)용돈에서 시작하는 우리아이 경제교육(성인)</a> · 주례3동 행정복지센터 · 주례3동행정복지센터 · 부산 사상구 · <span class="seo-date">2027-01-23</span> · 무료</li>
+        <li><a href="https://wbusan.dureraum.org/edu/detail?eduId=8835" target="_blank" rel="noopener noreferrer">슬기로운 방학생활 가족과 만드는 영상 타임캡슐(초등 4~예비 중1)</a> · 서부산영상미디어센터 · 부산 강서구 · <span class="seo-date">2027-01-23</span> · 10,000원</li>
+        <li><a href="https://cafe.daangn.com/hasdilbang-choe/posts/북두칠성도서관-퍼스널-메이크업-원데이클래스-1월-27일-dYL1Xq6P" target="_blank" rel="noopener noreferrer">북두칠성도서관 퍼스널 메이크업 원데이클래스(1월 27일)</a> · 북두칠성도서관 · 부산 동구 · <span class="seo-date">2027-01-27</span> · 1인 30,000원</li>
+        <li><a href="https://cafe.daangn.com/hasdilbang-choe/posts/부산진구-가야2동주민센터-초등16학년-겨울방학-독서논술-특강-dXnBZ6GA" target="_blank" rel="noopener noreferrer">(부산진구 가야2동주민센터)초등1~6학년 겨울방학 독서논술 특강</a> · 가야2동주민센터 · 부산 부산진구 · <span class="seo-date">공식 페이지 확인</span> · 상세 확인</li>
+      </ul>
+      <h3 class="seo-region-head">광주 (26건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">2026년 원리를 배우는 통기타교실</a> · 광산문화원 생활문화센터 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 40,000원</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">건강요가&amp;명상</a> · 우산동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">광산KC난타 기초반</a> · 광산문화원 생활문화센터 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">광산오카소리 앙상블</a> · 광산문화원 생활문화센터 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 30,000원</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">노래교실</a> · 우산동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">라인댄스(중급반)</a> · 우산동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">라인댄스(초급반)</a> · 우산동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">명심보감 한문교실</a> · 우산동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">음악난타</a> · 우산동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">캘리그라피</a> · 우산동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">한국전통무용</a> · 광산문화원 생활문화센터 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">해늘가야금</a> · 광산문화원 생활문화센터 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 60,000원</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">해피요가</a> · 우산동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">힐링건강댄스</a> · 광산문화원 생활문화센터 · 광주 광산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 20,000원</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">라인댄스(중급)</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-02~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">소셜댄스(사교댄스)</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-06~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">에너지팍 웃음팍 써니 노래교실</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-06~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">통증조절 필라테스</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-06~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">독서 토론(매월 첫째주 수요일 / 월 1회)</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-07~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">손뜨개</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-07~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">고고장구</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-08~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">기초부터 실무까지 배우는 컴퓨터교실</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-08~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">클래식 음악과 함께하는 힐링 여행</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-08~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">원어민 영어교실(초급)</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-19~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">원어민 영어교실(중급)</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-01-20~2026-12-31</span> · 무료</li>
+        <li><a href="https://edu.gwangsan.go.kr/" target="_blank" rel="noopener noreferrer">라인댄스(초급)</a> · 신가동주민자치회 · 광주 광산구 · <span class="seo-date">접수 2025-12-17~2026-12-31 · 교육 2026-02-06~2026-12-31</span> · 무료</li>
+      </ul>
+      <h3 class="seo-region-head">경기 (10건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://sugang.gm.go.kr/ilms/learning/learningDetail.do?lng_id=LEARNING_00092572" target="_blank" rel="noopener noreferrer">노래교실</a> · 경기도 광명시 철산1동주민자치회 · 경기 광명시 · <span class="seo-date">접수 2026-09-17~2026-12-25 · 교육 2026-10-01~2026-12-31</span> · 60,000원 · 마감 임박</li>
+        <li><a href="https://yjcc.yangju.go.kr/museum/eduLctreWebView.do?key=2608&amp;eduLctreNo=13177" target="_blank" rel="noopener noreferrer">(양주시립회암사지박물관)(원데이클래스)삼베화병 만들기(성인)</a> · 양주시립회암사지박물관 · 회암사지박물관 · 경기 양주시 · <span class="seo-date">2026-12-26</span> · 10,000원 · 마감 임박</li>
+        <li><a href="https://yjcc.yangju.go.kr/museum/eduLctreWebView.do?key=2608&amp;eduLctreNo=13179" target="_blank" rel="noopener noreferrer">(양주시립회암사지박물관)(원데이클래스)나만의 텀블러 하루완성(성인)</a> · 양주시립회암사지박물관 · 회암사지박물관 · 경기 양주시 · <span class="seo-date">2026-12-27</span> · 10,000원 · 마감 임박</li>
+        <li><a href="https://www.anseong.go.kr/edu/main.do" target="_blank" rel="noopener noreferrer">문해교육 중등학력 인정 1단계</a> · 경기도 안성시 · 경기 안성시 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://www.anseong.go.kr/edu/main.do" target="_blank" rel="noopener noreferrer">문해교육 중등학력 인정 2단계(예비)</a> · 경기도 안성시 · 경기 안성시 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://www.anseong.go.kr/edu/main.do" target="_blank" rel="noopener noreferrer">문해교육 초등학력 인정 1단계</a> · 경기도 안성시 · 경기 안성시 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://www.anseong.go.kr/edu/main.do" target="_blank" rel="noopener noreferrer">문해교육 초등학력 인정 2단계</a> · 경기도 안성시 · 경기 안성시 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://www.anseong.go.kr/edu/main.do" target="_blank" rel="noopener noreferrer">문해교육 초등학력 인정 3단계</a> · 경기도 안성시 · 경기 안성시 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://sugang.gm.go.kr/ilms/learning/learningDetail.do?lng_id=LEARNING_00092571" target="_blank" rel="noopener noreferrer">체력단련실(10월 ~ 12월)</a> · 경기도 광명시 철산1동주민자치회 · 경기 광명시 · <span class="seo-date">접수 2026-09-17~2026-12-31 · 교육 2026-10-01~2026-12-31</span> · 60,000원</li>
+        <li><a href="https://sugang.gm.go.kr/ilms/learning/learningDetail.do?lng_id=LEARNING_00092227" target="_blank" rel="noopener noreferrer">힐링노래교실</a> · 경기도 광명시 철산3동주민자치회 · 경기 광명시 · <span class="seo-date">접수 2026-09-16~2026-12-31 · 교육 2026-10-01~2026-12-31</span> · 60,000원</li>
+      </ul>
+      <h3 class="seo-region-head">제주 (6건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://org.jje.go.kr/lib" target="_blank" rel="noopener noreferrer">토요 시네마</a> · 제남도서관 · 제주 서귀포시 · <span class="seo-date">접수 2026-01-03~2026-12-26 · 교육 2026-01-03~2026-12-26</span> · 무료 · 마감 임박</li>
+        <li><a href="https://org.jje.go.kr/lib" target="_blank" rel="noopener noreferrer">그림책 [365] 마라톤</a> · 제남도서관 · 제주 서귀포시 · <span class="seo-date">접수 2026-01-02~2026-12-31 · 교육 2026-01-02~2026-12-30</span> · 무료</li>
+        <li><a href="https://org.jje.go.kr/lib" target="_blank" rel="noopener noreferrer">어린이 독서퀴즈</a> · 제남도서관 · 제주 서귀포시 · <span class="seo-date">접수 2026-01-02~2026-12-30 · 교육 2026-01-02~2026-12-30</span> · 무료</li>
+        <li><a href="https://org.jje.go.kr/lib" target="_blank" rel="noopener noreferrer">어린이 독서퀴즈</a> · 한수풀도서관 · 제주 제주시 · <span class="seo-date">접수 2026-01-02~2026-12-30 · 교육 2026-01-02~2026-12-30</span> · 무료</li>
+        <li><a href="https://org.jje.go.kr/lib" target="_blank" rel="noopener noreferrer">어린이 독서퀴즈</a> · 송악도서관 · 제주 서귀포시 · <span class="seo-date">접수 2026-05-19~2026-12-30 · 교육 2026-05-19~2026-12-30</span> · 무료</li>
+        <li><a href="https://org.jje.go.kr/lib/index.jje?menuCd=DOM_000000803000000000" target="_blank" rel="noopener noreferrer">(겨울방학특강)반짝반짝, 동시 놀이터(초등 3~4학년)</a> · 조천읍도서관 · 제주 제주시 · <span class="seo-date">2027-01-03 ~ 2027-01-31 (5일)</span> · 무료</li>
+      </ul>
+      <h3 class="seo-region-head">강원 (5건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://modu.museum.go.kr/learn/detail/10513" target="_blank" rel="noopener noreferrer">춘박 명품 톺아보기(성인)</a> · 국립춘천박물관 · 강원 춘천시 · <span class="seo-date">2026-12-23</span> · 무료 · 마감 임박</li>
+        <li><a href="https://www.cwg.go.kr/edu/index.do" target="_blank" rel="noopener noreferrer">인생2막 반딧불 문해학교 운영</a> · 철원군평생학습관 · 강원 철원군 · <span class="seo-date">접수 2026-01-02~2026-12-31 · 교육 2026-03-09~2026-12-12</span> · 무료</li>
+        <li><a href="https://www.cwg.go.kr/edu/index.do" target="_blank" rel="noopener noreferrer">찾아가는 문해교육 운영</a> · 철원군평생학습관 · 강원 철원군 · <span class="seo-date">접수 2026-01-02~2026-12-31 · 교육 2026-03-09~2026-12-12</span> · 무료</li>
+        <li><a href="https://lib.gwe.go.kr/yylib/menu/2614/lecture-event/10019" target="_blank" rel="noopener noreferrer">(겨울방학특강)전쟁으로 보는 세계사(초등 4~중학생)</a> · 양양교육도서관 · 강원 양양군 · <span class="seo-date">2027-01-19 ~ 2027-01-29 (2일)</span> · 무료</li>
+        <li><a href="https://lib.gwe.go.kr/sclib/menu/3904/lecture-event/9984" target="_blank" rel="noopener noreferrer">(속초교육도서관)(겨울방학특강)꽃피는 민화, 복을 담다(초등 2~6학년)</a> · 속초교육도서관 · 강원 속초시 · <span class="seo-date">2027-01-19 ~ 2027-01-27 (6일)</span> · 무료 · 재료비 20,000원</li>
+      </ul>
+      <h3 class="seo-region-head">대구 (3건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://www.dong.daegu.kr/80edu/" target="_blank" rel="noopener noreferrer">찾아가는 평생학습(배달강좌)</a> · 대구광역시 동구청 · 대구 동구 · <span class="seo-date">접수 2026-02-06~2026-12-31 · 교육 2026-03-04~2026-12-31</span> · 무료</li>
+        <li><a href="https://www.dong.daegu.kr/80edu/" target="_blank" rel="noopener noreferrer">동구 온(On)동네 평생학습</a> · 대구광역시 동구청 · 대구 동구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-04-01~2026-12-31</span> · 무료</li>
+        <li><a href="https://daegu.museum.go.kr/prog/edu/kor/sub04_01/view.do?eduId=EDU_0000000000001081" target="_blank" rel="noopener noreferrer">(국립대구박물관)2027 겨울방학 달구벌 역사·공예 가족 체험(초등·무료)</a> · 국립대구박물관 · 대구 수성구 · <span class="seo-date">2026-12-24 ~ 2027-01-02 (2일)</span> · 무료</li>
+      </ul>
+      <h3 class="seo-region-head">충남 (2건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://asan.go.kr/naeil/program/?location_set=&amp;m_mode=list" target="_blank" rel="noopener noreferrer">(원데이클래스)글라스아트 액막이 도어벨 만들기(성인)</a> · 청년아지트 나와유 · 청년아지트 나와유 온양점 · 충남 아산시 · <span class="seo-date">2027-01-05</span> · 15,000원 · 마감 임박</li>
+        <li><a href="https://gongju.museum.go.kr/prog/eduPrgrm/kor/sub03_01/view.do?prgrmNo=1086" target="_blank" rel="noopener noreferrer">(국립공주박물관)2027 겨울방학 무령왕릉 은잔 모빌 만들기(5~7세·무료)</a> · 국립공주박물관 · 충남 공주시 · <span class="seo-date">2027-01-16 ~ 2027-02-20 (2일)</span> · 무료</li>
+      </ul>
+      <h3 class="seo-region-head">경북 (1건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://gyeongju.museum.go.kr/kor/html/sub03/0302.html?mng_no=1445&amp;mode=V" target="_blank" rel="noopener noreferrer">(국립경주박물관)2027 겨울방학 신라유산 자율 활동지 체험(누구나)</a> · 국립경주박물관 · 경북 경주시 · <span class="seo-date">2026-12-23 ~ 2027-01-27 (6일)</span> · 무료</li>
+      </ul>
+      <h3 class="seo-region-head">대전 (1건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://daedeok.kbsostudy.com" target="_blank" rel="noopener noreferrer">2026 민간자격증 취득 온라인 무료강좌</a> · 대전광역시 대덕구청+KBS미디어 평생교육센터 · 대전 대덕구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span> · 무료</li>
+      </ul>
+      <h3 class="seo-region-head">인천 (1건)</h3>
+      <ul class="seo-courses">
+        <li><a href="https://incheonlib.go.kr/mch/pgm/view.do?mnidx=374&amp;nttId=2329" target="_blank" rel="noopener noreferrer">(겨울방학특강)그리스로마신화 영웅과 별자리 이야기(초등 4~6학년)</a> · 인천도서관 · 인천 남동구 · <span class="seo-date">2027-01-11 ~ 2027-01-14 (4일)</span> · 무료</li>
+      </ul>
+    </details>
+    <details class="seo-details" id="seo-closed-courses">
+      <summary>마감된 강좌 3건 보기</summary>
+      <ul class="seo-courses">
+        <li><a href="https://greenxmas-guide.vercel.app" target="_blank" rel="noopener noreferrer">12월 19일(토)선샤인 그린 크리스마스 마켓, 입장 무료 · 선샤인밀양테마파크</a> · 선샤인밀양테마파크 · 경남 밀양시 · <span class="seo-date">2026-12-19</span> · 입장 무료 · 참여권 1인 10,000원</li>
+        <li><a href="https://naver.me/5nhmxLfM" target="_blank" rel="noopener noreferrer">초등 4~6학년 무료 문화유산 교육, 동아대 석당박물관 &#x27;B-헤리티지 월드&#x27; 12월 19일</a> · 동아대 석당박물관 · 부산 서구 · <span class="seo-date">2026-12-19</span> · 무료</li>
+        <li><a href="https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119164600390690" target="_blank" rel="noopener noreferrer">(원데이클래스)유럽풍 타일 냄비받침 만들기(성인)</a> · 중랑목재문화체험장 · 서울 중랑구 · <span class="seo-date">공식 페이지 확인</span> · 무료</li>
+      </ul>
+    </details>
+  </section>
+  <!-- SEO-INDEX-END -->
 
   <footer class="footer" id="banner-notice">
     <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 2026-12-22 (공식 공고 54건 + 공공데이터 271건 + 지자체 통합예약 36건 · 총 361건)<br/>
@@ -553,6 +1003,10 @@ try {
   const t = sessionStorage.getItem("kclassall_tab_v1");
   if (t === "list" || t === "map" || t === "cal") state.tab = t;
 } catch(e){}
+try {
+  const qt = new URLSearchParams(location.search).get("tab");
+  if (qt === "list" || qt === "map" || qt === "cal") state.tab = qt;
+} catch(e){}
 
 function saveState(){
   try { sessionStorage.setItem("kclassall_filter_v4", JSON.stringify({ cat: state.cat, reg: state.reg, district: state.district || "all", fee: state.fee || "all", q: state.q || "" })); } catch(e){}
@@ -585,7 +1039,7 @@ function renderDistrictRow(){
     row.innerHTML = "";
     return;
   }
-  const base = ITEMS.filter((it) => it.region === state.reg && matchNonPlace(it));
+  const base = ITEMS.filter((it) => it.region === state.reg && matchNonPlace(it) && (state.cat === "closed" || it.status !== "closed"));
   const cnt = {};
   base.forEach((it) => { const d = it.district || "기타"; cnt[d] = (cnt[d] || 0) + 1; });
   if (state.district !== "all" && !cnt[state.district]) cnt[state.district] = 0;
@@ -604,7 +1058,7 @@ function renderDistrictRow(){
 }
 
 function renderRegionRow(){
-  const base = ITEMS.filter(matchNonPlace);
+  const base = ITEMS.filter((it) => matchNonPlace(it) && (state.cat === "closed" || it.status !== "closed"));
   const cnt = {};
   base.forEach((x) => { cnt[x.region] = (cnt[x.region] || 0) + 1; });
   if (state.reg !== "all" && !cnt[state.reg]) cnt[state.reg] = 0;
@@ -632,9 +1086,10 @@ function applyFilters(){
 }
 
 function initCounts(){
-  $("#cnt-all").textContent = ITEMS.length;
-  $("#cnt-kid").textContent = ITEMS.filter((x) => x.cat === "kid").length;
-  $("#cnt-adult").textContent = ITEMS.filter((x) => x.cat === "adult").length;
+  const active = ITEMS.filter((x) => x.status !== "closed");
+  $("#cnt-all").textContent = active.length;
+  $("#cnt-kid").textContent = active.filter((x) => x.cat === "kid").length;
+  $("#cnt-adult").textContent = active.filter((x) => x.cat === "adult").length;
   $("#cnt-soon").textContent = ITEMS.filter((x) => x.status === "soon").length;
   $("#cnt-closed").textContent = ITEMS.filter((x) => x.status === "closed").length;
   renderRegionRow();
@@ -661,6 +1116,8 @@ function updateBanner(){
 function filteredItems(){
   return ITEMS.filter((it) => {
     if (!matchNonPlace(it)) return false;
+    // 마감 강좌는 '마감' 탭(state.cat === "closed")에서만 노출
+    if (state.cat !== "closed" && it.status === "closed") return false;
     if (state.reg !== "all" && it.region !== state.reg) return false;
     if (state.reg !== "all" && state.district !== "all" && it.district !== state.district) return false;
     return true;
@@ -913,7 +1370,14 @@ function closeCalSheet(){
 let map = null, mapInited = false, mapLayer = null, myMarker = null, mapStatus = "all";
 
 function mapItems(){
-  return filteredItems().filter((it) => (mapStatus === "all" || it.status === mapStatus) && typeof it.lat === "number" && typeof it.lng === "number");
+  // 지도는 기본 상태에서 361개 마커 전체를 유지한다. (목록의 마감 숨김과 별개로 지도 자체 상태 칩 사용)
+  return ITEMS.filter((it) => {
+    if (!matchNonPlace(it)) return false;
+    if (state.reg !== "all" && it.region !== state.reg) return false;
+    if (state.reg !== "all" && state.district !== "all" && it.district !== state.district) return false;
+    if (mapStatus !== "all" && it.status !== mapStatus) return false;
+    return typeof it.lat === "number" && typeof it.lng === "number";
+  });
 }
 function setMapNote(text){ const el = $("#map-note"); if (el) el.textContent = text; }
 
