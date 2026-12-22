@@ -623,21 +623,21 @@
     <div class="filters">
       <div class="chip-row" id="reg-row" aria-label="지역 필터"></div>
       <div class="chip-row district-row" id="district-row" aria-label="세부 지역 필터" hidden></div>
-      <div class="search-wrap">
-        <input class="search" id="q" type="search" placeholder="기관명·체험명·지역 검색 (예: 박물관, 독서, 라탄, 부산)" />
-      </div>
-      <div class="chip-row" id="cat-row">
-        <button class="chip active" data-cat="all">전체</button>
-        <button class="chip" data-cat="soon">마감 임박</button>
-        <button class="chip" data-cat="kid">어린이·가족</button>
-        <button class="chip" data-cat="adult">성인·청년</button>
-        <button class="chip" data-cat="closed">마감</button>
-        <button class="chip" data-cat="done">신청완료</button>
-      </div>
       <div class="chip-row" id="fee-row" aria-label="수강료 필터">
         <button class="chip" data-fee="all">전체</button>
         <button class="chip" data-fee="free">무료</button>
         <button class="chip" data-fee="paid">유료</button>
+      </div>
+      <div class="chip-row" id="cat-row">
+        <button class="chip active" data-cat="all">전체</button>
+        <button class="chip" data-cat="kid">어린이·가족</button>
+        <button class="chip" data-cat="adult">성인·청년</button>
+        <button class="chip" data-cat="soon">마감 임박</button>
+        <button class="chip" data-cat="closed">마감</button>
+        <button class="chip" data-cat="done">신청완료</button>
+      </div>
+      <div class="search-wrap">
+        <input class="search" id="q" type="search" placeholder="기관명·체험명·지역 검색 (예: 박물관, 독서, 라탄, 부산)" />
       </div>
     </div>
 
@@ -1482,8 +1482,8 @@ function cardHtml(it, idPrefix){
       <article class="card${closed ? " closed" : ""}${isOpen ? " open" : ""}" data-card="${esc(it.id)}">
         <div class="badges">
           ${statusBadge(it)}
-          <span class="badge ${it.cat === "kid" ? "kid" : "adult"}">${it.cat === "kid" ? "어린이·가족" : "성인·청년"}</span>
           <span class="badge reg">${esc(it.region)}${it.district ? " · " + esc(it.district) : ""}</span>
+          <span class="badge ${it.cat === "kid" ? "kid" : "adult"}">${it.cat === "kid" ? "어린이·가족" : "성인·청년"}</span>
           ${deadlineBadge(it)}
           ${feeBadge(it)}
         </div>
