@@ -411,6 +411,13 @@
   .bnav:active{transform:translateY(-50%) scale(0.94);}
   .bnav.prev{left:2px;}
   .bnav.next{right:2px;}
+  @media (max-width:480px){
+    .feed-ad.has-nav{padding-left:30px;padding-right:30px;}
+    .feed-ad.has-nav .feed-ad-html{padding:12px 13px;gap:8px;}
+    .bottom-affiliate-slot{padding-left:30px;padding-right:30px;}
+    .bnav.prev{left:0;}
+    .bnav.next{right:0;}
+  }
   @media (min-width:720px){
     .tabbar{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:420px;border:1px solid var(--line);border-radius:18px;padding-bottom:4px;}
   }
