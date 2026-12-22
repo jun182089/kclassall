@@ -97,6 +97,33 @@
     color:inherit;
   }
   .banner-top{margin-bottom:12px;}
+  .coupang-banner-box{
+    grid-column:1/-1;
+    margin-bottom:12px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:10px;
+    overflow:hidden;
+    text-align:center;
+  }
+  .coupang-banner-scroll{
+    width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    display:flex;
+    justify-content:center;
+  }
+  .coupang-banner-scroll > iframe,
+  .coupang-banner-scroll > div{
+    max-width:100%;
+  }
+  .coupang-banner-note{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:6px;
+    line-height:1.4;
+  }
   .banner-slot .b-title{font-size:13.5px;font-weight:700;color:var(--text);}
   .banner-slot .b-sub{font-size:12px;color:var(--muted);margin-top:2px;}
   .banner-slot .b-btn{
@@ -373,13 +400,15 @@
 
   <!-- ================= 목록 탭 ================= -->
   <section class="view" id="view-list">
-    <a class="banner-slot banner-top" href="#banner-notice" id="top-banner">
-      <div>
-        <div class="b-title" id="b-title">쿠팡 파트너스 추천 배너 자리</div>
-        <div class="b-sub" id="b-sub">탭에 맞춰 방학 준비물 · 추천 도서 · 공예 DIY 키트 연결 영역</div>
+    <div class="coupang-banner-box" id="top-banner" aria-label="쿠팡 파트너스 추천 상품">
+      <div class="coupang-banner-scroll">
+        <script src="https://ads-partners.coupang.com/g.js"></script>
+        <script type="text/javascript">
+          new PartnersCoupang.G({"id":577509,"template":"carousel","trackingCode":"AF7035269","width":"800","height":"150","SubParam":"21436179db"});
+        </script>
       </div>
-      <span class="b-btn">준비 중</span>
-    </a>
+      <div class="coupang-banner-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+    </div>
 
     <div class="search-wrap">
       <input class="search" id="q" type="search" placeholder="기관명·체험명·지역 검색 (예: 박물관, 독서, 라탄, 부산)" />
@@ -613,6 +642,7 @@ function initCounts(){
 
 function updateBanner(){
   const t = $("#b-title"), s = $("#b-sub");
+  if (!t || !s) return;
   if (state.cat === "kid") {
     t.textContent = "겨울방학 체험 준비물 · 추천 도서 배너 자리";
     s.textContent = "어린이·가족 탭에 맞는 쿠팡 파트너스 링크 연결 영역";
