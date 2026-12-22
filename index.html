@@ -255,6 +255,13 @@
   }
   .chip-nav.prev{left:2px;}
   .chip-nav.next{right:2px;}
+  /* v22: PC(마우스)에서는 화살표 자리(좌우 32px)를 미리 비워 칩 글자와 절대 겹치지 않게 — 화살표·드래그·휠 유지 */
+  @media (hover:hover) and (pointer:fine){
+    html:not(.kca-touch) .chip-scroll{padding:0 32px;}
+    html:not(.kca-touch) .chip-nav.prev{left:0;}
+    html:not(.kca-touch) .chip-nav.next{right:0;}
+    html:not(.kca-touch) .chip-scroll::after{right:32px;}
+  }
   .chip-nav:hover{background:#E4F6F3;}
   .chip-nav:active{transform:translateY(-50%) scale(.94);}
   .chip-nav:focus-visible{outline:2px solid #00A896;outline-offset:1px;}
@@ -264,10 +271,14 @@
   .chip-row{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:0 44px 2px 8px;min-width:0;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;}
   .chip-row.is-dragging,.chip-row.is-dragging .chip{cursor:grabbing;}
   .chip-row::-webkit-scrollbar{display:none;}
-  @media (hover:none) and (pointer:coarse) and (max-width:760px){
-    .chip-nav{display:none;}
+  /* v22: 터치 기기(모바일·태블릿, S펜 등 hover/pointer 판별이 어긋나는 기기 포함) — ‹ › 화살표 숨기고 손가락 스와이프 + 오른쪽 페이드 힌트만 */
+  @media (hover:none) and (pointer:coarse){
+    .chip-nav{display:none !important;}
     .chip-row,#district-row{padding-right:12px;}
   }
+  /* v22: JS가 터치 입력(maxTouchPoints>0)을 감지한 기기에서도 화살표 제거(미디어쿼리가 hover:hover/fine으로 잘못 보고되는 기기 대응) */
+  html.kca-touch .chip-nav{display:none !important;}
+  html.kca-touch .chip-row,html.kca-touch #district-row{padding-right:12px;}
   .chip{
     flex:0 0 auto;min-height:36px;padding:0 13px;border-radius:999px;white-space:nowrap;
     border:1.5px solid #9FCBC4;background:#FFFFFF;color:#1E293B;
@@ -1777,6 +1788,14 @@ function initCounts(){
 }
 
 /* v20/v21: 필터 칩 가로 스크롤 — 오른쪽 페이드 + 좌우 ‹ › 화살표 자동 표시/숨김 */
+/* v22: 터치 기기 판별 — 모바일에서 ‹ › 화살표가 칩 글자를 덮지 않도록 html.kca-touch 클래스 부여(미디어쿼리 오판 기기 포함) */
+(function markTouchDevice(){
+  try {
+    if ((navigator.maxTouchPoints && navigator.maxTouchPoints > 0) || ("ontouchstart" in window)) {
+      document.documentElement.classList.add("kca-touch");
+    }
+  } catch (e) {}
+})();
 function updateChipFades(){
   $$(".chip-scroll").forEach((wrap) => {
     const row = wrap.querySelector(".chip-row");
