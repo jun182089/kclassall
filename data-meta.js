@@ -1,2 +1,2 @@
 /* K클래스올 데이터 기준일·시각 — 데이터가 갱신되면 이 두 값만 바꾸면 헤더(업데이트 MM.DD 오전/오후 H시 기준)·푸터(기준일 YYYY-MM-DD)가 함께 바뀝니다. */
-window.__KCA_DATA_META__ = { data_date: "2026-12-23", updated_at: "2026-12-23T08:10:00+09:00" };
+window.__KCA_DATA_META__ = { data_date: "2026-12-23", updated_at: "2026-12-23T08:34:03+09:00" };
