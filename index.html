@@ -325,12 +325,14 @@
   .footer .foot-links a{color:#008B7B;font-weight:700;text-decoration:none;}
   .footer .foot-links a:hover{text-decoration:underline;}
 
-  /* 헤더 통계 아래 작은 안내 한 줄 (v8: 앱 출시 예정 · PWA 설치 배너 제거) */
+  /* 헤더 통계 아래 작은 안내 한 줄 (v8: 앱 출시 예정 · v9: 매일매일 업데이트 중 나란히 11px) */
+  .hero-soon-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;}
   .hero-soon{
-    display:inline-flex;align-items:center;gap:4px;margin:10px 0 0;padding:4px 11px;
+    display:inline-flex;align-items:center;gap:4px;margin:0;padding:4px 10px;
     border-radius:999px;background:#F1FAF9;border:1px solid #CDEBE6;color:#5B7083;
-    font-size:11.5px;font-weight:700;letter-spacing:0.01em;line-height:1.3;
+    font-size:11px;font-weight:700;letter-spacing:0.01em;line-height:1.3;white-space:nowrap;
   }
+  .hero-soon.hero-daily{background:#ECF8F6;border-color:#BFE8E2;color:#008B7B;}
 
   /* ===== 3 tab views ===== */
   .view{display:none;}
@@ -368,15 +370,19 @@
   .feed-ad-inner.is-fading{opacity:0;}
   .feed-ad a{display:block;line-height:0;}
   .feed-ad img{display:block;width:auto;max-width:100%;height:auto;max-height:90px;object-fit:contain;margin:0 auto;border-radius:10px;border:0;box-shadow:0 1px 4px rgba(17,24,39,.08);}
+  /* v9: 쿠팡 HTML 배너(홀리데이·산타) — 텍스트 컨테이너 flex column + 고정 높이 해제로 줄바꿈 시 겹침 0 */
   .feed-ad .feed-ad-html{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:90px;padding:12px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    height:auto !important;min-height:70px;max-height:none !important;padding:12px 14px;line-height:1.35;
     border-radius:10px;text-decoration:none;color:#1F2937;
     background:linear-gradient(120deg,#FFF5F5 0%,#FFFDF9 52%,#EEF7F2 100%);
     border:1px solid #F2D8D5;box-shadow:0 1px 4px rgba(17,24,39,.06);
   }
-  .feed-ad .feed-ad-html strong{font-size:14px;font-weight:800;color:#B42318;letter-spacing:-0.02em;}
-  .feed-ad .feed-ad-html span.fah-sub{display:block;font-size:11.5px;color:#57534E;margin-top:2px;}
-  .feed-ad .feed-ad-html span.fah-go{flex:0 0 auto;background:#2E7D5B;color:#fff;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;white-space:nowrap;}
+  .feed-ad .feed-ad-html > div,
+  .feed-ad .feed-ad-html .fah-txt{display:flex;flex-direction:column;justify-content:center;gap:4px;flex:1 1 auto;min-width:0;line-height:1.35;}
+  .feed-ad .feed-ad-html strong{display:block;margin:0;font-size:13.5px;font-weight:800;line-height:1.35;white-space:normal;word-break:keep-all;color:#B42318;letter-spacing:-0.02em;}
+  .feed-ad .feed-ad-html span.fah-sub{display:block;margin:0;font-size:11.5px;line-height:1.35;white-space:normal;word-break:keep-all;color:#57534E;}
+  .feed-ad .feed-ad-html span.fah-go{flex:0 0 auto;white-space:nowrap;background:#2E7D5B;color:#fff;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;}
   .sa-card-holiday{
     background:linear-gradient(155deg,#FFF5F5 0%,#FFFDF9 55%,#EEF7F2 100%) !important;
     border:1px solid #F2D8D5 !important;
@@ -621,6 +627,12 @@
     <span class="sa-desc">크리스마스 홀리데이 특가 기획전 보기</span>
     <span class="sa-go" style="color:#008B7B;">특가 보기 →</span>
   </a>
+  <a class="sa-card sa-card-holiday" href="https://link.coupang.com/a/jGIMM2mLpk" target="_blank" rel="noopener noreferrer">
+    <span class="sa-holiday-tag">🎁 산타 선물 OPEN</span>
+    <span class="sa-name">쿠팡 산타 선물</span>
+    <span class="sa-desc">연말·크리스마스 아이 선물 모음</span>
+    <span class="sa-go" style="color:#FF6B4A;">보러 가기 →</span>
+  </a>
   <a class="sa-card" href="https://click.linkprice.com/click.php?m=myrealtrip&amp;a=A100712796&amp;l=jGwo&amp;u_id=" target="_blank" rel="noopener noreferrer">
     <img src="https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png" alt="마이리얼트립 제휴 배너" width="728" height="90" loading="lazy" />
     <span class="sa-name">🧳 마이리얼트립</span>
@@ -658,10 +670,13 @@
     <h1 class="hero-h1">전국 무료 체험·겨울방학 특강·원데이 클래스 한눈에</h1>
     <p class="hero-sub">도서관·박물관·청년센터에서 접수 중인 프로그램을 지역·대상·수강료로 빠르게 찾아보세요.</p>
     <div class="hero-stats" aria-label="요약 통계">
-      <div class="hero-stat"><span class="lbl">접수 중</span><span class="num" id="cnt-all">500</span></div>
+      <div class="hero-stat"><span class="lbl">접수 중</span><span class="num" id="cnt-all">514</span></div>
       <div class="hero-stat"><span class="lbl">업데이트</span><span class="num">12.22</span></div>
     </div>
-    <p class="hero-soon">📱 어플/앱 출시 예정</p>
+    <div class="hero-soon-row">
+      <p class="hero-soon">📱 어플/앱 출시 예정</p>
+      <p class="hero-soon hero-daily">🔄 매일매일 업데이트 중</p>
+    </div>
   </header>
 
   <!-- ================= 목록 탭 ================= -->
@@ -709,7 +724,7 @@
 
     <main class="grid" id="list"></main>
 
-    <!-- 제휴 배너 전용 자리(강좌 목록 맨 아래): 랜덤 1개 → 4.5초 자동 회전 (마이리얼트립 jGwo · Babybjorn 65zU · 클룩 0015 · 쿠팡 577509 · 토스쇼핑 aQP5 · 인터넷영풍문고 ripq) -->
+    <!-- 제휴 배너 전용 자리(강좌 목록 맨 아래): 랜덤 1개 → 9초 자동 회전 (마이리얼트립 jGwo · Babybjorn 65zU · 클룩 0015 · 쿠팡 577509 · 토스쇼핑 aQP5 · 인터넷영풍문고 ripq) -->
     <div class="bottom-affiliate-slot" id="bottom-affiliate-slot" aria-label="제휴 추천 배너">
       <div class="ba-grid">
         <div class="ba-card">
@@ -1214,7 +1229,7 @@
   <!-- SEO-INDEX-END -->
 
   <footer class="footer" id="banner-notice">
-    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 2026-12-22 (공식 공고 54건 + 공공데이터 271건 + 지자체·교육청 통합예약 178건 · 총 503건)<br/>
+    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 2026-12-22 (공식 공고 59건 + 공공데이터 271건 + 지자체·교육청 통합예약 187건 · 총 517건)<br/>
     정보는 기관 공개 시점 기준이며 정확한 접수 여부는 원본 링크에서 확인해 주세요.<br/>
     모든 접수·일정·정원·수강료는 각 운영 기관 공식 페이지 기준이며, 수시로 변동될 수 있습니다.<br/>
     신청·변경·취소 및 정보 오류에 대한 최종 책임은 각 운영 기관에 있습니다.<br/>
@@ -1252,6 +1267,7 @@
 <script src="data-4.js"></script>
 <script src="data-5.js"></script>
 <script src="data-6.js"></script>
+<script src="data-7.js"></script>
 <script>
 const ITEMS = window.__KCA_ITEMS__ || [];
 
@@ -1396,7 +1412,7 @@ function initCounts(){
 let _lastBottomBannerIdx = -1;
 let _bottomBannerTimer = null;
 let _bottomBannerHover = false;
-const BOTTOM_BANNER_ROTATE_MS = 4500;
+const BOTTOM_BANNER_ROTATE_MS = 9000;
 function ensureBottomCoupangFrame(){
   const box = $("#bottom-coupang-slot");
   if (!box || box.dataset.loaded) return;
@@ -1639,12 +1655,13 @@ function cardHtml(it, idPrefix, toggleKey){
       </article>`;
 }
 
-/* ===== v3 중간 슬림 제휴 배너(8개 이상일 때 8개 카드마다 1장, 마지막 카드 뒤 제외) ===== */
+/* ===== v3 중간 슬림 제휴 배너(8개 이상일 때 8개 카드마다 1장, 마지막 카드 뒤 제외) · v9: 7종(산타 선물 OPEN 추가) · 9초 회전 ===== */
 const FEED_ADS = [
   { href: "https://click.linkprice.com/click.php?m=myrealtrip&a=A100712796&l=jGwo&u_id=", img: "https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png", alt: "마이리얼트립 제휴 배너" },
   { href: "https://click.linkprice.com/click.php?m=babybjorn&a=A100712796&l=65zU&u_id=", img: "https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png", alt: "Babybjorn 제휴 배너" },
   { href: "https://click.linkprice.com/click.php?m=klook&a=A100712796&l=0015&u_id=", img: "http://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg", alt: "클룩 제휴 배너" },
   { type: "holiday", href: "https://link.coupang.com/a/jGGayRNeRo", title: "🎄 쿠팡 출산·유아동 크리스마스 홀리데이 특가", sub: "아이 선물·겨울 육아템 기획전 한눈에 보기", cta: "특가 보기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+  { type: "holiday", href: "https://link.coupang.com/a/jGIMM2mLpk", title: "🎁 산타 선물 OPEN", sub: "연말·크리스마스 아이 선물 모음", cta: "보러 가기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { href: "https://click.linkprice.com/click.php?m=tossshop&a=A100712796&l=aQP5&u_id=", img: "https://img.linkprice.com/files/glink/tossshop/20261209/63f9a5f75385e7ea.png", alt: "토스쇼핑 제휴 배너" },
   { href: "https://click.linkprice.com/click.php?m=ypbooks&a=A100712796&l=ripq&u_id=", img: "https://img.linkprice.com/files/glink/ypbooks/20250206/67a43806d24d0_728x90.png", alt: "인터넷영풍문고 제휴 배너" }
 ];
@@ -1652,7 +1669,7 @@ let _feedAdSeed = Math.floor(Math.random() * FEED_ADS.length);
 function feedAdInnerHtml(seq){
   const ad = FEED_ADS[((seq % FEED_ADS.length) + FEED_ADS.length) % FEED_ADS.length];
   if (ad.type === "holiday") {
-    return '<a class="feed-ad-html" href="' + ad.href + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ad.title) + '"><div><strong>' + esc(ad.title) + '</strong><span class="fah-sub">' + esc(ad.sub) + '</span></div><span class="fah-go">' + esc(ad.cta) + '</span></a><p class="ba-disclosure">' + esc(ad.note) + '</p>';
+    return '<a class="feed-ad-html" href="' + ad.href + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ad.title) + '"><div class="fah-txt"><strong>' + esc(ad.title) + '</strong><span class="fah-sub">' + esc(ad.sub) + '</span></div><span class="fah-go">' + esc(ad.cta) + '</span></a><p class="ba-disclosure">' + esc(ad.note) + '</p>';
   }
   return '<a href="' + ad.href + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ad.alt) + '"><img src="' + esc(ad.img) + '" alt="' + esc(ad.alt) + '" width="728" height="90" loading="lazy" /></a><p class="ba-disclosure">제휴 광고로 일정액의 수수료를 받을 수 있습니다.</p>';
 }
@@ -1660,8 +1677,8 @@ function feedAdHtml(seq){
   const idx = ((seq % FEED_ADS.length) + FEED_ADS.length) % FEED_ADS.length;
   return '<div class="feed-ad" data-feed-seq="' + idx + '"><div class="feed-ad-inner">' + feedAdInnerHtml(idx) + '</div></div>';
 }
-/* ===== 중간 배너 4.5초 자동 회전 (각 슬롯 다른 배너로 시작 · 호버 시 해당 슬롯 일시정지 · 비활성 탭 정지) ===== */
-const FEED_AD_ROTATE_MS = 4500;
+/* ===== 중간 배너 9초 자동 회전 (각 슬롯 다른 배너로 시작 · 호버 시 해당 슬롯 일시정지 · 비활성 탭 정지) ===== */
+const FEED_AD_ROTATE_MS = 9000;
 let _feedAdTimer = null;
 function startFeedAdRotation(){
   if (_feedAdTimer) return;

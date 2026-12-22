@@ -1,5 +1,5 @@
-const CACHE = "kclassall-v8";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./data-1.js", "./data-2.js", "./data-3.js", "./data-4.js", "./data-5.js", "./data-6.js"];
+const CACHE = "kclassall-v9";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./data-1.js", "./data-2.js", "./data-3.js", "./data-4.js", "./data-5.js", "./data-6.js", "./data-7.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
