@@ -452,12 +452,57 @@
   .feed-ad .feed-ad-og img{display:block;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:800/150;object-fit:cover;border-radius:10px;border:0;box-shadow:0 1px 4px rgba(17,24,39,.08);}
   .feed-ad .feed-ad-og + .ba-disclosure{margin:6px 0 0;font-size:10px;line-height:1.4;color:#9CA3AF;}
   .sa-card-toss{border:1px solid #C9DEFA !important;}
-  .sa-card-toss img{width:100%;height:auto;aspect-ratio:800/150;object-fit:cover;border-radius:10px !important;}
+  .sa-card-toss img{width:100%;height:auto;aspect-ratio:400/240;object-fit:cover;border-radius:10px !important;}
   .sa-card-toss .sa-name,.sa-card-toss .sa-go{color:#3182F6;}
-  .sa-card-ali img{width:100%;height:auto;aspect-ratio:800/150;object-fit:cover;border-radius:10px !important;}
+  .sa-card-ali img{width:100%;height:auto;aspect-ratio:400/240;object-fit:cover;border-radius:10px !important;}
   .sa-disc{display:block;font-size:9.5px;font-weight:500;line-height:1.35;color:var(--muted);word-break:keep-all;}
   .ba-card-toss .ba-link img,.ba-card-ali .ba-link img{display:block;margin:0 auto;width:min(680px,100%);max-height:none;height:auto;aspect-ratio:800/150;object-fit:cover;border-radius:10px;}
   .ba-card-toss .ba-disclosure,.ba-card-ali .ba-disclosure{margin-top:6px;font-size:10px;line-height:1.4;color:#9CA3AF;}
+  /* v21: 광고 배너 GIF처럼 눈에 띄는 반짝 — 2.6s 대각선 광택 스윕 + 모서리 ✨ 스파클 2개 + 2.4s 테두리 빛맥동 (오직 광고 배너에만) */
+  @keyframes kcaShimSweep{
+    0%{transform:translateX(-160%) skewX(-12deg);}
+    55%,100%{transform:translateX(340%) skewX(-12deg);}
+  }
+  @keyframes kcaSparklePulse{
+    0%,100%{transform:scale(.6);opacity:.15;}
+    50%{transform:scale(1.15);opacity:1;}
+  }
+  @keyframes kcaGlowPulse{
+    0%,100%{box-shadow:var(--kca-shadow-base, 0 0 0 0 transparent);}
+    50%{box-shadow:0 0 16px 3px var(--kca-glow, rgba(0,168,150,.40)), var(--kca-shadow-base, 0 0 0 0 transparent);}
+  }
+  .side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card{
+    position:relative;overflow:hidden;animation:kcaGlowPulse 2.4s ease-in-out infinite;
+  }
+  .side-affiliate .sa-card::after, #list .feed-ad::after, #bottom-affiliate-slot .ba-card::after{
+    content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:55%;pointer-events:none;z-index:4;
+    background:linear-gradient(110deg, transparent 35%, rgba(255,255,255,.58) 50%, transparent 65%);
+    transform:translateX(-160%) skewX(-12deg);
+    animation:kcaShimSweep 2.6s ease-in-out infinite;
+  }
+  .side-affiliate .sa-card{--kca-glow:rgba(0,168,150,.34);--kca-shadow-base:0 4px 16px rgba(25,31,40,.08);}
+  .side-affiliate .sa-card-ali{--kca-glow:rgba(230,46,4,.36);}
+  .side-affiliate .sa-card-toss{--kca-glow:rgba(49,130,246,.42);}
+  .side-affiliate .sa-card-holiday{--kca-glow:rgba(255,107,74,.38);}
+  #list .feed-ad{--kca-glow:rgba(0,168,150,.34);--kca-shadow-base:0 2px 8px rgba(17,24,39,.05);}
+  #list .feed-ad:has(a[href*="toss.shopping"]){--kca-glow:rgba(49,130,246,.42);}
+  #list .feed-ad:has(a[href*="appu.kr"]){--kca-glow:rgba(230,46,4,.36);}
+  #list .feed-ad:has(a[href*="coupang"]){--kca-glow:rgba(255,107,74,.38);}
+  #bottom-affiliate-slot .ba-card{--kca-glow:rgba(0,168,150,.34);--kca-shadow-base:none;}
+  #bottom-affiliate-slot .ba-card:has(a[href*="toss.shopping"]){--kca-glow:rgba(49,130,246,.42);}
+  #bottom-affiliate-slot .ba-card:has(a[href*="appu.kr"]){--kca-glow:rgba(230,46,4,.36);}
+  #bottom-affiliate-slot .ba-card:has(a[href*="coupang"]){--kca-glow:rgba(255,107,74,.38);}
+  .kca-spark{position:absolute;z-index:5;pointer-events:none;line-height:1;font-size:14px;
+    filter:drop-shadow(0 0 4px rgba(255,255,255,.85));animation:kcaSparklePulse 1.6s ease-in-out infinite;will-change:transform,opacity;}
+  .kca-spark.sp1{top:3px;right:5px;}
+  .kca-spark.sp2{bottom:4px;left:5px;font-size:11px;animation-delay:.8s;}
+  #bottom-affiliate-slot .kca-spark.sp1,#list .feed-ad .kca-spark.sp1{top:6px;right:8px;}
+  #bottom-affiliate-slot .kca-spark.sp2,#list .feed-ad .kca-spark.sp2{bottom:6px;left:8px;}
+  @media (prefers-reduced-motion: reduce){
+    .side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card{animation:none !important;}
+    .side-affiliate .sa-card::after, #list .feed-ad::after, #bottom-affiliate-slot .ba-card::after{display:none !important;animation:none !important;}
+    .kca-spark{display:none !important;animation:none !important;}
+  }
   .coupang-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#C81E1E;color:#FFFFFF;border:1px solid #B91C1C;font-size:12px;font-weight:800;line-height:1.35;padding:2px 7px;border-radius:5px;letter-spacing:-0.01em;white-space:nowrap;}
   .side-affiliate .sa-name .coupang-badge{font-size:11px;padding:2px 6px;margin-right:5px;vertical-align:1px;}
   .feed-ad .ba-disclosure{margin:4px 0 0;text-align:center;font-size:10.5px;line-height:1.4;color:#9CA3AF;}
@@ -801,13 +846,13 @@
   <div class="sa-title">AD · 제휴 추천</div>
   <!-- v21: PC 왼쪽 사이드바 순서 8종 — 알리 · 토스1 · 쿠팡1 · 토스2 · 토스3 · 쿠팡2 · 마이리얼트립 · 클룩 -->
   <a class="sa-card sa-card-ali" href="https://appu.kr/?i=12545775" target="_blank" rel="noopener noreferrer sponsored">
-    <img src="/banners/ali_800x150.png" alt="알리익스프레스" width="800" height="150" loading="lazy" />
+    <img src="/banners/side_ali.png" alt="알리익스프레스" width="400" height="240" loading="lazy" />
     <span class="sa-name">🛍️ 알리익스프레스</span>
     <span class="sa-desc">취미용품·공예·생활 소품 직구 특가</span>
     <span class="sa-go">보러 가기 ↗</span>
   </a>
   <a class="sa-card sa-card-toss" href="https://toss.shopping/_m/t4b7XmBw" target="_blank" rel="noopener noreferrer sponsored">
-    <img src="/banners/toss_deals_800x150.png" alt="토스쇼핑 선착순 특가" width="800" height="150" loading="lazy" />
+    <img src="/banners/side_toss_deals.png" alt="토스쇼핑 선착순 특가" width="400" height="240" loading="lazy" />
     <span class="sa-name">토스쇼핑 선착순 특가</span>
     <span class="sa-desc">60일 내 최저가인 선착순 특가</span>
     <span class="sa-go">보러 가기 ↗</span>
@@ -821,14 +866,14 @@
     <span class="sa-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
   </a>
   <a class="sa-card sa-card-toss" href="https://toss.shopping/_m/9lywZMru" target="_blank" rel="noopener noreferrer sponsored">
-    <img src="/banners/toss_home_800x150.png" alt="토스쇼핑" width="800" height="150" loading="lazy" />
+    <img src="/banners/side_toss_home.png" alt="토스쇼핑" width="400" height="240" loading="lazy" />
     <span class="sa-name">토스쇼핑</span>
     <span class="sa-desc">특가부터 새벽배송까지</span>
     <span class="sa-go">보러 가기 ↗</span>
     <span class="sa-disc">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
   </a>
   <a class="sa-card sa-card-toss" href="https://toss.shopping/_m/Zp30TBcy" target="_blank" rel="noopener noreferrer sponsored">
-    <img src="/banners/toss_fresh_800x150.png" alt="토스쇼핑 오아시스" width="800" height="150" loading="lazy" />
+    <img src="/banners/side_toss_fresh.png" alt="토스쇼핑 오아시스" width="400" height="240" loading="lazy" />
     <span class="sa-name">토스쇼핑 오아시스</span>
     <span class="sa-desc">매일 새벽 도착, 신선식품 새벽배송</span>
     <span class="sa-go">보러 가기 ↗</span>
@@ -2298,6 +2343,20 @@ function decorateFeedAdSlots(){
     slot.classList.add("has-nav");
     addBannerNav(slot, (dir) => stepFeedAdSlot(slot, dir));
   });
+  decorateSparkles();
+}
+/* v21: 광고 배너(사이드바·중간·하단) 반짝 스파클 ✨ 2개 장식 — 추천 클래스 배지에는 넣지 않음 */
+function decorateSparkles(root){
+  $$("#side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card", root || document).forEach((el) => {
+    if (el.querySelector(":scope > .kca-spark")) return;
+    ["sp1", "sp2"].forEach((cls) => {
+      const s = document.createElement("span");
+      s.className = "kca-spark " + cls;
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = "✨";
+      el.appendChild(s);
+    });
+  });
 }
 function restartFeedAdTimer(){
   if (_feedAdTimer){ clearInterval(_feedAdTimer); _feedAdTimer = null; }
@@ -3071,6 +3130,7 @@ renderList();
 renderCalendar();
 renderSaved();
 switchTab(state.tab);
+decorateSparkles();
 
 // Service Worker 등록 (v8: 바탕화면 추가·PWA 설치 배너/버튼 UI는 제거, sw.js·manifest.json은 유지)
 if ("serviceWorker" in navigator) {
