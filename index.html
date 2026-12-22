@@ -979,7 +979,7 @@
     <h1 class="hero-h1">전국 무료 체험·겨울방학 특강·원데이 클래스 한눈에</h1>
     <p class="hero-sub">도서관·박물관·청년센터에서 접수 중인 프로그램을 지역·대상·수강료로 빠르게 찾아보세요.</p>
     <div class="hero-stats" aria-label="요약 통계">
-      <div class="hero-stat"><span class="lbl">접수 중</span><span class="num" id="cnt-all">654</span></div>
+      <div class="hero-stat"><span class="lbl">접수 중</span><span class="num" id="cnt-all">758</span></div>
       <div class="hero-stat"><span class="lbl">업데이트</span><span class="num">12.22</span></div>
     </div>
     <div class="hero-soon-row">
@@ -1560,11 +1560,11 @@
   <!-- SEO-INDEX-END -->
 
   <footer class="footer" id="banner-notice">
-    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 2026-12-22 (공식 공고 97건 + 공공데이터 271건 + 지자체·교육청 통합예약 289건 · 총 657건)<br/>
+    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 2026-12-22 (공식 공고 97건 + 공공데이터 271건 + 지자체·교육청 통합예약 289건 + 평생교육진흥원 52건 + 타 시·도 교육청 통합도서관 52건 · 총 761건)<br/>
     정보는 기관 공개 시점 기준이며 정확한 접수 여부는 원본 링크에서 확인해 주세요.<br/>
     모든 접수·일정·정원·수강료는 각 운영 기관 공식 페이지 기준이며, 수시로 변동될 수 있습니다.<br/>
     신청·변경·취소 및 정보 오류에 대한 최종 책임은 각 운영 기관에 있습니다.<br/>
-    출처: 각 운영 기관 공식 홈페이지 · 공공데이터포털(전국평생학습강좌표준데이터, 데이터 기준일 2026-05-06~2026-11-11) · 지자체·교육청 통합예약(서울시 공공서비스예약 · 부산광역시 통합예약 · 부산평생학습플랫폼 · 부산 북구 통합예약 · 부산 서구 통합예약 · 부산광역시교육청 통합예약포털(구덕·명장·서동·시민·영어·중앙·해운대도서관 등 도서관 12곳) · 인천 다모아 평생교육정보망 · 대전평생학습누림 · 인천·대구·대전·울산·세종 통합예약 · 경기·강원·충북·충남·전북·전남·경북·제주 공공도서관·교육문화관 등, 기준일 2026-12-22) · 경기 GSEEK 오프라인 강좌<br/>
+    출처: 각 운영 기관 공식 홈페이지 · 공공데이터포털(전국평생학습강좌표준데이터, 데이터 기준일 2026-05-06~2026-11-11) · 지자체·교육청 통합예약(서울시 공공서비스예약 · 부산광역시 통합예약 · 부산평생학습플랫폼 · 부산 북구 통합예약 · 부산 서구 통합예약 · 부산광역시교육청 통합예약포털(구덕·명장·서동·시민·영어·중앙·해운대도서관 등 도서관 12곳) · 인천 다모아 평생교육정보망 · 대전평생학습누림 · 인천·대구·대전·울산·세종 통합예약 · 경기·강원·충북·충남·전북·전남·경북·제주 공공도서관·교육문화관 등, 기준일 2026-12-22) · 경기 GSEEK 오프라인 강좌 · 전국 평생교육진흥원(대구평생학습플랫폼 · 충남평생교육정보망 · 경남 평생교육정보망 등) · 타 시·도 교육청 통합도서관(서울특별시교육청 평생학습포털 에버러닝 · 경기도교육청 통합도서관 · 인천광역시교육청 통합도서관 · 대구광역시 통합도서관)<br/>
     “이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”<br/>
     “이 사이트의 일부 링크는 제휴마케팅이 포함된 광고로 일정액의 커미션을 지급받습니다.”<br/>
     <span class="foot-links"><a href="/guide/">가이드</a> · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a></span>
@@ -1602,6 +1602,8 @@
 <script src="data-7.js?v=3"></script>
 <script src="data-8.js"></script>
 <script src="data-9.js"></script>
+<script src="data-10.js"></script>
+<script src="data-11.js"></script>
 <script>
 const ITEMS = window.__KCA_ITEMS__ || [];
 
@@ -1754,7 +1756,7 @@ function matchNonPlace(it){
   if (fee === "free" && it.fee_type !== "free") return false;
   if (fee === "paid" && it.fee_type !== "paid") return false;
   if (kw) {
-    const hay = (it.org + " " + it.title + " " + it.region + " " + (it.district || "") + " " + it.summary + " " + it.guide + " " + (it.fee || "") + " " + (it.address || "") + (it.source === "public_data" ? " 공공데이터" : "") + (it.source === "reserve_portal" ? " 지자체 통합예약" : "")).toLowerCase();
+    const hay = (it.org + " " + it.title + " " + it.region + " " + (it.district || "") + " " + it.summary + " " + it.guide + " " + (it.fee || "") + " " + (it.address || "") + (it.source === "public_data" ? " 공공데이터" : "") + (it.source === "reserve_portal" ? " 지자체 통합예약" : "") + (it.source === "평생교육진흥원" ? " 평생교육진흥원" : "") + (it.source === "교육청 도서관 통합예약" ? " 교육청 도서관 통합예약" : "")).toLowerCase();
     if (!hay.includes(kw)) return false;
   }
   return true;
@@ -2047,6 +2049,8 @@ function deadlineBadge(it){
 function srcLine(it){
   if (it.source === "public_data") return `<div class="src-line">공공데이터 · 기준일 ${esc(it.data_date || "")}</div>`;
   if (it.source === "reserve_portal") return `<div class="src-line">지자체 통합예약 · 기준일 ${esc(it.data_date || "")}</div>`;
+  if (it.source === "평생교육진흥원") return `<div class="src-line">평생교육진흥원 · 기준일 ${esc(it.data_date || "")}</div>`;
+  if (it.source === "교육청 도서관 통합예약") return `<div class="src-line">교육청 도서관 통합예약 · 기준일 ${esc(it.data_date || "")}</div>`;
   return "";
 }
 
@@ -2174,6 +2178,7 @@ function detailInfo(it){
       if (/(초등|유아|유치|성인|청년|가족|어르신|중학|고등|예비|만 \d+|\d+세|누구나|일반|청소년|아동|어린이|주민|노인)/.test(m2[1])) { tg = m2[1].trim(); break; }
     }
   }
+  if (!tg && it.target) tg = String(it.target).trim();
   if (!tg) tg = (it.cat === "kid" ? "어린이·가족" : (isYouth(it) ? "청년" : "성인")) + " (세부 대상은 " + OFFICIAL_CHECK + ")";
   // 3) 장소: 기관/장소명 + 주소
   let place = it.place_name || "";
