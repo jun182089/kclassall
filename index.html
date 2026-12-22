@@ -20,6 +20,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="K클래스올" />
 <link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="shortcut icon" type="image/png" href="icon-192.png" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   :root{
@@ -112,6 +114,11 @@
   }
   .chip.active{background:var(--text);color:var(--surface);border-color:var(--text);}
   .chip.sub.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  #district-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0 2px 10px;border-left:3px solid var(--accent);min-width:0;scrollbar-width:none;}
+  #district-row[hidden]{display:none;}
+  #district-row::-webkit-scrollbar{display:none;}
+  .chip.sub2{min-height:34px;padding:0 12px;font-size:12.5px;background:var(--accent-soft);border-color:transparent;}
+  .chip.sub2.active{background:var(--accent);color:#fff;border-color:var(--accent);}
 
   .grid{display:grid;grid-template-columns:1fr;gap:12px;}
   @media (min-width:640px){.grid{grid-template-columns:1fr 1fr;}}
@@ -393,7 +400,8 @@
         <button class="chip" data-fee="free">무료</button>
         <button class="chip" data-fee="paid">유료</button>
       </div>
-      <div class="chip-row" id="reg-row"></div>
+      <div class="chip-row" id="reg-row" aria-label="지역 필터"></div>
+      <div class="chip-row" id="district-row" aria-label="세부 지역 필터" hidden></div>
     </div>
 
     <main class="grid" id="list"></main>
@@ -439,11 +447,11 @@
   </div>
 
   <footer class="footer" id="banner-notice">
-    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 2026-12-22 (공식 공고 54건 + 공공데이터 271건 · 총 325건)<br/>
+    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 2026-12-22 (공식 공고 54건 + 공공데이터 271건 + 지자체 통합예약 36건 · 총 361건)<br/>
     정보는 기관 공개 시점 기준이며 정확한 접수 여부는 원본 링크에서 확인해 주세요.<br/>
     모든 접수·일정·정원·수강료는 각 운영 기관 공식 페이지 기준이며, 수시로 변동될 수 있습니다.<br/>
     신청·변경·취소 및 정보 오류에 대한 최종 책임은 각 운영 기관에 있습니다.<br/>
-    출처: 각 운영 기관 공식 홈페이지 · 공공데이터포털(전국평생학습강좌표준데이터, 데이터 기준일 2026-05-06~2026-11-11)<br/>
+    출처: 각 운영 기관 공식 홈페이지 · 공공데이터포털(전국평생학습강좌표준데이터, 데이터 기준일 2026-05-06~2026-11-11) · 지자체 통합예약(서울시 공공서비스예약 · 부산광역시 통합예약 · 부산 북구 통합예약, 기준일 2026-12-22)<br/>
     “이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”
   </footer>
 </div>
@@ -471,6 +479,7 @@
 <script src="data-2.js"></script>
 <script src="data-3.js"></script>
 <script src="data-4.js"></script>
+<script src="data-5.js"></script>
 <script>
 const ITEMS = window.__KCA_ITEMS__ || [];
 
@@ -504,11 +513,12 @@ function dateLine(it){
   return "일정: " + ds[0] + " ~ " + ds[ds.length - 1] + " (" + ds.length + "일)";
 }
 
-let state = { cat: "all", reg: "all", fee: "all", q: "", tab: "list" };
+let state = { cat: "all", reg: "all", district: "all", fee: "all", q: "", tab: "list" };
 try {
-  const saved = sessionStorage.getItem("kclassall_filter_v3");
+  const saved = sessionStorage.getItem("kclassall_filter_v4");
   if (saved) Object.assign(state, JSON.parse(saved));
   if (!state.fee) state.fee = "all";
+  if (!state.district) state.district = "all";
 } catch(e){}
 try {
   const t = sessionStorage.getItem("kclassall_tab_v1");
@@ -516,7 +526,80 @@ try {
 } catch(e){}
 
 function saveState(){
-  try { sessionStorage.setItem("kclassall_filter_v3", JSON.stringify({ cat: state.cat, reg: state.reg, fee: state.fee || "all", q: state.q || "" })); } catch(e){}
+  try { sessionStorage.setItem("kclassall_filter_v4", JSON.stringify({ cat: state.cat, reg: state.reg, district: state.district || "all", fee: state.fee || "all", q: state.q || "" })); } catch(e){}
+}
+
+function matchNonPlace(it){
+  const kw = (state.q || "").trim().toLowerCase();
+  if (state.cat === "kid" && it.cat !== "kid") return false;
+  if (state.cat === "adult" && it.cat !== "adult") return false;
+  if (state.cat === "soon" && it.status !== "soon") return false;
+  if (state.cat === "closed" && it.status !== "closed") return false;
+  if (state.cat === "bm" && !isBM(it.id)) return false;
+  if (state.cat === "done" && !isDone(it.id)) return false;
+  const fee = state.fee || "all";
+  if (fee === "free" && it.fee_type !== "free") return false;
+  if (fee === "paid" && it.fee_type !== "paid") return false;
+  if (kw) {
+    const hay = (it.org + " " + it.title + " " + it.region + " " + (it.district || "") + " " + it.summary + " " + it.guide + " " + (it.fee || "") + " " + (it.address || "") + (it.source === "public_data" ? " 공공데이터" : "") + (it.source === "reserve_portal" ? " 지자체 통합예약" : "")).toLowerCase();
+    if (!hay.includes(kw)) return false;
+  }
+  return true;
+}
+
+function renderDistrictRow(){
+  const row = $("#district-row");
+  if (!row) return;
+  if (state.reg === "all") {
+    state.district = "all";
+    row.hidden = true;
+    row.innerHTML = "";
+    return;
+  }
+  const base = ITEMS.filter((it) => it.region === state.reg && matchNonPlace(it));
+  const cnt = {};
+  base.forEach((it) => { const d = it.district || "기타"; cnt[d] = (cnt[d] || 0) + 1; });
+  if (state.district !== "all" && !cnt[state.district]) cnt[state.district] = 0;
+  const ds = Object.keys(cnt).sort((a, b) => (cnt[b] - cnt[a]) || a.localeCompare(b, "ko"));
+  row.hidden = false;
+  row.innerHTML = [`<button class="chip sub2 ${state.district === "all" ? "active" : ""}" data-district="all">전체 (${base.length})</button>`]
+    .concat(ds.map((d) => `<button class="chip sub2 ${state.district === d ? "active" : ""}" data-district="${esc(d)}">${esc(d)} (${cnt[d]})</button>`))
+    .join("");
+  $$(".chip", row).forEach((b) => {
+    b.addEventListener("click", () => {
+      state.district = b.dataset.district;
+      saveState();
+      applyFilters();
+    });
+  });
+}
+
+function renderRegionRow(){
+  const base = ITEMS.filter(matchNonPlace);
+  const cnt = {};
+  base.forEach((x) => { cnt[x.region] = (cnt[x.region] || 0) + 1; });
+  if (state.reg !== "all" && !cnt[state.reg]) cnt[state.reg] = 0;
+  const regs = Object.keys(cnt).sort((a, b) => (cnt[b] - cnt[a]) || a.localeCompare(b, "ko"));
+  const row = $("#reg-row");
+  row.innerHTML = [`<button class="chip sub ${state.reg === "all" ? "active" : ""}" data-reg="all">전체 지역 (${base.length})</button>`]
+    .concat(regs.map((r) => `<button class="chip sub ${state.reg === r ? "active" : ""}" data-reg="${esc(r)}">${esc(r)} (${cnt[r]})</button>`))
+    .join("");
+  $$(".chip", row).forEach((b) => {
+    b.addEventListener("click", () => {
+      state.reg = b.dataset.reg;
+      state.district = "all";
+      saveState();
+      applyFilters();
+    });
+  });
+  renderDistrictRow();
+}
+
+function applyFilters(){
+  renderRegionRow();
+  syncChips();
+  renderList();
+  if (mapInited) renderMapMarkers();
 }
 
 function initCounts(){
@@ -525,18 +608,7 @@ function initCounts(){
   $("#cnt-adult").textContent = ITEMS.filter((x) => x.cat === "adult").length;
   $("#cnt-soon").textContent = ITEMS.filter((x) => x.status === "soon").length;
   $("#cnt-closed").textContent = ITEMS.filter((x) => x.status === "closed").length;
-
-  const regs = ["all"].concat(Array.from(new Set(ITEMS.map((x) => x.region))).sort());
-  const row = $("#reg-row");
-  row.innerHTML = regs.map((r) => `<button class="chip sub ${state.reg === r ? "active" : ""}" data-reg="${esc(r)}">${r === "all" ? "전체 지역" : esc(r)}</button>`).join("");
-  $$(".chip", row).forEach((b) => {
-    b.addEventListener("click", () => {
-      state.reg = b.dataset.reg;
-      saveState();
-      syncChips();
-      renderList();
-    });
-  });
+  renderRegionRow();
 }
 
 function updateBanner(){
@@ -557,22 +629,10 @@ function updateBanner(){
 }
 
 function filteredItems(){
-  const kw = (state.q || "").trim().toLowerCase();
   return ITEMS.filter((it) => {
-    if (state.cat === "kid" && it.cat !== "kid") return false;
-    if (state.cat === "adult" && it.cat !== "adult") return false;
-    if (state.cat === "soon" && it.status !== "soon") return false;
-    if (state.cat === "closed" && it.status !== "closed") return false;
-    if (state.cat === "bm" && !isBM(it.id)) return false;
-    if (state.cat === "done" && !isDone(it.id)) return false;
+    if (!matchNonPlace(it)) return false;
     if (state.reg !== "all" && it.region !== state.reg) return false;
-    const fee = state.fee || "all";
-    if (fee === "free" && it.fee_type !== "free") return false;
-    if (fee === "paid" && it.fee_type !== "paid") return false;
-    if (kw) {
-      const hay = (it.org + " " + it.title + " " + it.region + " " + it.summary + " " + it.guide + " " + (it.fee || "") + " " + (it.address || "") + (it.source === "public_data" ? " 공공데이터" : "")).toLowerCase();
-      if (!hay.includes(kw)) return false;
-    }
+    if (state.reg !== "all" && state.district !== "all" && it.district !== state.district) return false;
     return true;
   });
 }
@@ -583,8 +643,9 @@ function feeBadge(it){
   return `<span class="badge fee-${ft}">${esc(label)}</span>`;
 }
 function srcLine(it){
-  if (it.source !== "public_data") return "";
-  return `<div class="src-line">공공데이터 · 기준일 ${esc(it.data_date || "")}</div>`;
+  if (it.source === "public_data") return `<div class="src-line">공공데이터 · 기준일 ${esc(it.data_date || "")}</div>`;
+  if (it.source === "reserve_portal") return `<div class="src-line">지자체 통합예약 · 기준일 ${esc(it.data_date || "")}</div>`;
+  return "";
 }
 
 function cardHtml(it){
@@ -594,7 +655,7 @@ function cardHtml(it){
         <div class="badges">
           ${statusBadge(it)}
           <span class="badge ${it.cat === "kid" ? "kid" : "adult"}">${it.cat === "kid" ? "어린이·가족" : "성인·청년"}</span>
-          <span class="badge reg">${esc(it.region)}</span>
+          <span class="badge reg">${esc(it.region)}${it.district ? " · " + esc(it.district) : ""}</span>
           <span class="badge reg">${esc(it.date)}</span>
           ${feeBadge(it)}
         </div>
@@ -644,6 +705,7 @@ function renderList(){
 function syncChips(){
   $$("#cat-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.cat === state.cat));
   $$("#reg-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.reg === state.reg));
+  $$("#district-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.district === state.district));
   $$("#fee-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.fee === (state.fee || "all")));
   updateBanner();
 }
@@ -821,14 +883,14 @@ function closeCalSheet(){
 let map = null, mapInited = false, mapLayer = null, myMarker = null, mapStatus = "all";
 
 function mapItems(){
-  return ITEMS.filter((it) => (mapStatus === "all" || it.status === mapStatus) && typeof it.lat === "number" && typeof it.lng === "number");
+  return filteredItems().filter((it) => (mapStatus === "all" || it.status === mapStatus) && typeof it.lat === "number" && typeof it.lng === "number");
 }
 function setMapNote(text){ const el = $("#map-note"); if (el) el.textContent = text; }
 
 function popupHtml(it){
   const saved = isBM(it.id);
   return `<div class="pp">
-    <div class="pp-badge">${statusBadge(it)}<span class="badge reg">${esc(it.region)}</span></div>
+    <div class="pp-badge">${statusBadge(it)}<span class="badge reg">${esc(it.region)}${it.district ? " · " + esc(it.district) : ""}</span></div>
     <div class="pp-org">${esc(it.org)}</div>
     <div class="pp-title">${esc(it.title)}</div>
     <div class="pp-fee">비용: ${esc(it.fee)}</div>
@@ -847,7 +909,7 @@ function popupGroupHtml(g){
   const body = g.map((it) => {
     const saved = isBM(it.id);
     return `<div class="pp-item">
-      <div class="pp-badge">${statusBadge(it)}<span class="badge reg">${esc(it.region)}</span></div>
+      <div class="pp-badge">${statusBadge(it)}<span class="badge reg">${esc(it.region)}${it.district ? " · " + esc(it.district) : ""}</span></div>
       <div class="pp-title">${esc(it.title)}</div>
       <div class="pp-fee">비용: ${esc(it.fee)}</div>
       ${srcLine(it)}
@@ -1019,16 +1081,14 @@ $$("#cat-row .chip").forEach((b) => {
   b.addEventListener("click", () => {
     state.cat = b.dataset.cat;
     saveState();
-    syncChips();
-    renderList();
+    applyFilters();
   });
 });
 $$("#fee-row .chip").forEach((b) => {
   b.addEventListener("click", () => {
     state.fee = b.dataset.fee;
     saveState();
-    syncChips();
-    renderList();
+    applyFilters();
   });
 });
 $$("#tabbar button").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -1038,7 +1098,7 @@ qEl.value = state.q || "";
 qEl.addEventListener("input", () => {
   state.q = qEl.value;
   saveState();
-  renderList();
+  applyFilters();
 });
 
 initCounts();
