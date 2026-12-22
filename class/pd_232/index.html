@@ -82,6 +82,8 @@
   @media (prefers-color-scheme: dark){ .badge.seat{background:#3A2A10;color:#FBBF24;} }
   .org{font-size:12.5px;font-weight:800;color:#008B7B;margin:0 0 4px;}
   .cls-title{margin:0 0 8px;font-size:22px;font-weight:900;letter-spacing:-0.025em;line-height:1.32;color:#1F2937;word-break:keep-all;overflow-wrap:anywhere;}
+  .date-box{margin:0 0 10px;padding:7px 11px;border-radius:10px;background:var(--accent-soft);color:var(--accent-dark);font-size:12.5px;font-weight:800;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .lead-list{margin:0;display:flex;flex-direction:column;gap:6px;}
   .lead{margin:0;font-size:13.5px;color:#334155;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere;}
   .hero-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:12px;color:#64748B;font-weight:600;}
   .hero-meta .dot{color:#B6C5C2;}
@@ -94,8 +96,11 @@
   .info-row dt{font-size:11.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:6px;padding:2px 5px;text-align:center;white-space:nowrap;line-height:1.65;}
   .info-row dd{margin:0;font-size:13px;color:var(--text);line-height:1.55;word-break:break-word;}
   .info-row dd.unknown{color:var(--muted);}
-  .guide-text{margin:0;font-size:13.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;}
-  .summary-text{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .guide-text{margin:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
+  .guide-text p{margin:0;}
+  .summary-text{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .summary-text p{margin:0;}
+  .summary-label{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;}
   .actions{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
   .apply-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;border-radius:13px;border:none;background:linear-gradient(135deg,#00A896,#008B7B);color:#fff;font-family:inherit;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(0,139,123,.24);}
   .apply-btn:hover{background:linear-gradient(135deg,#009886,#007D6F);}
@@ -146,10 +151,13 @@
     <div class="badges"><span class="badge open">접수 중</span> <span class="badge reg">경남 창원시 의창구</span> <span class="badge adult">성인</span> <span class="badge reg">마감일: 12월 31일</span> <span class="badge fee-paid">수강료 25,000원</span></div>
     <p class="org">의창평생학습센터</p>
     <h1 class="cls-title">하모니카 중급반</h1>
-    <p class="lead">하모니카를 배우고 익힘으로써 자존감 상승, 동아리 활동(원할 시)으로 재능기부를 통한 이웃사랑 실천의 기회까지 · 대상 지역주민 · 정원 15명</p>
+    <p class="date-box">📅 접수 2026-01-01 ~ 2026-12-31<br/>교육 2026-01-01 ~ 2026-12-31</p>
+    <div class="lead-list">
+<p class="lead">하모니카를 배우고 익힘으로써 자존감 상승, 동아리 활동(원할 시)으로 재능기부를 통한 이웃사랑 실천의 기회까지</p>
+<p class="lead">대상 지역주민</p>
+<p class="lead">정원 15명</p>
+    </div>
     <div class="hero-meta">
-      <span>일정: 접수 2026-01-01~2026-12-31 · 교육 2026-01-01~2026-12-31</span>
-      <span class="dot">·</span>
       <span>공공데이터 · 기준일 2026-09-01</span>
     </div>
   </header>
@@ -162,7 +170,7 @@
         <div class="info-row"><dt>대상</dt><dd>지역주민</dd></div>
         <div class="info-row"><dt>장소</dt><dd>의창평생학습센터 · 경상남도 창원시 의창구 읍성로 25 의안민원센터 2층</dd></div>
         <div class="info-row"><dt>참가비·재료비</dt><dd>25,000원</dd></div>
-        <div class="info-row"><dt>접수기간·접수방법</dt><dd>접수 2026-01-01 ~ 2026-12-31 · 방문+전화 · 수 09:30~10:50</dd></div>
+        <div class="info-row"><dt>접수기간·접수방법</dt><dd>접수 2026-01-01 ~ 2026-12-31<br/>방문+전화<br/>수 09:30~10:50</dd></div>
         <div class="info-row"><dt>문의</dt><dd>문의 055-296-5604</dd></div>
       </dl>
       <div class="actions">
@@ -173,8 +181,20 @@
 
     <section class="panel" aria-label="상세 안내">
       <h2>상세 안내</h2>
-      <p class="guide-text">접수 2026-01-01~2026-12-31 · 방문+전화 · 수 09:30~10:50 · 장소 의창평생학습센터 · 문의 055-296-5604</p>
-      <p class="summary-text">요약: 하모니카를 배우고 익힘으로써 자존감 상승, 동아리 활동(원할 시)으로 재능기부를 통한 이웃사랑 실천의 기회까지 · 대상 지역주민 · 정원 15명</p>
+      <p class="date-box">📅 접수 2026-01-01 ~ 2026-12-31<br/>교육 2026-01-01 ~ 2026-12-31</p>
+      <div class="guide-text">
+<p>접수 2026-01-01~2026-12-31</p>
+<p>방문+전화</p>
+<p>수 09:30~10:50</p>
+<p>장소 의창평생학습센터</p>
+<p>문의 055-296-5604</p>
+      </div>
+      <div class="summary-text">
+        <span class="summary-label">요약</span>
+<p>하모니카를 배우고 익힘으로써 자존감 상승, 동아리 활동(원할 시)으로 재능기부를 통한 이웃사랑 실천의 기회까지</p>
+<p>대상 지역주민</p>
+<p>정원 15명</p>
+      </div>
     </section>
 
     <section class="panel" aria-label="같은 지역의 비슷한 강좌">

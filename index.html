@@ -589,6 +589,12 @@
   .detail-panel{margin-top:2px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:9px;}
   .detail-panel[hidden]{display:none;}
   .detail-lead{margin:0;font-size:12.5px;color:var(--text);line-height:1.55;background:var(--bg);border-radius:10px;padding:9px 11px;}
+  .detail-lead.detail-date{background:var(--accent-soft);color:var(--accent-dark);font-weight:800;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .detail-guide{margin:0;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .detail-guide p{margin:0;}
+  .detail-summary{margin:0;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;}
+  .detail-summary p{margin:0;}
+  .detail-sum-label{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;}
   .detail-list{display:flex;flex-direction:column;gap:7px;margin:0;}
   .detail-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.5;align-items:start;}
   .detail-row dt{
@@ -1748,9 +1754,30 @@ function srcLine(it){
 const OFFICIAL_CHECK = "기관 공식 페이지 확인";
 const openCards = new Set();
 
+/* ===== v18: ' · '로 뭉친 안내문을 날짜 줄 먼저 → 아래 문단으로 나눠 표시 ===== */
+const PARA_SPLIT_RE = /\s+·\s*/;
+function paraList(s){
+  return String(s || "").split(PARA_SPLIT_RE).map((x) => x.replace(/^[\s·]+|[\s·]+$/g, "")).filter(Boolean);
+}
+function paraHtml(s, cls){
+  const tag = cls ? '<p class="' + cls + '">' : "<p>";
+  return paraList(s).map((x) => tag + esc(x) + "</p>").join("");
+}
+function dateSegs(it){
+  const per = String(it.period || "").trim();
+  if (per) {
+    const segs = per.split(PARA_SPLIT_RE).map((x) => x.replace(/^[\s·]+|[\s·]+$/g, ""))
+      .map((x) => x.replace(/(\d{4}-\d{2}-\d{2})~(\d{4}-\d{2}-\d{2})/g, "$1 ~ $2")).filter(Boolean);
+    if (segs.length) return segs;
+  }
+  return [dateLine(it).replace(/^일정:\s*/, "")];
+}
+function dateBlockHtml(it){
+  return dateSegs(it).map(esc).join("<br>");
+}
 function detailInfo(it){
-  const g = String(it.guide || "").split("·").map((x) => x.trim()).filter(Boolean);
-  const su = String(it.summary || "").split("·").map((x) => x.trim()).filter(Boolean);
+  const g = paraList(it.guide);
+  const su = paraList(it.summary);
   const per = it.period || "";
   // 1) 운영기간: period의 운영/교육 구간 → event_dates → 없으면 공식 페이지 확인
   let op = "";
@@ -1799,9 +1826,10 @@ function detailInfo(it){
   return { op: op ? op.replace(/(\d{4}-\d{2}-\d{2})~(\d{4}-\d{2}-\d{2})/g, "$1 ~ $2") : OFFICIAL_CHECK, tg: tg, place: place || OFFICIAL_CHECK, fee: fee, reg: reg, ask: ask };
 }
 
-function detailRow(label, val){
+function detailRow(label, val, opts){
   const unknown = val === OFFICIAL_CHECK;
-  return '<div class="detail-row"><dt>' + label + '</dt><dd' + (unknown ? ' class="unknown"' : '') + '>' + esc(val) + '</dd></div>';
+  const body = (opts && opts.br) ? paraList(val).map(esc).join("<br>") : esc(val);
+  return '<div class="detail-row"><dt>' + label + '</dt><dd' + (unknown ? ' class="unknown"' : '') + '>' + body + '</dd></div>';
 }
 
 function detailHtml(it){
@@ -1814,13 +1842,15 @@ function detailHtml(it){
     + '<button type="button" class="d-act" data-share="' + esc(it.id) + '">🔗 공유</button>'
     + '<a class="d-act page" href="/class/' + esc(it.id) + '/">상세 페이지 →</a>'
     + '</div>';
-  return '<div class="detail-lead">' + esc(String(it.summary || "").replace(/[,\s]+$/, "")) + '</div>'
+  return '<div class="detail-lead detail-date">📅 ' + dateBlockHtml(it) + '</div>'
+    + '<div class="detail-guide">' + paraHtml(it.guide || it.summary) + '</div>'
+    + (it.summary ? '<div class="detail-summary"><span class="detail-sum-label">요약</span>' + paraHtml(it.summary) + '</div>' : '')
     + '<dl class="detail-list">'
     + detailRow("운영기간", d.op)
     + detailRow("대상", d.tg)
     + detailRow("장소", d.place)
     + detailRow("참가비·재료비", d.fee)
-    + detailRow("접수기간·접수방법", d.reg)
+    + detailRow("접수기간·접수방법", d.reg, { br: true })
     + detailRow("문의", d.ask)
     + '</dl>'
     + '<div class="apply-row">' + apply + actions + '</div>';
@@ -1862,7 +1892,7 @@ function cardHtml(it, idPrefix, toggleKey){
         </div>
         <div class="org">${esc(it.org)}</div>
         <h2 class="card-title" data-toggle="${esc(key)}" role="button" tabindex="0" aria-expanded="${isOpen}" aria-controls="${detailId}">${esc(it.title)}</h2>
-        <div class="desc">${esc(it.guide || it.summary)}</div>
+        <div class="desc">${esc(paraList(it.guide || it.summary)[0] || "")}</div>
         <div class="meta-line">비용: ${esc(it.fee)}</div>
         <div class="date-line">${esc(dateLine(it))}</div>
         ${srcLine(it)}

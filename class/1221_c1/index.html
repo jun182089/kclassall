@@ -82,6 +82,8 @@
   @media (prefers-color-scheme: dark){ .badge.seat{background:#3A2A10;color:#FBBF24;} }
   .org{font-size:12.5px;font-weight:800;color:#008B7B;margin:0 0 4px;}
   .cls-title{margin:0 0 8px;font-size:22px;font-weight:900;letter-spacing:-0.025em;line-height:1.32;color:#1F2937;word-break:keep-all;overflow-wrap:anywhere;}
+  .date-box{margin:0 0 10px;padding:7px 11px;border-radius:10px;background:var(--accent-soft);color:var(--accent-dark);font-size:12.5px;font-weight:800;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .lead-list{margin:0;display:flex;flex-direction:column;gap:6px;}
   .lead{margin:0;font-size:13.5px;color:#334155;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere;}
   .hero-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:12px;color:#64748B;font-weight:600;}
   .hero-meta .dot{color:#B6C5C2;}
@@ -94,8 +96,11 @@
   .info-row dt{font-size:11.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:6px;padding:2px 5px;text-align:center;white-space:nowrap;line-height:1.65;}
   .info-row dd{margin:0;font-size:13px;color:var(--text);line-height:1.55;word-break:break-word;}
   .info-row dd.unknown{color:var(--muted);}
-  .guide-text{margin:0;font-size:13.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;}
-  .summary-text{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .guide-text{margin:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
+  .guide-text p{margin:0;}
+  .summary-text{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .summary-text p{margin:0;}
+  .summary-label{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;}
   .actions{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
   .apply-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;border-radius:13px;border:none;background:linear-gradient(135deg,#00A896,#008B7B);color:#fff;font-family:inherit;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(0,139,123,.24);}
   .apply-btn:hover{background:linear-gradient(135deg,#009886,#007D6F);}
@@ -146,10 +151,11 @@
     <div class="badges"><span class="badge soon">마감 임박</span> <span class="badge reg">부산 북구</span> <span class="badge kid">어린이·가족</span> <span class="badge seat">잔여 1석</span> <span class="badge fee-free">재료비 20,000원</span></div>
     <p class="org">화명도서관</p>
     <h1 class="cls-title">(겨울방학특강)부캉이와 떠나는 부산 바다 대탐험(초등 1~3학년)</h1>
-    <p class="lead">일시는 2027년 1월 5일부터 1월 23일까지,</p>
+    <p class="date-box">📅 2027-01-05 ~ 2027-01-23 (2일)</p>
+    <div class="lead-list">
+<p class="lead">일시는 2027년 1월 5일부터 1월 23일까지,</p>
+    </div>
     <div class="hero-meta">
-      <span>일정: 2027-01-05 ~ 2027-01-23 (2일)</span>
-      <span class="dot">·</span>
       <span>기관 공식 공고</span>
     </div>
   </header>
@@ -162,7 +168,7 @@
         <div class="info-row"><dt>대상</dt><dd>초등 1~3학년</dd></div>
         <div class="info-row"><dt>장소</dt><dd>화명도서관 · 부산 북구 화명대로12번길 59</dd></div>
         <div class="info-row"><dt>참가비·재료비</dt><dd>재료비 20,000원</dd></div>
-        <div class="info-row"><dt>접수기간·접수방법</dt><dd>현재 접수 중이며, 12명 가운데 11명이 신청해 1자리가 남아 있어요. · 신청은 아래 화명도서관 온라인 수강신청 페이지에서 하실 수 있습니다.</dd></div>
+        <div class="info-row"><dt>접수기간·접수방법</dt><dd>현재 접수 중이며, 12명 가운데 11명이 신청해 1자리가 남아 있어요.<br/>신청은 아래 화명도서관 온라인 수강신청 페이지에서 하실 수 있습니다.</dd></div>
         <div class="info-row"><dt>문의</dt><dd class="unknown">기관 공식 페이지 확인</dd></div>
       </dl>
       <div class="actions">
@@ -173,8 +179,15 @@
 
     <section class="panel" aria-label="상세 안내">
       <h2>상세 안내</h2>
-      <p class="guide-text">현재 접수 중이며, 12명 가운데 11명이 신청해 1자리가 남아 있어요. · 신청은 아래 화명도서관 온라인 수강신청 페이지에서 하실 수 있습니다.</p>
-      <p class="summary-text">요약: 일시는 2027년 1월 5일부터 1월 23일까지,</p>
+      <p class="date-box">📅 2027-01-05 ~ 2027-01-23 (2일)</p>
+      <div class="guide-text">
+<p>현재 접수 중이며, 12명 가운데 11명이 신청해 1자리가 남아 있어요.</p>
+<p>신청은 아래 화명도서관 온라인 수강신청 페이지에서 하실 수 있습니다.</p>
+      </div>
+      <div class="summary-text">
+        <span class="summary-label">요약</span>
+<p>일시는 2027년 1월 5일부터 1월 23일까지,</p>
+      </div>
     </section>
 
     <section class="panel" aria-label="같은 지역의 비슷한 강좌">

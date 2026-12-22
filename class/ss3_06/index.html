@@ -82,6 +82,8 @@
   @media (prefers-color-scheme: dark){ .badge.seat{background:#3A2A10;color:#FBBF24;} }
   .org{font-size:12.5px;font-weight:800;color:#008B7B;margin:0 0 4px;}
   .cls-title{margin:0 0 8px;font-size:22px;font-weight:900;letter-spacing:-0.025em;line-height:1.32;color:#1F2937;word-break:keep-all;overflow-wrap:anywhere;}
+  .date-box{margin:0 0 10px;padding:7px 11px;border-radius:10px;background:var(--accent-soft);color:var(--accent-dark);font-size:12.5px;font-weight:800;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .lead-list{margin:0;display:flex;flex-direction:column;gap:6px;}
   .lead{margin:0;font-size:13.5px;color:#334155;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere;}
   .hero-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:12px;color:#64748B;font-weight:600;}
   .hero-meta .dot{color:#B6C5C2;}
@@ -94,8 +96,11 @@
   .info-row dt{font-size:11.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:6px;padding:2px 5px;text-align:center;white-space:nowrap;line-height:1.65;}
   .info-row dd{margin:0;font-size:13px;color:var(--text);line-height:1.55;word-break:break-word;}
   .info-row dd.unknown{color:var(--muted);}
-  .guide-text{margin:0;font-size:13.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;}
-  .summary-text{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .guide-text{margin:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
+  .guide-text p{margin:0;}
+  .summary-text{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .summary-text p{margin:0;}
+  .summary-label{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;}
   .actions{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
   .apply-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;border-radius:13px;border:none;background:linear-gradient(135deg,#00A896,#008B7B);color:#fff;font-family:inherit;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(0,139,123,.24);}
   .apply-btn:hover{background:linear-gradient(135deg,#009886,#007D6F);}
@@ -146,10 +151,22 @@
     <div class="badges"><span class="badge open">접수 중</span> <span class="badge reg">부산 사상구</span> <span class="badge kid">어린이·가족</span> <span class="badge fee-paid">별도 안내</span></div>
     <p class="org">사상구청소년센터</p>
     <h1 class="cls-title">27년 1월 통합방과후학교</h1>
-    <p class="lead">2027년 1월, 사상구청소년센터에서 초등 1~6학년을 대상으로 운영하는 1월 통합방과후학교예요. · 과학탐구교실(토 11:30~13:00) 4/16명 · 농구교실(화 16:00~17:30) 3/20명 · 뮤지컬교실(토 10:00~11:30) 1/15명 · K-POP댄스교실(토 11:30~13:00) 11/18명 · 배드민턴교실(토 10:00~11:30) 14/20명 · 풋살교실(토 11:30~13:00) 15/20명 · 바둑교실(토 10:00~11:30) 17/20명 · 바이올린교실(토 11:30~13:00) 9/10명 · 드럼교실1·2(토) 8/10명 · 기타교실2(토 13:00~14:30) 8/10명 · 기타교실1(토 11:30~13:00) 10/10명(마감).</p>
+    <p class="date-box">📅 운영 2027-01-01 ~ 2027-01-31</p>
+    <div class="lead-list">
+<p class="lead">2027년 1월, 사상구청소년센터에서 초등 1~6학년을 대상으로 운영하는 1월 통합방과후학교예요.</p>
+<p class="lead">과학탐구교실(토 11:30~13:00) 4/16명</p>
+<p class="lead">농구교실(화 16:00~17:30) 3/20명</p>
+<p class="lead">뮤지컬교실(토 10:00~11:30) 1/15명</p>
+<p class="lead">K-POP댄스교실(토 11:30~13:00) 11/18명</p>
+<p class="lead">배드민턴교실(토 10:00~11:30) 14/20명</p>
+<p class="lead">풋살교실(토 11:30~13:00) 15/20명</p>
+<p class="lead">바둑교실(토 10:00~11:30) 17/20명</p>
+<p class="lead">바이올린교실(토 11:30~13:00) 9/10명</p>
+<p class="lead">드럼교실1·2(토) 8/10명</p>
+<p class="lead">기타교실2(토 13:00~14:30) 8/10명</p>
+<p class="lead">기타교실1(토 11:30~13:00) 10/10명(마감).</p>
+    </div>
     <div class="hero-meta">
-      <span>일정: 운영 2027-01-01~2027-01-31</span>
-      <span class="dot">·</span>
       <span>기관 공식 공고</span>
     </div>
   </header>
@@ -162,7 +179,7 @@
         <div class="info-row"><dt>대상</dt><dd>어린이·가족 (세부 대상은 기관 공식 페이지 확인)</dd></div>
         <div class="info-row"><dt>장소</dt><dd>사상구청소년센터 · 부산광역시 사상구 덕상로 129</dd></div>
         <div class="info-row"><dt>참가비·재료비</dt><dd>별도 안내 (기관 공식 페이지 확인)</dd></div>
-        <div class="info-row"><dt>접수기간·접수방법</dt><dd>사상구청소년센터 홈페이지 참여신청 → 통합방과후학교에서 온라인 신청할 수 있어요. · 재등록 기간(매월 셋째 주 금요일~넷째 주 목요일)에 신청서를 제출하면 수강신청이 완료되고, 신규등록은 별도 기간에 받아요. · 수강료는 신청 후 안내</dd></div>
+        <div class="info-row"><dt>접수기간·접수방법</dt><dd>사상구청소년센터 홈페이지 참여신청 → 통합방과후학교에서 온라인 신청할 수 있어요.<br/>재등록 기간(매월 셋째 주 금요일~넷째 주 목요일)에 신청서를 제출하면 수강신청이 완료되고, 신규등록은 별도 기간에 받아요.<br/>수강료는 신청 후 안내</dd></div>
         <div class="info-row"><dt>문의</dt><dd>문의 051-316-2214(내선 1번).</dd></div>
       </dl>
       <div class="actions">
@@ -173,8 +190,28 @@
 
     <section class="panel" aria-label="상세 안내">
       <h2>상세 안내</h2>
-      <p class="guide-text">사상구청소년센터 홈페이지 참여신청 → 통합방과후학교에서 온라인 신청할 수 있어요. · 재등록 기간(매월 셋째 주 금요일~넷째 주 목요일)에 신청서를 제출하면 수강신청이 완료되고, 신규등록은 별도 기간에 받아요. · 수강료는 신청 후 안내 · 문의 051-316-2214(내선 1번).</p>
-      <p class="summary-text">요약: 2027년 1월, 사상구청소년센터에서 초등 1~6학년을 대상으로 운영하는 1월 통합방과후학교예요. · 과학탐구교실(토 11:30~13:00) 4/16명 · 농구교실(화 16:00~17:30) 3/20명 · 뮤지컬교실(토 10:00~11:30) 1/15명 · K-POP댄스교실(토 11:30~13:00) 11/18명 · 배드민턴교실(토 10:00~11:30) 14/20명 · 풋살교실(토 11:30~13:00) 15/20명 · 바둑교실(토 10:00~11:30) 17/20명 · 바이올린교실(토 11:30~13:00) 9/10명 · 드럼교실1·2(토) 8/10명 · 기타교실2(토 13:00~14:30) 8/10명 · 기타교실1(토 11:30~13:00) 10/10명(마감).</p>
+      <p class="date-box">📅 운영 2027-01-01 ~ 2027-01-31</p>
+      <div class="guide-text">
+<p>사상구청소년센터 홈페이지 참여신청 → 통합방과후학교에서 온라인 신청할 수 있어요.</p>
+<p>재등록 기간(매월 셋째 주 금요일~넷째 주 목요일)에 신청서를 제출하면 수강신청이 완료되고, 신규등록은 별도 기간에 받아요.</p>
+<p>수강료는 신청 후 안내</p>
+<p>문의 051-316-2214(내선 1번).</p>
+      </div>
+      <div class="summary-text">
+        <span class="summary-label">요약</span>
+<p>2027년 1월, 사상구청소년센터에서 초등 1~6학년을 대상으로 운영하는 1월 통합방과후학교예요.</p>
+<p>과학탐구교실(토 11:30~13:00) 4/16명</p>
+<p>농구교실(화 16:00~17:30) 3/20명</p>
+<p>뮤지컬교실(토 10:00~11:30) 1/15명</p>
+<p>K-POP댄스교실(토 11:30~13:00) 11/18명</p>
+<p>배드민턴교실(토 10:00~11:30) 14/20명</p>
+<p>풋살교실(토 11:30~13:00) 15/20명</p>
+<p>바둑교실(토 10:00~11:30) 17/20명</p>
+<p>바이올린교실(토 11:30~13:00) 9/10명</p>
+<p>드럼교실1·2(토) 8/10명</p>
+<p>기타교실2(토 13:00~14:30) 8/10명</p>
+<p>기타교실1(토 11:30~13:00) 10/10명(마감).</p>
+      </div>
     </section>
 
     <section class="panel" aria-label="같은 지역의 비슷한 강좌">

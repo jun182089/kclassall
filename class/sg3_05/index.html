@@ -82,6 +82,8 @@
   @media (prefers-color-scheme: dark){ .badge.seat{background:#3A2A10;color:#FBBF24;} }
   .org{font-size:12.5px;font-weight:800;color:#008B7B;margin:0 0 4px;}
   .cls-title{margin:0 0 8px;font-size:22px;font-weight:900;letter-spacing:-0.025em;line-height:1.32;color:#1F2937;word-break:keep-all;overflow-wrap:anywhere;}
+  .date-box{margin:0 0 10px;padding:7px 11px;border-radius:10px;background:var(--accent-soft);color:var(--accent-dark);font-size:12.5px;font-weight:800;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .lead-list{margin:0;display:flex;flex-direction:column;gap:6px;}
   .lead{margin:0;font-size:13.5px;color:#334155;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere;}
   .hero-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:12px;color:#64748B;font-weight:600;}
   .hero-meta .dot{color:#B6C5C2;}
@@ -94,8 +96,11 @@
   .info-row dt{font-size:11.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:6px;padding:2px 5px;text-align:center;white-space:nowrap;line-height:1.65;}
   .info-row dd{margin:0;font-size:13px;color:var(--text);line-height:1.55;word-break:break-word;}
   .info-row dd.unknown{color:var(--muted);}
-  .guide-text{margin:0;font-size:13.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;}
-  .summary-text{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .guide-text{margin:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
+  .guide-text p{margin:0;}
+  .summary-text{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .summary-text p{margin:0;}
+  .summary-label{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;}
   .actions{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
   .apply-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;border-radius:13px;border:none;background:linear-gradient(135deg,#00A896,#008B7B);color:#fff;font-family:inherit;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(0,139,123,.24);}
   .apply-btn:hover{background:linear-gradient(135deg,#009886,#007D6F);}
@@ -146,10 +151,12 @@
     <div class="badges"><span class="badge open">접수 중</span> <span class="badge reg">부산 서구</span> <span class="badge kid">어린이·가족</span> <span class="badge reg">마감일: 1월 2일</span> <span class="badge wait">대기 접수</span> <span class="badge fee-free">무료 · 재료비 15,000원</span></div>
     <p class="org">서구아미드림도서관</p>
     <h1 class="cls-title">[겨울방학특강] 과학으로 레벨UP! 사이언스 탐구생활</h1>
-    <p class="lead">2027년 1월 10일~31일 매주 일요일 오후 2시~3시 30분, 서구아미드림도서관 지하 1층 동아리실에서 생활 속 과학 원리를 실험·관찰·만들기로 탐구하는 초등 4~6학년 겨울방학특강이에요. · 정원 15명인데 15명이 신청해 정원이 다 찼고, 대기 접수 중이에요(대기 7명/10명).</p>
+    <p class="date-box">📅 접수 2026-12-17 ~ 2027-01-02<br/>운영 2027-01-10 ~ 2027-01-31</p>
+    <div class="lead-list">
+<p class="lead">2027년 1월 10일~31일 매주 일요일 오후 2시~3시 30분, 서구아미드림도서관 지하 1층 동아리실에서 생활 속 과학 원리를 실험·관찰·만들기로 탐구하는 초등 4~6학년 겨울방학특강이에요.</p>
+<p class="lead">정원 15명인데 15명이 신청해 정원이 다 찼고, 대기 접수 중이에요(대기 7명/10명).</p>
+    </div>
     <div class="hero-meta">
-      <span>일정: 접수 2026-12-17~2027-01-02 · 운영 2027-01-10~2027-01-31</span>
-      <span class="dot">·</span>
       <span>기관 공식 공고</span>
     </div>
   </header>
@@ -162,7 +169,7 @@
         <div class="info-row"><dt>대상</dt><dd>어린이·가족 (세부 대상은 기관 공식 페이지 확인)</dd></div>
         <div class="info-row"><dt>장소</dt><dd>서구아미드림도서관 · 부산 서구 까치고개로80번길 10</dd></div>
         <div class="info-row"><dt>참가비·재료비</dt><dd>무료 · 재료비 15,000원</dd></div>
-        <div class="info-row"><dt>접수기간·접수방법</dt><dd>접수 기간은 2026년 12월 17일 오전 10시부터 2027년 1월 2일 오후 6시까지예요. · 서구아미드림도서관 홈페이지에서 선착순 접수 중이에요.</dd></div>
+        <div class="info-row"><dt>접수기간·접수방법</dt><dd>접수 기간은 2026년 12월 17일 오전 10시부터 2027년 1월 2일 오후 6시까지예요.<br/>서구아미드림도서관 홈페이지에서 선착순 접수 중이에요.</dd></div>
         <div class="info-row"><dt>문의</dt><dd>문의 051-290-5723.</dd></div>
       </dl>
       <div class="actions">
@@ -173,8 +180,19 @@
 
     <section class="panel" aria-label="상세 안내">
       <h2>상세 안내</h2>
-      <p class="guide-text">접수 기간은 2026년 12월 17일 오전 10시부터 2027년 1월 2일 오후 6시까지예요. · 서구아미드림도서관 홈페이지에서 선착순 접수 중이에요. · 수강료 무료 · 재료비 15,000원 · 문의 051-290-5723.</p>
-      <p class="summary-text">요약: 2027년 1월 10일~31일 매주 일요일 오후 2시~3시 30분, 서구아미드림도서관 지하 1층 동아리실에서 생활 속 과학 원리를 실험·관찰·만들기로 탐구하는 초등 4~6학년 겨울방학특강이에요. · 정원 15명인데 15명이 신청해 정원이 다 찼고, 대기 접수 중이에요(대기 7명/10명).</p>
+      <p class="date-box">📅 접수 2026-12-17 ~ 2027-01-02<br/>운영 2027-01-10 ~ 2027-01-31</p>
+      <div class="guide-text">
+<p>접수 기간은 2026년 12월 17일 오전 10시부터 2027년 1월 2일 오후 6시까지예요.</p>
+<p>서구아미드림도서관 홈페이지에서 선착순 접수 중이에요.</p>
+<p>수강료 무료</p>
+<p>재료비 15,000원</p>
+<p>문의 051-290-5723.</p>
+      </div>
+      <div class="summary-text">
+        <span class="summary-label">요약</span>
+<p>2027년 1월 10일~31일 매주 일요일 오후 2시~3시 30분, 서구아미드림도서관 지하 1층 동아리실에서 생활 속 과학 원리를 실험·관찰·만들기로 탐구하는 초등 4~6학년 겨울방학특강이에요.</p>
+<p>정원 15명인데 15명이 신청해 정원이 다 찼고, 대기 접수 중이에요(대기 7명/10명).</p>
+      </div>
     </section>
 
     <section class="panel" aria-label="같은 지역의 비슷한 강좌">

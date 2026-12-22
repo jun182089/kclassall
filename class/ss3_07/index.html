@@ -82,6 +82,8 @@
   @media (prefers-color-scheme: dark){ .badge.seat{background:#3A2A10;color:#FBBF24;} }
   .org{font-size:12.5px;font-weight:800;color:#008B7B;margin:0 0 4px;}
   .cls-title{margin:0 0 8px;font-size:22px;font-weight:900;letter-spacing:-0.025em;line-height:1.32;color:#1F2937;word-break:keep-all;overflow-wrap:anywhere;}
+  .date-box{margin:0 0 10px;padding:7px 11px;border-radius:10px;background:var(--accent-soft);color:var(--accent-dark);font-size:12.5px;font-weight:800;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .lead-list{margin:0;display:flex;flex-direction:column;gap:6px;}
   .lead{margin:0;font-size:13.5px;color:#334155;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere;}
   .hero-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:12px;color:#64748B;font-weight:600;}
   .hero-meta .dot{color:#B6C5C2;}
@@ -94,8 +96,11 @@
   .info-row dt{font-size:11.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:6px;padding:2px 5px;text-align:center;white-space:nowrap;line-height:1.65;}
   .info-row dd{margin:0;font-size:13px;color:var(--text);line-height:1.55;word-break:break-word;}
   .info-row dd.unknown{color:var(--muted);}
-  .guide-text{margin:0;font-size:13.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;}
-  .summary-text{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .guide-text{margin:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
+  .guide-text p{margin:0;}
+  .summary-text{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .summary-text p{margin:0;}
+  .summary-label{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;}
   .actions{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
   .apply-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;border-radius:13px;border:none;background:linear-gradient(135deg,#00A896,#008B7B);color:#fff;font-family:inherit;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(0,139,123,.24);}
   .apply-btn:hover{background:linear-gradient(135deg,#009886,#007D6F);}
@@ -146,10 +151,14 @@
     <div class="badges"><span class="badge open">접수 중</span> <span class="badge reg">부산 사상구</span> <span class="badge kid">어린이·가족</span> <span class="badge reg">마감일: 1월 6일</span> <span class="badge fee-paid">비용 460,000원</span></div>
     <p class="org">사상구청소년센터</p>
     <h1 class="cls-title">부산YMCA와 함께하는 2027년 사상구청소년센터 겨울방학 스키캠프</h1>
-    <p class="lead">2027년 1월 13일~15일(1차·강원 평창 알펜시아), 1월 20일~22일(2차·강원 정선 하이원), 2월 14일~16일(3차·강원 정선 하이원) 각 차수 32명씩 진행하는 2박 3일 스키캠프예요. · 대상 2011년~2019년 출생자(선착순) · 스키 강습과 단체 레크레이션 프로그램 · 참가비 1인 460,000원.</p>
+    <p class="date-box">📅 접수 ~2027-01-06<br/>운영 2027-01-13 ~ 2027-02-16</p>
+    <div class="lead-list">
+<p class="lead">2027년 1월 13일~15일(1차·강원 평창 알펜시아), 1월 20일~22일(2차·강원 정선 하이원), 2월 14일~16일(3차·강원 정선 하이원) 각 차수 32명씩 진행하는 2박 3일 스키캠프예요.</p>
+<p class="lead">대상 2011년~2019년 출생자(선착순)</p>
+<p class="lead">스키 강습과 단체 레크레이션 프로그램</p>
+<p class="lead">참가비 1인 460,000원.</p>
+    </div>
     <div class="hero-meta">
-      <span>일정: 접수 ~2027-01-06 · 운영 2027-01-13~2027-02-16</span>
-      <span class="dot">·</span>
       <span>기관 공식 공고</span>
     </div>
   </header>
@@ -162,7 +171,7 @@
         <div class="info-row"><dt>대상</dt><dd>2011년~2019년 출생자(선착순)</dd></div>
         <div class="info-row"><dt>장소</dt><dd>사상구청소년센터 · 부산광역시 사상구 덕상로 129</dd></div>
         <div class="info-row"><dt>참가비·재료비</dt><dd>460,000원</dd></div>
-        <div class="info-row"><dt>접수기간·접수방법</dt><dd>참가 신청은 2027년 1월 6일(수) 오후 5시까지 공지에 걸린 온라인 신청서로 받아요. · 온라인 신청서 제출과 참가비 입금이 모두 완료되어야 최종 신청 완료예요.</dd></div>
+        <div class="info-row"><dt>접수기간·접수방법</dt><dd>참가 신청은 2027년 1월 6일(수) 오후 5시까지 공지에 걸린 온라인 신청서로 받아요.<br/>온라인 신청서 제출과 참가비 입금이 모두 완료되어야 최종 신청 완료예요.</dd></div>
         <div class="info-row"><dt>문의</dt><dd>문의 051-316-2214.</dd></div>
       </dl>
       <div class="actions">
@@ -173,8 +182,20 @@
 
     <section class="panel" aria-label="상세 안내">
       <h2>상세 안내</h2>
-      <p class="guide-text">참가 신청은 2027년 1월 6일(수) 오후 5시까지 공지에 걸린 온라인 신청서로 받아요. · 온라인 신청서 제출과 참가비 입금이 모두 완료되어야 최종 신청 완료예요. · 참가비 1인 460,000원 · 문의 051-316-2214.</p>
-      <p class="summary-text">요약: 2027년 1월 13일~15일(1차·강원 평창 알펜시아), 1월 20일~22일(2차·강원 정선 하이원), 2월 14일~16일(3차·강원 정선 하이원) 각 차수 32명씩 진행하는 2박 3일 스키캠프예요. · 대상 2011년~2019년 출생자(선착순) · 스키 강습과 단체 레크레이션 프로그램 · 참가비 1인 460,000원.</p>
+      <p class="date-box">📅 접수 ~2027-01-06<br/>운영 2027-01-13 ~ 2027-02-16</p>
+      <div class="guide-text">
+<p>참가 신청은 2027년 1월 6일(수) 오후 5시까지 공지에 걸린 온라인 신청서로 받아요.</p>
+<p>온라인 신청서 제출과 참가비 입금이 모두 완료되어야 최종 신청 완료예요.</p>
+<p>참가비 1인 460,000원</p>
+<p>문의 051-316-2214.</p>
+      </div>
+      <div class="summary-text">
+        <span class="summary-label">요약</span>
+<p>2027년 1월 13일~15일(1차·강원 평창 알펜시아), 1월 20일~22일(2차·강원 정선 하이원), 2월 14일~16일(3차·강원 정선 하이원) 각 차수 32명씩 진행하는 2박 3일 스키캠프예요.</p>
+<p>대상 2011년~2019년 출생자(선착순)</p>
+<p>스키 강습과 단체 레크레이션 프로그램</p>
+<p>참가비 1인 460,000원.</p>
+      </div>
     </section>
 
     <section class="panel" aria-label="같은 지역의 비슷한 강좌">
