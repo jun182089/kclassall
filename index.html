@@ -303,6 +303,28 @@
   .chip.sub2:active{transform:scale(0.97);background:#D3F1EC;border-color:#00A896;color:#006B5E;}
   .chip.sub2.active{background:#00A896;border-color:#00A896;color:#FFFFFF;font-weight:800;box-shadow:0 2px 8px rgba(0,168,150,.28);}
   .chip.sub2.active:active{transform:scale(0.97);background:#008B7B;border-color:#008B7B;color:#FFFFFF;}
+  /* v23: 🎒 방학특강 — 지역 줄(#reg-row) 맨 윗줄의 단독 AND 토글. 대상 필터와 섞이지 않게 코랄 포인트로 확 구분 */
+  .vac-row{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    padding:2px 4px 9px 8px;margin-bottom:1px;border-bottom:1px dashed #99E0D5;
+  }
+  .vac-row .chip.vac-toggle{
+    min-height:40px;padding:0 16px;font-size:14px;font-weight:800;letter-spacing:-0.01em;
+    background:#FFFFFF;border:1.5px solid #FFB199;color:#C2410C;
+    box-shadow:0 2px 6px rgba(255,107,74,.14);
+  }
+  .vac-row .chip.vac-toggle:hover{background:#FFF0EB;border-color:#FF6B4A;color:#9A3412;}
+  .vac-row .chip.vac-toggle .chip-cnt{font-weight:800;opacity:.85;}
+  .vac-row .chip.vac-toggle.active,
+  .vac-row .chip.vac-toggle[aria-pressed="true"]{
+    background:linear-gradient(135deg,#FF6B4A 0%,#FF8A5B 100%);
+    border-color:#FF6B4A;color:#FFFFFF;font-weight:900;
+    box-shadow:0 3px 10px rgba(255,107,74,.35);
+  }
+  .vac-row .chip.vac-toggle.active:hover,
+  .vac-row .chip.vac-toggle[aria-pressed="true"]:hover{background:linear-gradient(135deg,#F25C3A 0%,#FF7E4F 100%);color:#FFFFFF;}
+  .vac-hint{font-size:11.5px;font-weight:700;color:#0F766E;letter-spacing:-0.01em;line-height:1.35;word-break:keep-all;}
+  .vac-hint.on{color:#C2410C;}
 
   .grid{display:grid;grid-template-columns:1fr;gap:12px;}
   @media (min-width:640px){.grid{grid-template-columns:1fr 1fr;}}
@@ -817,6 +839,13 @@
     .chip:hover{background:#163A35;border-color:#3E857B;color:var(--accent);}
     .chip.sub2{background:#152E2B;border-color:#2F5D57;color:var(--text);}
     .chip.sub2:hover{background:#163A35;border-color:#3E857B;color:var(--accent);}
+    .vac-row{border-bottom-color:#2F5D57;}
+    .vac-row .chip.vac-toggle{background:var(--surface);border-color:#7A4335;color:#FF9A7F;}
+    .vac-row .chip.vac-toggle:hover{background:#3B231D;border-color:#FF6B4A;color:#FFB199;}
+    .vac-row .chip.vac-toggle.active,
+    .vac-row .chip.vac-toggle[aria-pressed="true"]{background:linear-gradient(135deg,#FF6B4A 0%,#FF8A5B 100%);border-color:#FF6B4A;color:#FFFFFF;}
+    .vac-hint{color:#5EEAD4;}
+    .vac-hint.on{color:#FF9A7F;}
     .search{background:var(--surface);color:var(--text);border-color:#2F5D57;}
     .feed-ad{border-color:var(--line);box-shadow:none;}
     .badge.seat{background:#3A2A10;color:#FBBF24;}
@@ -964,6 +993,11 @@
     <a class="guide-slim-btn" href="/guide/">📚 무료 체험·특강 신청 가이드 5편 보기</a>
 
     <div class="filters">
+      <!-- v23: 🎒 방학특강 전용 단독 토글 줄 — 지역 줄(#reg-row) 맨 윗줄, 대상 필터와 분리된 AND(교집합) 필터 -->
+      <div class="vac-row" id="vac-row" aria-label="방학특강 필터">
+        <button type="button" class="chip vac-toggle" id="vac-toggle" aria-pressed="false">🎒 방학특강만 보기<span class="chip-cnt" id="vac-cnt"></span></button>
+        <span class="vac-hint" id="vac-hint">지역·대상 필터와 함께 좁혀 보세요</span>
+      </div>
       <div class="chip-scroll"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row" id="reg-row" aria-label="지역 필터"></div><button type="button" class="chip-nav next" aria-label="오른쪽으로 스크롤">›</button></div>
       <div class="chip-scroll" id="district-wrap"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row district-row" id="district-row" aria-label="세부 지역 필터" hidden></div><button type="button" class="chip-nav next" aria-label="오른쪽으로 스크롤">›</button></div>
       <div class="chip-scroll"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row" id="fee-row" aria-label="수강료 필터">
@@ -974,7 +1008,6 @@
       <div class="chip-scroll"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row" id="cat-row">
         <button class="chip active" data-cat="all">전체</button>
         <button class="chip" data-cat="kid">👨‍👩‍👧 어린이·가족</button>
-        <button class="chip" data-cat="vacation">🎒 방학특강<span class="chip-cnt" id="vac-cnt"></span></button>
         <button class="chip" data-cat="adult">🧑 성인</button>
         <button class="chip" data-cat="youth">🌱 청년</button>
         <button class="chip" data-cat="closed">🔒 마감</button>
@@ -1602,8 +1635,8 @@ function dateLine(it){
 }
 
 /* ===== v15: 필터 다중 선택 + 재클릭 해제(토글) — state.cats / state.regions / state.districts 배열 ===== */
-let state = { cats: [], regions: [], districts: [], fee: "all", q: "", tab: "list" };
-const CAT_MULTI = ["kid", "adult", "youth", "vacation"];
+let state = { cats: [], regions: [], districts: [], fee: "all", q: "", tab: "list", vacationOnly: false };
+const CAT_MULTI = ["kid", "adult", "youth"];
 const CAT_SPECIAL = ["closed"]; // 마감은 단독 모드 토글 (신청완료는 v17 찜·신청 탭으로 통합)
 /* 이전 버전(state.region·state.reg·state.district·state.cat 단일값) 저장본도 안전하게 배열 상태로 마이그레이션 */
 function normalizeFilterState(src){
@@ -1612,6 +1645,8 @@ function normalizeFilterState(src){
   const catsRaw = list(src.cats).map((c) => c).concat(typeof src.cat === "string" && src.cat !== "all" ? [src.cat] : []).filter((c, i, a) => a.indexOf(c) === i);
   const special = catsRaw.find((c) => CAT_SPECIAL.indexOf(c) >= 0);
   state.cats = special ? [special] : CAT_MULTI.filter((c) => catsRaw.indexOf(c) >= 0);
+  /* v23: 🎒 방학특강은 cats에서 분리된 단독 AND 토글 — 구버전 저장본의 'vacation' 선택도 승계 */
+  state.vacationOnly = src.vacationOnly === true || catsRaw.indexOf("vacation") >= 0;
   const regionsRaw = list(src.regions)
     .concat(typeof src.region === "string" && src.region !== "all" ? [src.region] : [])
     .concat(typeof src.reg === "string" && src.reg !== "all" ? [src.reg] : []);
@@ -1629,6 +1664,7 @@ try {
 } catch(e){}
 const IS_RELOAD = NAV_TYPE === "reload";
 if (IS_RELOAD) {
+  state.vacationOnly = false; // v23: 새로고침 시 방학특강 토글도 초기화
   try {
     sessionStorage.removeItem("kclassall_filter_v5");
     sessionStorage.removeItem("kclassall_filter_v4");
@@ -1645,7 +1681,7 @@ if (IS_RELOAD) {
   } catch(e){}
   try {
     // (구버전 호환) localStorage에 남은 단일값 저장본은 한 번만 읽어 마이그레이션 후 제거
-    const legacy = (!state.regions.length && !state.cats.length && state.fee === "all" && !state.q)
+    const legacy = (!state.regions.length && !state.cats.length && !state.vacationOnly && state.fee === "all" && !state.q)
       ? (localStorage.getItem("kclassall_filter_v5") || localStorage.getItem("kclassall_filter_v4") || localStorage.getItem("kclassall_filter")) : null;
     if (legacy) {
       normalizeFilterState(JSON.parse(legacy));
@@ -1666,7 +1702,7 @@ try {
 
 function saveState(){
   try {
-    sessionStorage.setItem("kclassall_filter_v5", JSON.stringify({ cats: state.cats, regions: state.regions, districts: state.districts, fee: state.fee || "all", q: state.q || "" }));
+    sessionStorage.setItem("kclassall_filter_v5", JSON.stringify({ cats: state.cats, regions: state.regions, districts: state.districts, fee: state.fee || "all", q: state.q || "", vacationOnly: !!state.vacationOnly }));
     try { sessionStorage.removeItem("kclassall_filter_v4"); } catch(e){}
   } catch(e){}
 }
@@ -1678,7 +1714,8 @@ function isYouth(it){
   return YOUTH_RE.test([it.org, it.title, it.summary, it.guide].join(" "));
 }
 function isClosedOnly(){ return state.cats.length === 1 && state.cats[0] === "closed"; }
-/* v20: 🎒 방학특강 — 제목·요약·안내·대상에 방학 키워드 포함 시 매칭 (621건 원본 데이터는 그대로) */
+/* v20: 🎒 방학특강 — 제목·요약·안내·대상에 방학 키워드 포함 시 매칭 (621건 원본 데이터는 그대로)
+   v23: cats(대상 필터)에서 분리된 단독 AND 토글(state.vacationOnly)로 동작 */
 const VACATION_RE = /방학|겨울방학|여름방학|봄방학|방학특강|방학학교/;
 function isVacationCourse(it){
   if (!it) return false;
@@ -1690,7 +1727,6 @@ function matchCat(it){
   if (c === "closed") return it.status === "closed";
   for (const k of state.cats){
     if (k === "kid" && it.cat === "kid") return true;
-    if (k === "vacation" && isVacationCourse(it)) return true;
     if (k === "adult" && it.cat === "adult" && !isYouth(it)) return true;
     if (k === "youth" && isYouth(it)) return true;
   }
@@ -1709,6 +1745,8 @@ function matchPlace(it){
   return true;
 }
 function matchNonPlace(it){
+  /* v23: 🎒 방학특강은 다른 필터(지역·대상·수강료·검색)와 AND(교집합) — 켜면 방학특강만 남기고, 끄면 원래 목록대로 */
+  if (state.vacationOnly && !isVacationCourse(it)) return false;
   if (!matchCat(it)) return false;
   const kw = (state.q || "").trim().toLowerCase();
   const fee = state.fee || "all";
@@ -2510,7 +2548,7 @@ function pickRecommended(){
   return picked.slice(0, 3);
 }
 function isDefaultListView(){
-  return state.cats.length === 0 && state.regions.length === 0 && state.districts.length === 0 && (state.fee || "all") === "all" && !String(state.q || "").trim();
+  return !state.vacationOnly && state.cats.length === 0 && state.regions.length === 0 && state.districts.length === 0 && (state.fee || "all") === "all" && !String(state.q || "").trim();
 }
 function renderRecommended(){
   const sec = $("#rec-section");
@@ -2551,6 +2589,19 @@ function syncChips(){
   $$("#reg-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.reg === "all" ? state.regions.length === 0 : state.regions.indexOf(b.dataset.reg) >= 0));
   $$("#district-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.district === "all" ? state.districts.length === 0 : state.districts.indexOf(b.dataset.district) >= 0));
   $$("#fee-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.fee === (state.fee || "all")));
+  const vacBtn = $("#vac-toggle");
+  if (vacBtn) {
+    vacBtn.classList.toggle("active", !!state.vacationOnly);
+    vacBtn.setAttribute("aria-pressed", state.vacationOnly ? "true" : "false");
+    vacBtn.title = state.vacationOnly ? "클릭하면 방학특강 필터 해제" : "방학특강 강좌만 보기";
+  }
+  const vacRow = $("#vac-row");
+  if (vacRow) vacRow.classList.toggle("on", !!state.vacationOnly);
+  const vacHint = $("#vac-hint");
+  if (vacHint) {
+    vacHint.textContent = state.vacationOnly ? "✓ 켜짐 — 지역·대상·수강료 필터와 함께 적용 중" : "지역·대상 필터와 함께 좁혀 보세요";
+    vacHint.classList.toggle("on", !!state.vacationOnly);
+  }
   updateBanner();
 }
 
@@ -3159,6 +3210,12 @@ $$("#cat-row .chip").forEach((b) => {
     saveState();
     applyFilters();
   });
+});
+const vacToggleEl = $("#vac-toggle");
+if (vacToggleEl) vacToggleEl.addEventListener("click", () => {
+  state.vacationOnly = !state.vacationOnly; // v23: 단독 토글 — 재클릭 시 해제
+  saveState();
+  applyFilters();
 });
 $$("#fee-row .chip").forEach((b) => {
   b.addEventListener("click", () => {
