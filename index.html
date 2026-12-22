@@ -1347,14 +1347,36 @@ function dateLine(it){
   return "일정: " + ds[0] + " ~ " + ds[ds.length - 1] + " (" + ds.length + "일)";
 }
 
-let state = { cat: "all", reg: "all", district: "all", fee: "all", q: "", tab: "list" };
+/* ===== v15: 필터 다중 선택 + 재클릭 해제(토글) — state.cats / state.regions / state.districts 배열 ===== */
+let state = { cats: [], regions: [], districts: [], fee: "all", q: "", tab: "list" };
+const CAT_MULTI = ["kid", "adult", "youth"];
+const CAT_SPECIAL = ["closed", "done"]; // 마감·신청완료는 단독 모드 토글
+/* 이전 버전(state.region·state.reg·state.district·state.cat 단일값) 저장본도 안전하게 배열 상태로 마이그레이션 */
+function normalizeFilterState(src){
+  if (!src || typeof src !== "object") return;
+  const list = (v) => (Array.isArray(v) ? v : []);
+  const catsRaw = list(src.cats).map((c) => c).concat(typeof src.cat === "string" && src.cat !== "all" ? [src.cat] : []).filter((c, i, a) => a.indexOf(c) === i);
+  const special = catsRaw.find((c) => CAT_SPECIAL.indexOf(c) >= 0);
+  state.cats = special ? [special] : CAT_MULTI.filter((c) => catsRaw.indexOf(c) >= 0);
+  const regionsRaw = list(src.regions)
+    .concat(typeof src.region === "string" && src.region !== "all" ? [src.region] : [])
+    .concat(typeof src.reg === "string" && src.reg !== "all" ? [src.reg] : []);
+  state.regions = regionsRaw.filter((r, i, a) => typeof r === "string" && r && a.indexOf(r) === i);
+  const districtsRaw = list(src.districts).concat(typeof src.district === "string" && src.district !== "all" ? [src.district] : []);
+  state.districts = state.regions.length ? districtsRaw.filter((d, i, a) => typeof d === "string" && d && a.indexOf(d) === i) : [];
+  state.fee = ["all", "free", "paid"].indexOf(src.fee) >= 0 ? src.fee : "all";
+  state.q = typeof src.q === "string" ? src.q : "";
+}
 try {
-  const saved = sessionStorage.getItem("kclassall_filter_v4");
-  if (saved) Object.assign(state, JSON.parse(saved));
-  if (!state.fee) state.fee = "all";
-  if (!state.district) state.district = "all";
+  const saved = sessionStorage.getItem("kclassall_filter_v5") || sessionStorage.getItem("kclassall_filter_v4");
+  if (saved) normalizeFilterState(JSON.parse(saved));
 } catch(e){}
-if (state.cat === "bm" || state.cat === "soon" || ["all", "kid", "adult", "youth", "closed", "done"].indexOf(state.cat) < 0) state.cat = "all";
+try {
+  // (구버전 호환) localStorage에 남은 단일값 저장본도 한 번만 읽어 마이그레이션
+  const legacy = (!state.regions.length && !state.cats.length && state.fee === "all" && !state.q)
+    ? (localStorage.getItem("kclassall_filter_v5") || localStorage.getItem("kclassall_filter_v4") || localStorage.getItem("kclassall_filter")) : null;
+  if (legacy) normalizeFilterState(JSON.parse(legacy));
+} catch(e){}
 try {
   const t = sessionStorage.getItem("kclassall_tab_v1");
   if (t === "list" || t === "map" || t === "cal" || t === "saved") state.tab = t;
@@ -1365,7 +1387,10 @@ try {
 } catch(e){}
 
 function saveState(){
-  try { sessionStorage.setItem("kclassall_filter_v4", JSON.stringify({ cat: state.cat, reg: state.reg, district: state.district || "all", fee: state.fee || "all", q: state.q || "" })); } catch(e){}
+  try {
+    sessionStorage.setItem("kclassall_filter_v5", JSON.stringify({ cats: state.cats, regions: state.regions, districts: state.districts, fee: state.fee || "all", q: state.q || "" }));
+    try { sessionStorage.removeItem("kclassall_filter_v4"); } catch(e){}
+  } catch(e){}
 }
 
 /* 청년 필터: 원본 cat 필드는 유지하고, 성인 강좌 중 청년 키워드가 있는 항목만 '청년'으로 분류 */
@@ -1374,14 +1399,34 @@ function isYouth(it){
   if (!it || it.cat !== "adult") return false;
   return YOUTH_RE.test([it.org, it.title, it.summary, it.guide].join(" "));
 }
+function isClosedOnly(){ return state.cats.length === 1 && state.cats[0] === "closed"; }
+function matchCat(it){
+  if (!state.cats.length) return true;
+  const c = state.cats[0];
+  if (c === "closed") return it.status === "closed";
+  if (c === "done") return isDone(it.id);
+  for (const k of state.cats){
+    if (k === "kid" && it.cat === "kid") return true;
+    if (k === "adult" && it.cat === "adult" && !isYouth(it)) return true;
+    if (k === "youth" && isYouth(it)) return true;
+  }
+  return false;
+}
+/* 시/도·구/군 다중 선택 — 선택 시/도가 1곳이면 구 이름만, 2곳 이상이면 '시도·구' 키로 구분 */
+function districtKey(region, district){
+  return state.regions.length > 1 ? (region + "·" + district) : district;
+}
+function matchPlace(it){
+  if (state.regions.length && state.regions.indexOf(it.region) < 0) return false;
+  if (state.districts.length){
+    const d = it.district || "기타";
+    if (!state.districts.some((sel) => sel === districtKey(it.region, d))) return false;
+  }
+  return true;
+}
 function matchNonPlace(it){
+  if (!matchCat(it)) return false;
   const kw = (state.q || "").trim().toLowerCase();
-  if (state.cat === "kid" && it.cat !== "kid") return false;
-  if (state.cat === "adult" && (it.cat !== "adult" || isYouth(it))) return false;
-  if (state.cat === "youth" && !isYouth(it)) return false;
-  if (state.cat === "closed" && it.status !== "closed") return false;
-  if (state.cat === "bm" && !isBM(it.id)) return false;
-  if (state.cat === "done" && !isDone(it.id)) return false;
   const fee = state.fee || "all";
   if (fee === "free" && it.fee_type !== "free") return false;
   if (fee === "paid" && it.fee_type !== "paid") return false;
@@ -1395,24 +1440,35 @@ function matchNonPlace(it){
 function renderDistrictRow(){
   const row = $("#district-row");
   if (!row) return;
-  if (state.reg === "all") {
-    state.district = "all";
+  if (!state.regions.length) {
+    state.districts = [];
     row.hidden = true;
     row.innerHTML = "";
     return;
   }
-  const base = ITEMS.filter((it) => it.region === state.reg && matchNonPlace(it) && (state.cat === "closed" || it.status !== "closed"));
+  const base = ITEMS.filter((it) => (isClosedOnly() || it.status !== "closed") && matchNonPlace(it) && state.regions.indexOf(it.region) >= 0);
   const cnt = {};
-  base.forEach((it) => { const d = it.district || "기타"; cnt[d] = (cnt[d] || 0) + 1; });
-  if (state.district !== "all" && !cnt[state.district]) cnt[state.district] = 0;
+  base.forEach((it) => {
+    const d = it.district || "기타";
+    const key = districtKey(it.region, d);
+    cnt[key] = (cnt[key] || 0) + 1;
+  });
+  state.districts.forEach((k) => { if (!(k in cnt)) cnt[k] = 0; });
   const ds = Object.keys(cnt).sort((a, b) => (cnt[b] - cnt[a]) || a.localeCompare(b, "ko"));
   row.hidden = false;
-  row.innerHTML = [`<button class="chip sub2 ${state.district === "all" ? "active" : ""}" data-district="all">전체 (${base.length})</button>`]
-    .concat(ds.map((d) => `<button class="chip sub2 ${state.district === d ? "active" : ""}" data-district="${esc(d)}">${esc(d)} (${cnt[d]})</button>`))
+  row.innerHTML = [`<button class="chip sub2 ${state.districts.length ? "" : "active"}" data-district="all">전체 (${base.length})</button>`]
+    .concat(ds.map((k) => `<button class="chip sub2 ${state.districts.indexOf(k) >= 0 ? "active" : ""}" data-district="${esc(k)}">${esc(k)} (${cnt[k]})</button>`))
     .join("");
   $$(".chip", row).forEach((b) => {
     b.addEventListener("click", () => {
-      state.district = b.dataset.district;
+      const k = b.dataset.district;
+      if (k === "all") {
+        state.districts = [];
+      } else {
+        const i = state.districts.indexOf(k);
+        if (i >= 0) state.districts.splice(i, 1); // 재클릭 → 해당 구/군만 해제
+        else state.districts.push(k);            // 다중 선택
+      }
       saveState();
       applyFilters();
     });
@@ -1420,19 +1476,26 @@ function renderDistrictRow(){
 }
 
 function renderRegionRow(){
-  const base = ITEMS.filter((it) => matchNonPlace(it) && (state.cat === "closed" || it.status !== "closed"));
+  const base = ITEMS.filter((it) => matchNonPlace(it) && (isClosedOnly() || it.status !== "closed"));
   const cnt = {};
   base.forEach((x) => { cnt[x.region] = (cnt[x.region] || 0) + 1; });
-  if (state.reg !== "all" && !cnt[state.reg]) cnt[state.reg] = 0;
+  state.regions.forEach((r) => { if (!(r in cnt)) cnt[r] = 0; });
   const regs = Object.keys(cnt).sort((a, b) => (cnt[b] - cnt[a]) || a.localeCompare(b, "ko"));
   const row = $("#reg-row");
-  row.innerHTML = [`<button class="chip sub ${state.reg === "all" ? "active" : ""}" data-reg="all">전체 지역 (${base.length})</button>`]
-    .concat(regs.map((r) => `<button class="chip sub ${state.reg === r ? "active" : ""}" data-reg="${esc(r)}">${esc(r)} (${cnt[r]})</button>`))
+  row.innerHTML = [`<button class="chip sub ${state.regions.length ? "" : "active"}" data-reg="all">전체 지역 (${base.length})</button>`]
+    .concat(regs.map((r) => `<button class="chip sub ${state.regions.indexOf(r) >= 0 ? "active" : ""}" data-reg="${esc(r)}">${esc(r)} (${cnt[r]})</button>`))
     .join("");
   $$(".chip", row).forEach((b) => {
     b.addEventListener("click", () => {
-      state.reg = b.dataset.reg;
-      state.district = "all";
+      const r = b.dataset.reg;
+      if (r === "all") {
+        state.regions = [];
+      } else {
+        const i = state.regions.indexOf(r);
+        if (i >= 0) state.regions.splice(i, 1); // 재클릭 → 해당 시/도만 해제
+        else state.regions.push(r);            // 다중 선택
+      }
+      state.districts = []; // 시/도 구성이 바뀌면 구/군 선택은 초기화(키 체계 충돌 방지)
       saveState();
       applyFilters();
     });
@@ -1568,10 +1631,9 @@ function updateBanner(){
 function filteredItems(){
   return ITEMS.filter((it) => {
     if (!matchNonPlace(it)) return false;
-    // 마감 강좌는 '마감' 탭(state.cat === "closed")에서만 노출
-    if (state.cat !== "closed" && it.status === "closed") return false;
-    if (state.reg !== "all" && it.region !== state.reg) return false;
-    if (state.reg !== "all" && state.district !== "all" && it.district !== state.district) return false;
+    // 마감 강좌는 '마감' 토글에서만 노출
+    if (!isClosedOnly() && it.status === "closed") return false;
+    if (!matchPlace(it)) return false;
     return true;
   });
 }
@@ -1922,7 +1984,7 @@ function pickRecommended(){
   return picked.slice(0, 3);
 }
 function isDefaultListView(){
-  return state.cat === "all" && state.reg === "all" && state.district === "all" && (state.fee || "all") === "all" && !String(state.q || "").trim();
+  return state.cats.length === 0 && state.regions.length === 0 && state.districts.length === 0 && (state.fee || "all") === "all" && !String(state.q || "").trim();
 }
 function renderRecommended(){
   const sec = $("#rec-section");
@@ -1959,9 +2021,9 @@ function renderList(){
 }
 
 function syncChips(){
-  $$("#cat-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.cat === state.cat));
-  $$("#reg-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.reg === state.reg));
-  $$("#district-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.district === state.district));
+  $$("#cat-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.cat === "all" ? state.cats.length === 0 : state.cats.indexOf(b.dataset.cat) >= 0));
+  $$("#reg-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.reg === "all" ? state.regions.length === 0 : state.regions.indexOf(b.dataset.reg) >= 0));
+  $$("#district-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.district === "all" ? state.districts.length === 0 : state.districts.indexOf(b.dataset.district) >= 0));
   $$("#fee-row .chip").forEach((b) => b.classList.toggle("active", b.dataset.fee === (state.fee || "all")));
   updateBanner();
 }
@@ -2163,8 +2225,7 @@ function mapItems(){
   // 지도는 기본 상태에서 503개 마커 전체를 유지한다. (목록의 마감 숨김과 별개로 지도 자체 상태 칩 사용)
   return ITEMS.filter((it) => {
     if (!matchNonPlace(it)) return false;
-    if (state.reg !== "all" && it.region !== state.reg) return false;
-    if (state.reg !== "all" && state.district !== "all" && it.district !== state.district) return false;
+    if (!matchPlace(it)) return false;
     if (mapStatus !== "all" && it.status !== mapStatus) return false;
     return typeof it.lat === "number" && typeof it.lng === "number";
   });
@@ -2412,14 +2473,29 @@ window.addEventListener("resize", () => { if (map) map.invalidateSize(); });
 
 $$("#cat-row .chip").forEach((b) => {
   b.addEventListener("click", () => {
-    state.cat = b.dataset.cat;
+    const c = b.dataset.cat;
+    if (c === "all") {
+      state.cats = [];
+    } else if (CAT_SPECIAL.indexOf(c) >= 0) {
+      // 마감·신청완료는 단독 모드 토글: 다른 선택과 섞이지 않고, 다시 누르면 전체로 복귀
+      state.cats = (state.cats.length === 1 && state.cats[0] === c) ? [] : [c];
+    } else {
+      // 어린이·가족/성인/청년: 다중 선택 + 재클릭 해제 (마감·신청완료 모드에서 누르면 일반 모드로 전환)
+      const next = state.cats.filter((x) => CAT_SPECIAL.indexOf(x) < 0);
+      const i = next.indexOf(c);
+      if (i >= 0) next.splice(i, 1);
+      else next.push(c);
+      state.cats = next;
+    }
     saveState();
     applyFilters();
   });
 });
 $$("#fee-row .chip").forEach((b) => {
   b.addEventListener("click", () => {
-    state.fee = b.dataset.fee;
+    const f = b.dataset.fee;
+    if (f === "all") state.fee = "all";
+    else state.fee = (state.fee === f) ? "all" : f; // 이미 눌린 무료/유료 재클릭 → 전체로 토글 해제
     saveState();
     applyFilters();
   });
