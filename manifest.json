@@ -1,0 +1,25 @@
+{
+  "name": "K클래스올 · 전국 무료·원데이 체험",
+  "short_name": "K클래스올",
+  "description": "전국 도서관·박물관·청년센터의 무료 체험, 겨울방학 특강, 원데이 클래스 모음",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#FF6F0F",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
