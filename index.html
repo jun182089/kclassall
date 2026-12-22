@@ -2815,7 +2815,7 @@ $$(".chip-scroll").forEach((wrap) => {
   let down = false, dragged = false, suppressClick = false, startX = 0, startLeft = 0;
   row.addEventListener("mousedown", (e) => {
     if (e.button !== 0) return;
-    down = true; dragged = false; startX = e.clientX; startLeft = row.scrollLeft;
+    down = true; dragged = false; suppressClick = false; startX = e.clientX; startLeft = row.scrollLeft;
   });
   row.addEventListener("mousemove", (e) => {
     if (!down) return;
@@ -2826,10 +2826,7 @@ $$(".chip-scroll").forEach((wrap) => {
   const endDrag = () => {
     if (!down) return;
     down = false;
-    if (dragged) {
-      suppressClick = true;
-      setTimeout(() => { suppressClick = false; }, 0);
-    }
+    if (dragged) suppressClick = true;
     dragged = false;
     row.classList.remove("is-dragging");
   };
