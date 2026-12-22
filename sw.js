@@ -1,4 +1,4 @@
-const CACHE = "kclassall-v5";
+const CACHE = "kclassall-v6";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./data-1.js", "./data-2.js", "./data-3.js", "./data-4.js", "./data-5.js"];
 
 self.addEventListener("install", (e) => {
