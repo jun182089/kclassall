@@ -124,13 +124,15 @@
 
   .search-wrap{margin-bottom:0;}
   .search{
-    width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);
-    background:var(--surface);color:var(--text);padding:0 15px;font-size:14px;font-family:inherit;outline:none;
+    width:100%;min-height:46px;border-radius:14px;border:1.5px solid #9FCBC4;
+    background:#FFFFFF;color:#1E293B;padding:0 15px;font-size:14px;font-weight:600;font-family:inherit;outline:none;
+    box-shadow:0 1px 2px rgba(17,24,39,.04);
   }
-  .search:focus{border-color:var(--accent);}
+  .search::placeholder{color:#64748B;font-weight:500;}
+  .search:focus{border-color:#00A896;box-shadow:0 0 0 3px rgba(0,168,150,.16);}
 
   /* ===== v3 제휴 배너: 초심플 (배너 이미지 1장 + 최소 고지 한 줄) ===== */
-  .bottom-affiliate-slot{display:block;margin:18px 0 0;padding:0;border:none;background:none;overflow:hidden;}
+  .bottom-affiliate-slot{display:block;position:relative;margin:18px 0 0;padding:0 32px;border:none;background:none;overflow:hidden;}
   .ba-grid{position:relative;display:grid;grid-template-columns:1fr;gap:0;overflow:hidden;}
   .ba-grid > .ba-card{grid-area:1 / 1;align-self:center;min-width:0;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(18%);transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .4s ease,visibility 0s linear .5s;}
   .ba-grid > .ba-card.is-picked{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0);transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .4s ease,visibility 0s linear 0s;}
@@ -194,34 +196,6 @@
     text-decoration:none;
     color:inherit;
   }
-  .banner-top{margin-bottom:12px;}
-  .coupang-banner-box{
-    grid-column:1/-1;
-    margin-bottom:12px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:10px;
-    overflow:hidden;
-    text-align:center;
-  }
-  .coupang-banner-scroll{
-    width:100%;
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
-    display:flex;
-    justify-content:center;
-  }
-  .coupang-banner-scroll > iframe,
-  .coupang-banner-scroll > div{
-    max-width:100%;
-  }
-  .coupang-banner-note{
-    font-size:10.5px;
-    color:#9CA3AF;
-    margin:0 0 6px;
-    line-height:1.4;
-  }
   .banner-slot .b-title{font-size:13.5px;font-weight:700;color:var(--text);}
   .banner-slot .b-sub{font-size:12px;color:var(--muted);margin-top:2px;}
   .banner-slot .b-btn{
@@ -229,29 +203,39 @@
     padding:8px 12px;border-radius:10px;
   }
 
-  .filters{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
-  .chip-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;min-width:0;scrollbar-width:none;}
+  /* v12: 필터 영역 — 진한 패널 + 큰 칩 글씨로 필터존을 또렷하게 */
+  .filters{
+    display:flex;flex-direction:column;gap:10px;margin-bottom:16px;
+    padding:12px;border-radius:18px;
+    background:#E8F4F2;border:1.5px solid #B8DDD7;
+    box-shadow:0 4px 14px rgba(0,139,123,.10);
+  }
+  .chip-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;min-width:0;scrollbar-width:none;}
   .chip-row::-webkit-scrollbar{display:none;}
   .chip{
-    flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:999px;
-    border:1px solid var(--line);background:var(--surface);color:var(--text);
-    font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+    flex:0 0 auto;min-height:38px;padding:0 16px;border-radius:999px;
+    border:1.5px solid #9FCBC4;background:#FFFFFF;color:#1E293B;
+    font-size:14px;font-weight:700;letter-spacing:-0.01em;cursor:pointer;font-family:inherit;
+    box-shadow:0 1px 2px rgba(17,24,39,.05);
+    transition:transform .12s ease,background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
   }
-  .chip.active{background:var(--accent);color:#fff;border-color:var(--accent);}
-  .chip.sub.active{background:var(--accent);color:#fff;border-color:var(--accent);}
-  #district-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0 2px 10px;border-left:3px solid var(--accent);min-width:0;scrollbar-width:none;}
+  .chip:hover{background:#E4F6F3;border-color:#6FC7BA;color:#006B5E;}
+  .chip:active{transform:scale(0.97);}
+  .chip.active{background:#00A896;color:#FFFFFF;border-color:#00A896;font-weight:800;box-shadow:0 2px 8px rgba(0,168,150,.28);}
+  .chip.sub.active{background:#00A896;color:#FFFFFF;border-color:#00A896;font-weight:800;box-shadow:0 2px 8px rgba(0,168,150,.28);}
+  #district-row{display:flex;gap:7px;overflow-x:auto;padding:3px 0 3px 10px;border-left:3px solid #00A896;min-width:0;scrollbar-width:none;}
   #district-row[hidden]{display:none;}
   #district-row::-webkit-scrollbar{display:none;}
   .chip.sub2{
-    min-height:36px;padding:0 13px;font-size:12.5px;font-weight:600;
-    background:#F1FAF9;border:1.5px solid #CDEBE6;color:#2F5D57;
-    box-shadow:0 1px 2px rgba(25,31,40,.05);
+    min-height:36px;padding:0 14px;font-size:13.5px;font-weight:700;
+    background:#FFFFFF;border:1.5px solid #B8DDD7;color:#1E293B;
+    box-shadow:0 1px 2px rgba(17,24,39,.05);
     transition:transform .12s ease,background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
   }
-  .chip.sub2:hover{background:#E4F6F3;border-color:#7FD4C8;color:#00796B;box-shadow:0 2px 6px rgba(0,168,150,.16);}
-  .chip.sub2:active{transform:scale(0.97);background:#D3F1EC;border-color:var(--accent);color:#006B5E;box-shadow:0 1px 3px rgba(0,168,150,.24);}
-  .chip.sub2.active{background:#D3F1EC;border-color:var(--accent);color:#006B5E;font-weight:800;box-shadow:0 2px 7px rgba(0,168,150,.22),0 0 0 1.5px rgba(0,168,150,.18);}
-  .chip.sub2.active:active{transform:scale(0.97);background:#C2EBE5;color:#005B50;}
+  .chip.sub2:hover{background:#E4F6F3;border-color:#6FC7BA;color:#006B5E;box-shadow:0 2px 6px rgba(0,168,150,.16);}
+  .chip.sub2:active{transform:scale(0.97);background:#D3F1EC;border-color:#00A896;color:#006B5E;}
+  .chip.sub2.active{background:#00A896;border-color:#00A896;color:#FFFFFF;font-weight:800;box-shadow:0 2px 8px rgba(0,168,150,.28);}
+  .chip.sub2.active:active{transform:scale(0.97);background:#008B7B;border-color:#008B7B;color:#FFFFFF;}
 
   .grid{display:grid;grid-template-columns:1fr;gap:12px;}
   @media (min-width:640px){.grid{grid-template-columns:1fr 1fr;}}
@@ -368,17 +352,26 @@
   .saved-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;color:var(--text);}
   .saved-title span{color:var(--accent);font-weight:800;}
   .saved-sub{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.5;}
-  /* ===== v3 목록 중간 슬림 제휴 배너(8개마다 1장) ===== */
-  .feed-ad{grid-column:1/-1;min-width:0;position:relative;overflow:hidden;}
-  .feed-ad-inner{position:relative;opacity:1;transform:translateX(0);transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .4s ease;}
+  /* ===== v12 목록 중간 제휴 배너: 화이트 카드로 통일(최소 120px) · 10·30·50… 회전 / 20·40·60… 쿠팡 캐러셀 ===== */
+  .feed-ad{
+    grid-column:1/-1;min-width:0;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    min-height:120px;padding:10px 12px;
+    background:var(--surface);border:1px solid #DCEDEA;border-radius:14px;
+    box-shadow:0 2px 8px rgba(17,24,39,.05);
+  }
+  .feed-ad.has-nav{padding-left:32px;padding-right:32px;}
+  .feed-ad-inner{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:1;transform:translateX(0);transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .4s ease;}
   .feed-ad-inner.is-leaving{opacity:0;transform:translateX(-18%);}
   .feed-ad-inner.is-entering{transition:none;opacity:0;transform:translateX(18%);}
+  .feed-ad-inner.is-leaving-rev{opacity:0;transform:translateX(18%);}
+  .feed-ad-inner.is-entering-rev{transition:none;opacity:0;transform:translateX(-18%);}
   .feed-ad a{display:block;line-height:0;}
   .feed-ad img{display:block;width:auto;max-width:100%;height:auto;max-height:90px;object-fit:contain;margin:0 auto;border-radius:10px;border:0;box-shadow:0 1px 4px rgba(17,24,39,.08);}
   /* v9: 쿠팡 HTML 배너(홀리데이·산타) — 텍스트 컨테이너 flex column + 고정 높이 해제로 줄바꿈 시 겹침 0 */
   .feed-ad .feed-ad-html{
     display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
-    height:auto !important;min-height:70px;max-height:none !important;padding:14px 16px;line-height:1.4;
+    height:auto !important;min-height:84px;max-height:none !important;padding:14px 16px;line-height:1.4;
     border-radius:10px;text-decoration:none;color:#1F2937;
     background:linear-gradient(120deg,#FFF5F5 0%,#FFFDF9 52%,#EEF7F2 100%);
     border:1px solid #F2D8D5;box-shadow:0 1px 4px rgba(17,24,39,.06);
@@ -397,6 +390,27 @@
   .coupang-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#C81E1E;color:#FFFFFF;border:1px solid #B91C1C;font-size:12px;font-weight:800;line-height:1.35;padding:2px 7px;border-radius:5px;letter-spacing:-0.01em;white-space:nowrap;}
   .side-affiliate .sa-name .coupang-badge{font-size:11px;padding:2px 6px;margin-right:5px;vertical-align:1px;}
   .feed-ad .ba-disclosure{margin:4px 0 0;text-align:center;font-size:10.5px;line-height:1.4;color:#9CA3AF;}
+  /* v12: 20·40·60번째 쿠팡 파트너스 캐러셀 슬롯(id 577509) */
+  .feed-ad-coupang{flex-direction:column;padding:12px 12px 10px;}
+  .feed-ad-coupang .coupang-carousel-frame{width:100%;max-width:800px;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .feed-ad-coupang .coupang-carousel-frame ins{display:flex !important;align-items:center;justify-content:center;width:100%;max-width:800px;text-decoration:none;}
+  .feed-ad-coupang .coupang-carousel-frame iframe{width:100% !important;max-width:800px;height:150px !important;border:0;border-radius:10px;display:block;margin:0 auto;background:transparent;}
+  .feed-ad-coupang .ba-disclosure{margin:6px 0 0;}
+  /* v12: 배너 수동 좌우 넘기기 — 화살표(‹ ›) + 모바일 스와이프 */
+  .bnav{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+    width:28px;height:28px;padding:0;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.88);border:1px solid #DCE7E5;
+    color:#334155;font-size:19px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit;
+    box-shadow:0 1px 4px rgba(17,24,39,.10);
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+    -webkit-user-select:none;user-select:none;
+  }
+  .bnav:hover{background:#FFFFFF;border-color:#9FCBC4;color:#008B7B;}
+  .bnav:active{transform:translateY(-50%) scale(0.94);}
+  .bnav.prev{left:2px;}
+  .bnav.next{right:2px;}
   @media (min-width:720px){
     .tabbar{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:420px;border:1px solid var(--line);border-radius:18px;padding-bottom:4px;}
   }
@@ -617,7 +631,14 @@
   }
   #rec-grid .card{padding:13px 13px 12px;border-color:#D6EFEB;box-shadow:0 2px 8px rgba(0,139,123,.06);}
   @media (prefers-color-scheme: dark){
-    .chip.active,.chip.sub.active{color:#06211E;}
+    .chip.active,.chip.sub.active,.chip.sub2.active{color:#06211E;}
+    .filters{background:#122B28;border-color:#26504A;box-shadow:none;}
+    .chip{background:var(--surface);border-color:#2F5D57;color:var(--text);}
+    .chip:hover{background:#163A35;border-color:#3E857B;color:var(--accent);}
+    .chip.sub2{background:#152E2B;border-color:#2F5D57;color:var(--text);}
+    .chip.sub2:hover{background:#163A35;border-color:#3E857B;color:var(--accent);}
+    .search{background:var(--surface);color:var(--text);border-color:#2F5D57;}
+    .feed-ad{border-color:var(--line);box-shadow:none;}
     .badge.seat{background:#3A2A10;color:#FBBF24;}
     .rec-section{background:var(--surface);border-color:var(--line);box-shadow:none;}
     .rec-title{color:var(--text);}
@@ -690,15 +711,6 @@
   <!-- ================= 목록 탭 ================= -->
   <section class="view" id="view-list">
     <a class="guide-slim-btn" href="/guide/">📚 무료 체험·특강 신청 가이드 5편 보기</a>
-    <div class="coupang-banner-box" id="top-banner" aria-label="쿠팡 파트너스 추천 상품">
-      <div class="coupang-banner-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
-      <div class="coupang-banner-scroll">
-        <script src="https://ads-partners.coupang.com/g.js"></script>
-        <script type="text/javascript">
-          new PartnersCoupang.G({"id":577509,"template":"carousel","trackingCode":"AF7035269","width":"800","height":"150","SubParam":"21436179db"});
-        </script>
-      </div>
-    </div>
 
     <div class="filters">
       <div class="chip-row" id="reg-row" aria-label="지역 필터"></div>
@@ -732,7 +744,7 @@
 
     <main class="grid" id="list"></main>
 
-    <!-- 제휴 배너 전용 자리(강좌 목록 맨 아래): 랜덤 1개 → 9초 자동 회전 (마이리얼트립 jGwo · Babybjorn 65zU · 클룩 0015 · 쿠팡 577509 · 토스쇼핑 aQP5 · 인터넷영풍문고 ripq) -->
+    <!-- 제휴 배너 전용 자리(강좌 목록 맨 아래): 랜덤 1개 → 10초 자동 회전 (마이리얼트립 jGwo · Babybjorn 65zU · 클룩 0015 · 쿠팡 577509 · 토스쇼핑 aQP5 · 인터넷영풍문고 ripq) -->
     <div class="bottom-affiliate-slot" id="bottom-affiliate-slot" aria-label="제휴 추천 배너">
       <div class="ba-grid">
         <div class="ba-card">
@@ -1420,7 +1432,37 @@ function initCounts(){
 let _lastBottomBannerIdx = -1;
 let _bottomBannerTimer = null;
 let _bottomBannerHover = false;
-const BOTTOM_BANNER_ROTATE_MS = 9000;
+let _bottomBannerBound = false;
+const BOTTOM_BANNER_ROTATE_MS = 10000;
+
+/* ===== v12: 배너 수동 좌우 넘기기 — 화살표(‹ ›) + 모바일 손가락 스와이프(40px 이상) ===== */
+function addBannerNav(host, onChange){
+  if (!host || host.dataset.navBound === "1") return;
+  host.dataset.navBound = "1";
+  const prev = document.createElement("button");
+  prev.type = "button"; prev.className = "bnav prev"; prev.setAttribute("aria-label", "이전 배너"); prev.textContent = "‹";
+  const next = document.createElement("button");
+  next.type = "button"; next.className = "bnav next"; next.setAttribute("aria-label", "다음 배너"); next.textContent = "›";
+  prev.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); onChange(-1); });
+  next.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); onChange(1); });
+  host.appendChild(prev);
+  host.appendChild(next);
+  let sx = 0, sy = 0, tracking = false;
+  host.addEventListener("touchstart", (e) => {
+    if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, { passive: true });
+  host.addEventListener("touchend", (e) => {
+    if (!tracking) return;
+    tracking = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    onChange(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  host.addEventListener("touchcancel", () => { tracking = false; }, { passive: true });
+}
 function ensureBottomCoupangFrame(){
   const box = $("#bottom-coupang-slot");
   if (!box || box.dataset.loaded) return;
@@ -1459,8 +1501,28 @@ function pickBottomBanner(idx){
   });
   _lastBottomBannerIdx = idx;
 }
+function restartBottomBannerTimer(){
+  if (_bottomBannerTimer){ clearInterval(_bottomBannerTimer); _bottomBannerTimer = null; }
+  startBottomBannerRotation();
+}
+function stepBottomBanner(dir){
+  const cards = $$("#bottom-affiliate-slot .ba-card");
+  if (!cards.length) return;
+  const cur = _lastBottomBannerIdx < 0 ? 0 : _lastBottomBannerIdx;
+  pickBottomBanner((cur + dir + cards.length) % cards.length);
+  restartBottomBannerTimer();
+}
 function startBottomBannerRotation(){
   ensureBottomCoupangFrame();
+  if (!_bottomBannerBound){
+    _bottomBannerBound = true;
+    const slot = $("#bottom-affiliate-slot");
+    if (slot){
+      slot.addEventListener("mouseenter", () => { _bottomBannerHover = true; });
+      slot.addEventListener("mouseleave", () => { _bottomBannerHover = false; });
+      addBannerNav(slot, stepBottomBanner);
+    }
+  }
   if (_bottomBannerTimer) return;
   _bottomBannerTimer = setInterval(() => {
     if (document.hidden || _bottomBannerHover) return;
@@ -1468,11 +1530,6 @@ function startBottomBannerRotation(){
     if (!cards.length) return;
     pickBottomBanner((_lastBottomBannerIdx + 1) % cards.length);
   }, BOTTOM_BANNER_ROTATE_MS);
-  const slot = $("#bottom-affiliate-slot");
-  if (slot){
-    slot.addEventListener("mouseenter", () => { _bottomBannerHover = true; });
-    slot.addEventListener("mouseleave", () => { _bottomBannerHover = false; });
-  }
 }
 function rotateBottomBanner(){
   pickBottomBanner(null);
@@ -1676,7 +1733,7 @@ function cardHtml(it, idPrefix, toggleKey){
       </article>`;
 }
 
-/* ===== v10 중간 슬림 제휴 배너(10개 이상일 때 10개 카드마다 1장, 마지막 카드 뒤 제외) · 7종 · 9초 회전 ===== */
+/* ===== v10/v12 중간 제휴 배너(10개 이상일 때 10개 카드마다 1장, 마지막 카드 뒤 제외) · 10·30·50… 7종 10초 회전 / 20·40·60… 쿠팡 캐러셀 ===== */
 const FEED_ADS = [
   { href: "https://click.linkprice.com/click.php?m=myrealtrip&a=A100712796&l=jGwo&u_id=", img: "https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png", alt: "마이리얼트립 제휴 배너" },
   { href: "https://click.linkprice.com/click.php?m=babybjorn&a=A100712796&l=65zU&u_id=", img: "https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png", alt: "Babybjorn 제휴 배너" },
@@ -1700,32 +1757,106 @@ function feedAdHtml(seq){
   const idx = ((seq % FEED_ADS.length) + FEED_ADS.length) % FEED_ADS.length;
   return '<div class="feed-ad" data-feed-seq="' + idx + '"><div class="feed-ad-inner">' + feedAdInnerHtml(idx) + '</div></div>';
 }
-/* ===== 중간 배너 9초 자동 회전 (각 슬롯 다른 배너로 시작 · 호버 시 해당 슬롯 일시정지 · 비활성 탭 정지) ===== */
-const FEED_AD_ROTATE_MS = 9000;
+/* ===== v12: 20·40·60번째 슬롯 — 쿠팡 파트너스 캐러셀(577509) 1개씩 ===== */
+const COUPANG_CAROUSEL = { id: 577509, template: "carousel", trackingCode: "AF7035269", width: "800", height: "150", SubParam: "21436179db" };
+const COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+function coupangCarouselHtml(){
+  return '<div class="feed-ad feed-ad-coupang" aria-label="쿠팡 파트너스 추천 상품"><div class="coupang-carousel-frame"></div><p class="ba-disclosure">' + esc(COUPANG_DISCLOSURE) + '</p></div>';
+}
+let _coupangGReady = null;
+function ensureCoupangG(){
+  if (window.PartnersCoupang) return Promise.resolve();
+  if (!_coupangGReady){
+    _coupangGReady = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://ads-partners.coupang.com/g.js";
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => { _coupangGReady = null; reject(new Error("coupang g.js load failed")); };
+      document.head.appendChild(s);
+    });
+  }
+  return _coupangGReady;
+}
+function mountFeedCoupangSlot(slot){
+  if (!slot || slot.dataset.loaded === "1") return;
+  const box = slot.querySelector(".coupang-carousel-frame");
+  if (!box) return;
+  slot.dataset.loaded = "1";
+  ensureCoupangG().then(() => {
+    if (!slot.isConnected || !window.PartnersCoupang) return;
+    try {
+      new PartnersCoupang.G(Object.assign({ container: box }, COUPANG_CAROUSEL));
+    } catch(e){ slot.dataset.loaded = "0"; }
+  }).catch(() => { slot.dataset.loaded = "0"; });
+}
+let _feedCoupangObserver = null;
+function mountFeedCoupangSlots(){
+  if (_feedCoupangObserver){ _feedCoupangObserver.disconnect(); _feedCoupangObserver = null; }
+  const slots = $$("#list .feed-ad-coupang");
+  if (!slots.length) return;
+  if (!("IntersectionObserver" in window)){ slots.forEach(mountFeedCoupangSlot); return; }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      obs.unobserve(en.target);
+      mountFeedCoupangSlot(en.target);
+    });
+  }, { rootMargin: "600px 0px" });
+  _feedCoupangObserver = obs;
+  slots.forEach((s) => obs.observe(s));
+}
+/* ===== 중간 배너 10초 자동 회전 (각 슬롯 다른 배너로 시작 · 호버 시 해당 슬롯 일시정지 · 비활성 탭 정지 · 수동 넘김 시 타이머 리셋) ===== */
+const FEED_AD_ROTATE_MS = 10000;
 let _feedAdTimer = null;
+let _feedAdPreloaded = false;
+function swapFeedAdSlot(slot, next, dir){
+  const inner = slot.querySelector(".feed-ad-inner");
+  if (!inner || inner.dataset.swapping === "1") return;
+  inner.dataset.swapping = "1";
+  const leaveCls = dir < 0 ? "is-leaving-rev" : "is-leaving";
+  const enterCls = dir < 0 ? "is-entering-rev" : "is-entering";
+  inner.classList.add(leaveCls);
+  setTimeout(() => {
+    if (!slot.isConnected){ inner.dataset.swapping = "0"; return; }
+    inner.innerHTML = feedAdInnerHtml(next);
+    slot.dataset.feedSeq = String(next);
+    inner.classList.remove(leaveCls);
+    inner.classList.add(enterCls);
+    void inner.offsetWidth;
+    inner.classList.remove(enterCls);
+    setTimeout(() => { inner.dataset.swapping = "0"; }, 550);
+  }, 500);
+}
+function stepFeedAdSlot(slot, dir){
+  const cur = parseInt(slot.dataset.feedSeq || "0", 10) || 0;
+  const next = ((cur + dir) % FEED_ADS.length + FEED_ADS.length) % FEED_ADS.length;
+  swapFeedAdSlot(slot, next, dir);
+  restartFeedAdTimer();
+}
+function decorateFeedAdSlots(){
+  $$("#list .feed-ad[data-feed-seq]").forEach((slot) => {
+    slot.classList.add("has-nav");
+    addBannerNav(slot, (dir) => stepFeedAdSlot(slot, dir));
+  });
+}
+function restartFeedAdTimer(){
+  if (_feedAdTimer){ clearInterval(_feedAdTimer); _feedAdTimer = null; }
+  startFeedAdRotation();
+}
 function startFeedAdRotation(){
   if (_feedAdTimer) return;
-  FEED_ADS.forEach((ad) => { if (ad.img) { const im = new Image(); im.src = ad.img; } });
+  if (!_feedAdPreloaded){
+    _feedAdPreloaded = true;
+    FEED_ADS.forEach((ad) => { if (ad.img) { const im = new Image(); im.src = ad.img; } });
+  }
   _feedAdTimer = setInterval(() => {
     if (document.hidden) return;
-    $$("#list .feed-ad").forEach((slot) => {
+    $$("#list .feed-ad[data-feed-seq]").forEach((slot) => {
       if (slot.matches(":hover")) return;
-      const inner = slot.querySelector(".feed-ad-inner");
-      if (!inner || inner.dataset.swapping === "1") return;
-      inner.dataset.swapping = "1";
       const cur = parseInt(slot.dataset.feedSeq || "0", 10) || 0;
       const next = (cur + 1) % FEED_ADS.length;
-      inner.classList.add("is-leaving");
-      setTimeout(() => {
-        if (!slot.isConnected){ inner.dataset.swapping = "0"; return; }
-        inner.innerHTML = feedAdInnerHtml(next);
-        slot.dataset.feedSeq = String(next);
-        inner.classList.remove("is-leaving");
-        inner.classList.add("is-entering");
-        void inner.offsetWidth;
-        inner.classList.remove("is-entering");
-        setTimeout(() => { inner.dataset.swapping = "0"; }, 550);
-      }, 500);
+      swapFeedAdSlot(slot, next, 1);
     });
   }, FEED_AD_ROTATE_MS);
 }
@@ -1820,6 +1951,7 @@ function renderList(){
   const list = $("#list");
   const filtered = filteredItems();
   if (!filtered.length) {
+    if (_feedCoupangObserver){ _feedCoupangObserver.disconnect(); _feedCoupangObserver = null; }
     list.innerHTML = '<div class="empty">조건에 맞는 체험이 없어요. 검색어나 필터를 바꿔 보세요.</div>';
     return;
   }
@@ -1830,10 +1962,15 @@ function renderList(){
   filtered.forEach((it, i) => {
     html += cardHtml(it);
     const pos = i + 1;
-    if (withAds && pos % 10 === 0 && pos < filtered.length) html += feedAdHtml(_feedAdSeed + adSeq++);
+    if (withAds && pos % 10 === 0 && pos < filtered.length) {
+      if (pos % 20 === 0) html += coupangCarouselHtml();
+      else html += feedAdHtml(_feedAdSeed + adSeq++);
+    }
   });
   list.innerHTML = html;
+  decorateFeedAdSlots();
   startFeedAdRotation();
+  mountFeedCoupangSlots();
 }
 
 function syncChips(){
