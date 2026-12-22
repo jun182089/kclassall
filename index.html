@@ -675,6 +675,43 @@
     .rec-title{color:var(--text);}
     #rec-grid .card{border-color:var(--line);box-shadow:none;}
   }
+
+  /* ===== v17: 찜·신청 통합 탭 + 캘린더 접수 일정 + 지도 닫기형 슬림 배너 ===== */
+  .saved-filter-row{margin:2px 2px 12px;gap:6px;}
+  .saved-filter-row .chip span{font-weight:800;}
+  .cal-toggle-sub{font-weight:600;font-size:11.5px;color:var(--muted);}
+  .cal-cell.has-reg{box-shadow:inset 0 0 0 1.5px #22C55E;}
+  .cal-dot.reg{background:#16A34A;border-radius:2px;}
+  .cal-reg-box{margin:0 0 12px;padding:10px 12px;border:1px solid #BBF7D0;border-radius:12px;background:#F0FDF4;}
+  .cal-reg-head{font-size:12.5px;font-weight:800;color:#166534;margin-bottom:6px;}
+  .cal-reg-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0;border-top:1px dashed #BBF7D0;font-size:12.5px;line-height:1.45;}
+  .cal-reg-row:first-of-type{border-top:none;}
+  .cal-reg-tag{flex:0 0 auto;font-size:11px;font-weight:800;color:#fff;background:#16A34A;border-radius:999px;padding:2px 7px;white-space:nowrap;}
+  .cal-reg-row a{flex:1 1 auto;min-width:0;color:var(--text);font-weight:700;text-decoration:none;word-break:keep-all;}
+  .cal-reg-row a:hover{text-decoration:underline;}
+  .cal-reg-org{flex:0 0 auto;font-size:11.5px;color:#5B6472;}
+  .map-ad-banner{
+    position:relative;margin-top:10px;padding:6px 44px 6px 10px;border:1px solid var(--line);border-radius:12px;
+    background:var(--surface);display:flex;align-items:center;justify-content:center;min-height:56px;max-height:104px;overflow:hidden;
+    box-shadow:0 1px 4px rgba(17,24,39,.06);
+  }
+  .map-ad-banner[hidden]{display:none;}
+  .map-ad-inner{width:100%;max-width:540px;display:flex;justify-content:center;align-items:center;}
+  .map-ad-inner .feed-ad{border:none;padding:0;margin:0;box-shadow:none;background:none;width:100%;}
+  .map-ad-inner .feed-ad img{max-height:52px;width:auto;max-width:100%;height:auto;object-fit:contain;margin:0 auto;border-radius:8px;border:0;box-shadow:none;}
+  .map-ad-inner .feed-ad .feed-ad-html{padding:4px 8px;gap:6px;min-height:0;border-radius:10px;}
+  .map-ad-inner .feed-ad .feed-ad-html strong{font-size:13px;line-height:1.3;}
+  .map-ad-inner .feed-ad .feed-ad-html span.fah-sub{font-size:11.5px;line-height:1.3;}
+  .map-ad-inner .feed-ad .feed-ad-html span.fah-go{font-size:11.5px;padding:5px 10px;}
+  .map-ad-inner .feed-ad .ba-disclosure{margin:2px 0 0;font-size:9.5px;line-height:1.3;}
+  .map-ad-inner .feed-ad-carousel{max-width:420px;}
+  .map-ad-inner .feed-ad-carousel iframe{height:64px !important;max-width:420px;}
+  .map-ad-close{
+    position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);color:#5B6472;font-size:18px;font-weight:700;line-height:1;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;padding:0;z-index:2;
+  }
+  .map-ad-close:hover{background:var(--bg);color:var(--text);}
 </style>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
@@ -730,7 +767,7 @@
     <h1 class="hero-h1">전국 무료 체험·겨울방학 특강·원데이 클래스 한눈에</h1>
     <p class="hero-sub">도서관·박물관·청년센터에서 접수 중인 프로그램을 지역·대상·수강료로 빠르게 찾아보세요.</p>
     <div class="hero-stats" aria-label="요약 통계">
-      <div class="hero-stat"><span class="lbl">접수 중</span><span class="num" id="cnt-all">570</span></div>
+      <div class="hero-stat"><span class="lbl">접수 중</span><span class="num" id="cnt-all">618</span></div>
       <div class="hero-stat"><span class="lbl">업데이트</span><span class="num">12.22</span></div>
     </div>
     <div class="hero-soon-row">
@@ -757,7 +794,6 @@
         <button class="chip" data-cat="adult">성인</button>
         <button class="chip" data-cat="youth">청년</button>
         <button class="chip" data-cat="closed">마감</button>
-        <button class="chip" data-cat="done">신청완료</button>
       </div>
       <div class="search-wrap">
         <input class="search" id="q" type="search" placeholder="기관명·체험명·지역 검색 (예: 박물관, 독서, 라탄, 부산)" />
@@ -832,6 +868,10 @@
       <div class="map-note" id="map-note"></div>
     </div>
     <div id="map"></div>
+    <div class="map-ad-banner" id="map-ad-banner" aria-label="제휴 추천 배너" hidden>
+      <button type="button" class="map-ad-close" id="map-ad-close" aria-label="광고 배너 닫기">×</button>
+      <div class="map-ad-inner" id="map-ad-inner"></div>
+    </div>
   </section>
 
   <!-- ================= 캘린더 탭 ================= -->
@@ -843,7 +883,7 @@
       <button type="button" class="cal-today" id="cal-today">오늘로</button>
     </div>
     <div class="cal-mode">
-      <label class="cal-toggle" for="cal-all"><input type="checkbox" id="cal-all" /> 전체 접수중 일정 보기</label>
+      <label class="cal-toggle" for="cal-all"><input type="checkbox" id="cal-all" checked /> 접수 중 전체 일정 보기 <span class="cal-toggle-sub">(끄면 찜·신청만)</span></label>
     </div>
     <div class="cal-hint" id="cal-hint"></div>
     <div class="cal-grid" id="cal-grid"></div>
@@ -854,8 +894,13 @@
   <!-- ================= 찜한 체험 탭 ================= -->
   <section class="view" id="view-saved">
     <div class="saved-head">
-      <h2 class="saved-title">❤️ 찜한 체험 <span id="saved-count"></span></h2>
-      <p class="saved-sub">찜해 둔 강좌를 모아 두었어요. 카드를 눌러 상세 안내와 신청 링크를 확인해 보세요.</p>
+      <h2 class="saved-title">⭐ 찜·신청 <span id="saved-count"></span></h2>
+      <p class="saved-sub">찜한 강좌와 신청완료한 강좌를 한곳에서 모아 봐요. 카드를 눌러 상세 안내와 신청 링크를 확인해 보세요.</p>
+    </div>
+    <div class="chip-row saved-filter-row" id="saved-filter-row" role="tablist" aria-label="찜·신청 보기">
+      <button type="button" class="chip active" data-saved="all">전체 <span id="saved-tab-all">0</span></button>
+      <button type="button" class="chip" data-saved="bm">⭐ 찜 <span id="saved-tab-bm">0</span></button>
+      <button type="button" class="chip" data-saved="done">✓ 신청완료 <span id="saved-tab-done">0</span></button>
     </div>
     <div class="grid" id="saved-list"></div>
   </section>
@@ -1280,11 +1325,11 @@
   <!-- SEO-INDEX-END -->
 
   <footer class="footer" id="banner-notice">
-    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 2026-12-22 (공식 공고 84건 + 공공데이터 271건 + 지자체·교육청 통합예약 218건 · 총 573건)<br/>
+    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 2026-12-22 (공식 공고 97건 + 공공데이터 271건 + 지자체·교육청 통합예약 253건 · 총 621건)<br/>
     정보는 기관 공개 시점 기준이며 정확한 접수 여부는 원본 링크에서 확인해 주세요.<br/>
     모든 접수·일정·정원·수강료는 각 운영 기관 공식 페이지 기준이며, 수시로 변동될 수 있습니다.<br/>
     신청·변경·취소 및 정보 오류에 대한 최종 책임은 각 운영 기관에 있습니다.<br/>
-    출처: 각 운영 기관 공식 홈페이지 · 공공데이터포털(전국평생학습강좌표준데이터, 데이터 기준일 2026-05-06~2026-11-11) · 지자체·교육청 통합예약(서울시 공공서비스예약 · 부산광역시 통합예약 · 부산 북구 통합예약 · 부산 서구 통합예약 · 인천·대구·대전·울산·세종 통합예약 · 경기·강원·충북·충남·전북·전남·경북·제주 공공도서관·교육문화관 등, 기준일 2026-12-22)<br/>
+    출처: 각 운영 기관 공식 홈페이지 · 공공데이터포털(전국평생학습강좌표준데이터, 데이터 기준일 2026-05-06~2026-11-11) · 지자체·교육청 통합예약(서울시 공공서비스예약 · 부산광역시 통합예약 · 부산평생학습플랫폼 · 부산 북구 통합예약 · 부산 서구 통합예약 · 인천 다모아 평생교육정보망 · 대전평생학습누림 · 인천·대구·대전·울산·세종 통합예약 · 경기·강원·충북·충남·전북·전남·경북·제주 공공도서관·교육문화관 등, 기준일 2026-12-22) · 경기 GSEEK 오프라인 강좌<br/>
     “이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”<br/>
     “이 사이트의 일부 링크는 제휴마케팅이 포함된 광고로 일정액의 커미션을 지급받습니다.”<br/>
     <span class="foot-links"><a href="/guide/">가이드</a> · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a></span>
@@ -1295,7 +1340,7 @@
   <button type="button" data-tab="list" class="active"><span class="ico">📋</span><span>목록</span></button>
   <button type="button" data-tab="map"><span class="ico">🗺️</span><span>지도</span></button>
   <button type="button" data-tab="cal"><span class="ico">📅</span><span>캘린더</span></button>
-  <button type="button" data-tab="saved"><span class="ico">❤️</span><span>찜</span><span class="tab-badge" id="saved-badge" hidden>0</span></button>
+  <button type="button" data-tab="saved"><span class="ico">⭐</span><span>찜·신청</span><span class="tab-badge" id="saved-badge" hidden>0</span></button>
 </nav>
 
 <div class="sheet-bg" id="sheet-bg" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
@@ -1320,6 +1365,7 @@
 <script src="data-5.js"></script>
 <script src="data-6.js"></script>
 <script src="data-7.js?v=3"></script>
+<script src="data-8.js"></script>
 <script>
 const ITEMS = window.__KCA_ITEMS__ || [];
 
@@ -1356,7 +1402,7 @@ function dateLine(it){
 /* ===== v15: 필터 다중 선택 + 재클릭 해제(토글) — state.cats / state.regions / state.districts 배열 ===== */
 let state = { cats: [], regions: [], districts: [], fee: "all", q: "", tab: "list" };
 const CAT_MULTI = ["kid", "adult", "youth"];
-const CAT_SPECIAL = ["closed", "done"]; // 마감·신청완료는 단독 모드 토글
+const CAT_SPECIAL = ["closed"]; // 마감은 단독 모드 토글 (신청완료는 v17 찜·신청 탭으로 통합)
 /* 이전 버전(state.region·state.reg·state.district·state.cat 단일값) 저장본도 안전하게 배열 상태로 마이그레이션 */
 function normalizeFilterState(src){
   if (!src || typeof src !== "object") return;
@@ -1410,7 +1456,6 @@ function matchCat(it){
   if (!state.cats.length) return true;
   const c = state.cats[0];
   if (c === "closed") return it.status === "closed";
-  if (c === "done") return isDone(it.id);
   for (const k of state.cats){
     if (k === "kid" && it.cat === "kid") return true;
     if (k === "adult" && it.cat === "adult" && !isYouth(it)) return true;
@@ -2049,36 +2094,59 @@ function refreshToggle(id){
   });
 }
 
-/* ===================== 찜한 체험 탭 ===================== */
-function savedItems(){ return ITEMS.filter((it) => isBM(it.id)); }
+/* ===================== v17: 찜·신청 통합 탭 (찜 + 신청완료) ===================== */
+let savedView = "all"; // all | bm | done
+function savedItems(){ return ITEMS.filter((it) => isBM(it.id) || isDone(it.id)); }
+function savedBmItems(){ return ITEMS.filter((it) => isBM(it.id)); }
+function savedDoneItems(){ return ITEMS.filter((it) => isDone(it.id)); }
 function updateSavedBadge(){
-  const n = savedItems().length;
+  const all = savedItems().length, bm = savedBmItems().length, done = savedDoneItems().length;
   const b = $("#saved-badge");
-  if (b) { b.textContent = n; b.hidden = n === 0; }
+  if (b) { b.textContent = all; b.hidden = all === 0; }
   const c = $("#saved-count");
-  if (c) c.textContent = n ? "(" + n + ")" : "";
+  if (c) c.textContent = all ? "(" + all + ")" : "";
+  setText("#saved-tab-all", all);
+  setText("#saved-tab-bm", bm);
+  setText("#saved-tab-done", done);
+  $$("#saved-filter-row .chip").forEach((x) => x.classList.toggle("active", x.dataset.saved === savedView));
 }
 function renderSaved(){
   const list = $("#saved-list");
   if (!list) return;
-  const items = savedItems();
   updateSavedBadge();
+  const items = savedView === "bm" ? savedBmItems() : savedView === "done" ? savedDoneItems() : savedItems();
   if (!items.length) {
-    list.innerHTML = '<div class="empty">아직 찜한 체험이 없어요. 마음에 드는 강좌의 ☆ 찜 버튼을 눌러 담아 보세요!</div>';
+    list.innerHTML = savedView === "bm"
+      ? '<div class="empty">아직 찜한 강좌가 없어요. 마음에 드는 강좌의 ☆ 찜 버튼을 눌러 담아 보세요!</div>'
+      : savedView === "done"
+        ? '<div class="empty">아직 신청완료 표시한 강좌가 없어요. 신청을 마친 강좌의 신청완료 버튼을 눌러 표시해 보세요!</div>'
+        : '<div class="empty">아직 찜하거나 신청완료 표시한 강좌가 없어요. 목록 탭에서 ☆ 찜이나 신청완료를 눌러 담아 보세요!</div>';
     return;
   }
-  list.innerHTML = items.map((it) => cardHtml(it, "saved-")).join("");
+  list.innerHTML = items.map((it) => cardHtml(it, "saved-" + savedView + "-")).join("");
 }
 
 /* ===================== calendar ===================== */
 let calDate = new Date();
 calDate = new Date(calDate.getFullYear(), calDate.getMonth(), 1);
 let calSelected = ymd(new Date());
-let calShowAll = false;
+let calShowAll = true; // v17: 접수 중 전체 일정을 기본 표시
 
+function calRegRange(it){
+  const m = String(it.period || "").match(/접수\s*(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})/);
+  return m ? [m[1], m[2]] : null;
+}
+function calRegLabel(it, ds){
+  const rr = calRegRange(it);
+  if (!rr) return "";
+  if (rr[0] === ds && rr[1] === ds) return "접수";
+  if (rr[0] === ds) return "접수 시작";
+  if (rr[1] === ds) return "접수 마감";
+  return "";
+}
 function calSourceItems(){
-  if (calShowAll) return ITEMS.filter((it) => it.status !== "closed" && (it.event_dates || []).length);
-  return ITEMS.filter((it) => (isBM(it.id) || isDone(it.id)) && (it.event_dates || []).length);
+  if (calShowAll) return ITEMS.filter((it) => it.status !== "closed");
+  return ITEMS.filter((it) => isBM(it.id) || isDone(it.id));
 }
 
 function renderCalDay(items){
@@ -2091,14 +2159,23 @@ function renderCalDay(items){
   const d = parseYMD(calSelected);
   const dow = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
   const evs = items.filter((it) => (it.event_dates || []).includes(calSelected));
-  titleEl.textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${dow}요일 · ${evs.length}개`;
-  if (!evs.length) {
+  const regs = items.filter((it) => !(it.event_dates || []).includes(calSelected) && calRegLabel(it, calSelected));
+  titleEl.textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${dow}요일 · 행사 ${evs.length}개` + (regs.length ? ` · 접수 일정 ${regs.length}개` : "");
+  if (!evs.length && !regs.length) {
     listEl.innerHTML = calShowAll
-      ? '<div class="empty">이 날짜에 표시된 체험이 없어요. 다른 날짜를 눌러 보세요.</div>'
-      : '<div class="empty">이 날짜에 내가 찜·신청완료 표시한 체험이 없어요.<br>목록 탭에서 찜이나 신청완료를 누르거나, 위의 “전체 접수중 일정 보기”를 켜 보세요.</div>';
+      ? '<div class="empty">이 날짜에 표시된 일정이 없어요. 다른 날짜를 눌러 보세요.</div>'
+      : '<div class="empty">이 날짜에 내가 찜·신청완료 표시한 강좌 일정이 없어요.<br>위의 “접수 중 전체 일정 보기”를 켜면 모든 강좌의 접수 일정을 볼 수 있어요.</div>';
     return;
   }
-  listEl.innerHTML = evs.map(cardHtml).join("");
+  let html = "";
+  if (regs.length) {
+    html += '<div class="cal-reg-box"><div class="cal-reg-head">📌 이 날 접수 일정</div>' + regs.map((it) => {
+      const tag = calRegLabel(it, calSelected);
+      return '<div class="cal-reg-row"><span class="cal-reg-tag">' + esc(tag) + '</span><a href="/class/' + esc(it.id) + '/">' + esc(it.title) + '</a><span class="cal-reg-org">' + esc(it.org) + '</span></div>';
+    }).join("") + '</div>';
+  }
+  html += evs.map(cardHtml).join("");
+  listEl.innerHTML = html;
 }
 
 function renderCalendar(){
@@ -2107,9 +2184,12 @@ function renderCalendar(){
   const items = calSourceItems();
   const monthKey = y + "-" + pad2(m + 1);
   const evMap = {};
-  items.forEach((it) => (it.event_dates || []).forEach((ds) => {
-    if (ds.slice(0, 7) === monthKey) (evMap[ds] = evMap[ds] || []).push(it);
-  }));
+  const regMap = {};
+  items.forEach((it) => {
+    (it.event_dates || []).forEach((ds) => { if (ds.slice(0, 7) === monthKey) (evMap[ds] = evMap[ds] || []).push(it); });
+    const rr = calRegRange(it);
+    if (rr) [rr[0], rr[1]].forEach((ds) => { if (String(ds).slice(0, 7) === monthKey) (regMap[ds] = regMap[ds] || []).push(it); });
+  });
   const todayStr = ymd(new Date());
   const dows = ["일", "월", "화", "수", "목", "금", "토"];
   const firstDow = new Date(y, m, 1).getDay();
@@ -2119,20 +2199,24 @@ function renderCalendar(){
   for (let d = 1; d <= days; d++) {
     const ds = monthKey + "-" + pad2(d);
     const evs = evMap[ds] || [];
+    const regs = (regMap[ds] || []).filter((it) => evs.indexOf(it) < 0);
+    const cnt = new Set([...evs, ...regs]).size;
     const cls = ["cal-cell"];
     if (ds === todayStr) cls.push("today");
     if (ds === calSelected) cls.push("selected");
-    if (evs.length) cls.push("has-ev");
-    const dots = evs.slice(0, 4).map(() => `<span class="cal-dot${calShowAll ? "" : " mine"}"></span>`).join("");
-    const evHtml = evs.length ? `<span class="cal-cnt">${evs.length}</span><span class="cal-dots">${dots}</span>` : "";
-    parts.push(`<button type="button" class="${cls.join(" ")}" data-cal-day="${ds}" aria-label="${m + 1}월 ${d}일${evs.length ? ", 일정 " + evs.length + "개" : ""}"><span>${d}</span>${evHtml}</button>`);
+    if (cnt) cls.push("has-ev");
+    if (regs.length) cls.push("has-reg");
+    const dots = evs.slice(0, 4).map(() => `<span class="cal-dot${calShowAll ? "" : " mine"}"></span>`).join("")
+      + regs.slice(0, 2).map(() => `<span class="cal-dot reg"></span>`).join("");
+    const evHtml = cnt ? `<span class="cal-cnt">${cnt}</span><span class="cal-dots">${dots}</span>` : "";
+    parts.push(`<button type="button" class="${cls.join(" ")}" data-cal-day="${ds}" aria-label="${m + 1}월 ${d}일${cnt ? ", 일정 " + cnt + "개" : ""}"><span>${d}</span>${evHtml}</button>`);
   }
   $("#cal-grid").innerHTML = parts.join("");
 
   const mineCount = ITEMS.filter((it) => isBM(it.id) || isDone(it.id)).length;
-  $("#cal-hint").textContent = (!calShowAll && mineCount === 0)
-    ? "찜(☆)이나 신청완료(✓)를 누른 체험이 아직 없어요. 목록 탭에서 표시하거나 ‘전체 접수중 일정 보기’를 켜 보세요."
-    : "";
+  $("#cal-hint").textContent = calShowAll
+    ? "접수 중인 모든 강좌의 행사일과 접수 시작·마감일(초록 네모 점)을 달력에 표시해요."
+    : (mineCount === 0 ? "찜(☆)이나 신청완료(✓)를 누른 강좌가 아직 없어요. 위의 ‘접수 중 전체 일정 보기’를 켜면 모든 강좌를 볼 수 있어요." : "내가 찜·신청 표시한 강좌만 보고 있어요.");
   renderCalDay(items);
 }
 
@@ -2345,6 +2429,41 @@ function showNearMe(){
   }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
 }
 
+/* ===================== v17: 지도 탭 하단 × 닫기형 슬림 광고 배너 ===================== */
+let _mapAdSeq = -1;
+let _mapAdTimer = null;
+const MAP_AD_KEY = "kca_map_ad_closed_v1";
+const MAP_AD_ROTATE_MS = 10000;
+function mapAdClosed(){ try { return sessionStorage.getItem(MAP_AD_KEY) === "1"; } catch(e){ return false; } }
+function setMapAdPick(idx){
+  const inner = $("#map-ad-inner"), banner = $("#map-ad-banner");
+  if (!inner || !banner) return;
+  const n = FEED_ADS.length;
+  if (!n) return;
+  idx = ((idx % n) + n) % n;
+  if (n > 1 && idx === _mapAdSeq) idx = (idx + 1) % n;
+  _mapAdSeq = idx;
+  inner.innerHTML = feedAdInnerHtml(idx);
+}
+function initMapAdBanner(){
+  const banner = $("#map-ad-banner");
+  if (!banner) return;
+  if (mapAdClosed()) { banner.hidden = true; return; }
+  banner.hidden = false;
+  if (_mapAdSeq < 0) setMapAdPick(Math.floor(Math.random() * FEED_ADS.length));
+  if (_mapAdTimer) return;
+  _mapAdTimer = setInterval(() => {
+    if (document.hidden || banner.hidden || state.tab !== "map") return;
+    setMapAdPick(_mapAdSeq + 1);
+  }, MAP_AD_ROTATE_MS);
+}
+$("#map-ad-close").addEventListener("click", () => {
+  const banner = $("#map-ad-banner");
+  if (banner) banner.hidden = true;
+  try { sessionStorage.setItem(MAP_AD_KEY, "1"); } catch(e){}
+  if (_mapAdTimer) { clearInterval(_mapAdTimer); _mapAdTimer = null; }
+});
+
 /* ===================== tabs ===================== */
 function switchTab(tab){
   state.tab = tab;
@@ -2356,6 +2475,7 @@ function switchTab(tab){
     if (!mapInited) initMap();
     setTimeout(() => { if (map) map.invalidateSize(); }, 80);
     setTimeout(() => { if (map) map.invalidateSize(); }, 350);
+    initMapAdBanner();
   } else if (tab === "cal") {
     renderCalendar();
   } else if (tab === "saved") {
@@ -2420,9 +2540,16 @@ document.addEventListener("click", (e) => {
     const id = dn.dataset.done;
     setFlag(doneKey(id), !isDone(id));
     refreshToggle(id);
+    updateSavedBadge();
     if (state.tab === "list") renderList();
     if (state.tab === "saved") renderSaved();
     if (state.tab === "cal") renderCalendar();
+    return;
+  }
+  const sv = e.target.closest("[data-saved]");
+  if (sv) {
+    savedView = sv.dataset.saved;
+    renderSaved();
     return;
   }
   const ic = e.target.closest("[data-ics]");
