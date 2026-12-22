@@ -1343,6 +1343,21 @@ function feeBadge(it){
   const label = it.fee || (ft === "free" ? "무료" : "유료");
   return `<span class="badge fee-${ft}">${esc(label)}</span>`;
 }
+function deadlineBadge(it){
+  if (it.status === "closed") return "";
+  const srcs = [it.period || "", it.guide || "", it.summary || ""];
+  for (const txt of srcs){
+    let m = txt.match(/접수[^\d]{0,12}\d{4}-\d{2}-\d{2}\s*[~\-]\s*(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return `<span class="badge reg">마감일: ${parseInt(m[2],10)}월 ${parseInt(m[3],10)}일</span>`;
+    m = txt.match(/(?:접수|모집)[^.]*?(?:\d{4}년\s*)?\d{1,2}월\s*\d{1,2}일[^.]*?(?:부터|~|\-)\s*(?:\d{4}년\s*)?(\d{1,2})월\s*(\d{1,2})일/);
+    if (m) return `<span class="badge reg">마감일: ${parseInt(m[1],10)}월 ${parseInt(m[2],10)}일</span>`;
+    if ((txt.includes("접수") || txt.includes("모집") || txt.includes("신청")) && !/^일시는/.test(txt.trim())){
+      m = txt.match(/(\d{1,2})월\s*(\d{1,2})일(?:\([^)]*\))?(?:\s*오[전후]\s*[\d:시분\s]+|\s*밤\s*[\d:시분\s]+)?까지/);
+      if (m) return `<span class="badge reg">마감일: ${parseInt(m[1],10)}월 ${parseInt(m[2],10)}일</span>`;
+    }
+  }
+  return "";
+}
 function srcLine(it){
   if (it.source === "public_data") return `<div class="src-line">공공데이터 · 기준일 ${esc(it.data_date || "")}</div>`;
   if (it.source === "reserve_portal") return `<div class="src-line">지자체 통합예약 · 기준일 ${esc(it.data_date || "")}</div>`;
@@ -1452,7 +1467,7 @@ function cardHtml(it){
           ${statusBadge(it)}
           <span class="badge ${it.cat === "kid" ? "kid" : "adult"}">${it.cat === "kid" ? "어린이·가족" : "성인·청년"}</span>
           <span class="badge reg">${esc(it.region)}${it.district ? " · " + esc(it.district) : ""}</span>
-          <span class="badge reg">${esc(it.date)}</span>
+          ${deadlineBadge(it)}
           ${feeBadge(it)}
         </div>
         <div class="org">${esc(it.org)}</div>
