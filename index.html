@@ -838,6 +838,36 @@
     .rec-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
   }
   #rec-grid .card{padding:13px 13px 12px;border-color:#FDE68A;box-shadow:0 2px 8px rgba(245,158,11,.08);}
+  /* ===== v35: 🎒 겨울방학 추천 — '방학특강만 보기' ON일 때만 강좌 목록 맨 위에 나오는 제휴 추천 3장(가족 나들이 · 아이 선물 · 방학 책) · 제목 바로 옆 '광고' 라벨 ===== */
+  .vac-rec{grid-column:1/-1;min-width:0;border-radius:16px;padding:10px 10px 8px;background:linear-gradient(160deg,#E8F7F4 0%,#F6FCFA 58%,#FFFFFF 100%);border:1px solid #BEE3DC;box-shadow:0 2px 10px rgba(0,168,150,.08);}
+  .vac-rec-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 8px;}
+  .vac-rec-title{display:inline-flex;align-items:center;margin:0;font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:#00594F;}
+  .vac-rec .vac-rec-adlabel{font-size:11px;font-weight:800;padding:2px 9px;color:#334155;background:#FFFFFF;border:1px solid #B6C9C6;letter-spacing:.08em;}
+  .vac-rec-row{display:flex;gap:10px;margin:0;padding:2px 2px 4px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;}
+  .vac-rec-row::-webkit-scrollbar{display:none;}
+  .vac-rec-card{flex:0 0 76%;max-width:300px;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;padding:9px 10px 10px;border-radius:12px;background:#FFFFFF;border:1px solid #D3E9E5;box-shadow:0 1px 4px rgba(17,24,39,.05);text-decoration:none;color:var(--text);}
+  .vac-rec-tag{align-self:flex-start;display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.4;letter-spacing:-.01em;white-space:nowrap;}
+  .vac-rec-trip .vac-rec-tag{background:#EAF2FF;color:#1D4ED8;border:1px solid #CFE0FF;}
+  .vac-rec-gift .vac-rec-tag{background:#FFEDE6;color:#C2410C;border:1px solid #FFD2C0;}
+  .vac-rec-book .vac-rec-tag{background:#E9F7EF;color:#047857;border:1px solid #C5EAD5;}
+  .vac-rec-name{display:block;font-size:12.5px;font-weight:800;line-height:1.3;color:var(--text);letter-spacing:-.01em;}
+  .vac-rec-banner{display:block;line-height:0;margin-top:auto;}
+  .vac-rec-banner img{display:block;width:100%;height:auto;max-width:100%;border-radius:8px;border:0;}
+  .vac-rec-feed{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 auto;}
+  .vac-rec-feed .feed-ad-html{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:auto !important;min-height:0;max-height:none !important;padding:9px 10px;line-height:1.35;border-radius:10px;text-decoration:none;color:#1F2937;background:linear-gradient(120deg,#FFF5F5 0%,#FFFDF9 52%,#EEF7F2 100%);border:1px solid #F2D8D5;box-shadow:0 1px 4px rgba(17,24,39,.06);}
+  .vac-rec-feed .feed-ad-html > div,
+  .vac-rec-feed .feed-ad-html .fah-txt{display:flex;flex-direction:column;justify-content:center;gap:4px;flex:1 1 auto;min-width:0;line-height:1.35;}
+  .vac-rec-feed .feed-ad-html .fah-heading{display:flex;align-items:flex-start;gap:5px;min-width:0;}
+  .vac-rec-feed .feed-ad-html strong{display:block;flex:1 1 auto;min-width:0;margin:0;font-size:13.5px;font-weight:800;line-height:1.35;white-space:normal;word-break:keep-all;color:#B42318;letter-spacing:-.02em;}
+  .vac-rec-feed .feed-ad-html span.fah-sub{display:block;margin:0;font-size:11.5px;font-weight:500;line-height:1.35;white-space:normal;word-break:keep-all;color:#475569;}
+  .vac-rec-feed .feed-ad-html span.fah-go{flex:0 0 auto;white-space:nowrap;background:#2E7D5B;color:#fff;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;}
+  .vac-rec-feed .feed-ad-html .coupang-badge{font-size:10.5px;padding:1px 6px;}
+  .vac-rec-feed .ba-disclosure{margin:0;text-align:left;font-size:9.5px;line-height:1.35;color:#9CA3AF;}
+  @media (min-width:700px){
+    .vac-rec-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible;padding:0;scroll-snap-type:none;}
+    .vac-rec-card{flex:none;max-width:none;}
+    .vac-rec-title{font-size:16px;}
+  }
   @media (prefers-color-scheme: dark){
     .chip.active,.chip.sub.active,.chip.sub2.active{color:#06211E;}
     .filters{background:#102B28;border-color:#2DD4BF;box-shadow:none;--kca-glow:rgba(45,212,191,.45);--kca-shadow-base:none;}
@@ -865,6 +895,12 @@
     .rec-sub{color:#FCD34D;}
     .desc.desc-hook{color:#5EEAD4;}
     #rec-grid .card{border-color:#4A3A16;box-shadow:none;}
+    .vac-rec{background:linear-gradient(160deg,#122B28 0%,#132220 60%,#182226 100%);border-color:#2F5D57;box-shadow:none;}
+    .vac-rec-title{color:#5EEAD4;}
+    .vac-rec .vac-rec-adlabel{color:#CBD5E1;background:#1E2D2C;border-color:#3E5754;}
+    .vac-rec-card{background:#182226;border-color:#2A3A3D;box-shadow:none;}
+    .vac-rec-feed .feed-ad-html{background:#1E2A29;border-color:#3D4A4A;}
+    .vac-rec-feed .feed-ad-html span.fah-sub{color:#CBD5E1;}
   }
 
   /* ===== v17: 찜·신청 통합 탭 + 캘린더 접수 일정 + 지도 닫기형 슬림 배너 ===== */
@@ -3373,17 +3409,59 @@ function renderRecommended(){
   grid.innerHTML = recs.map((it) => cardHtml(it, REC_PREFIX, REC_PREFIX + it.id)).join("");
 }
 
+/* ===== v35: 🎒 겨울방학 추천 — '방학특강만 보기'(state.vacationOnly) ON일 때만 강좌 목록 맨 위에 나오는 제휴 추천 3장 =====
+   ① 가족 나들이: FEED_ADS 0(마이리얼트립) / 4(클룩) 중 1개 — 로드·토글 때 번갈아
+   ② 아이 선물:   FEED_ADS 5(쿠팡 jGGayRNeRo) / 7(쿠팡 jGIMM2mLpk) 중 1개 + 쿠팡 파트너스 수수료 문구 그대로
+   ③ 방학 책:     FEED_ADS 8(인터넷영풍문고 ripq)
+   링크·이미지·수수료 문구는 FEED_ADS 값을 그대로 쓴다. 코너가 나오는 동안 중간 배너(12번째 뒤)는 생략한다. */
+const VAC_TRIP_SEQ = [0, 4];
+const VAC_GIFT_SEQ = [5, 7];
+const VAC_BOOK_SEQ = 8;
+let _vacTripFlip = -1;   // -1: 아직 안 정함(첫 로드에서 무작위로 시작) → 토글할 때마다 반대 편으로
+let _vacGiftPick = -1;   // 로드마다 쿠팡 홀리데이(5)·산타 선물(7) 중 무작위 1개
+function vacRecFlipTrip(){
+  _vacTripFlip = (_vacTripFlip < 0) ? Math.floor(Math.random() * VAC_TRIP_SEQ.length) : (1 - _vacTripFlip);
+}
+function vacRecHtml(){
+  if (_vacTripFlip < 0) _vacTripFlip = Math.floor(Math.random() * VAC_TRIP_SEQ.length);
+  if (_vacGiftPick < 0) _vacGiftPick = Math.floor(Math.random() * VAC_GIFT_SEQ.length);
+  const tripSeq = VAC_TRIP_SEQ[_vacTripFlip];
+  const trip = FEED_ADS[tripSeq];
+  const tripName = trip.vendor === "klook" ? "클룩" : "마이리얼트립";
+  const giftSeq = VAC_GIFT_SEQ[_vacGiftPick];
+  const bookSeq = VAC_BOOK_SEQ;
+  const book = FEED_ADS[bookSeq];
+  const pic = (seq, ad, cls, tag, name) => {
+    const d = ad.vendor === "klook" ? [468, 60] : [728, 90];
+    return '<a class="vac-rec-card ' + cls + '" data-vac-vendor="' + esc(ad.vendor) + '" data-feed-seq="' + seq + '" href="' + esc(ad.href) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="vac-rec-tag">' + tag + '</span>' +
+      '<span class="vac-rec-name">' + esc(name) + '</span>' +
+      '<span class="vac-rec-banner"><img src="' + esc(ad.img) + '" alt="' + esc(ad.alt) + '" width="' + d[0] + '" height="' + d[1] + '" loading="lazy" /></span>' +
+    '</a>';
+  };
+  return '<section class="vac-rec" id="vac-rec" aria-label="겨울방학 추천">' +
+    '<div class="vac-rec-head"><h2 class="vac-rec-title">🎒 겨울방학 추천</h2><span class="ad-label vac-rec-adlabel">광고</span></div>' +
+    '<div class="vac-rec-row">' +
+      pic(tripSeq, trip, 'vac-rec-trip', '🧳 가족 나들이', tripName) +
+      '<div class="vac-rec-card vac-rec-gift" data-vac-vendor="coupang" data-feed-seq="' + giftSeq + '"><span class="vac-rec-tag">🎁 아이 선물</span><div class="vac-rec-feed">' + feedAdInnerHtml(giftSeq) + '</div></div>' +
+      pic(bookSeq, book, 'vac-rec-book', '📚 방학 책', '인터넷영풍문고') +
+    '</div>' +
+  '</section>';
+}
+
 function renderList(){
   renderRecommended();
   const list = $("#list");
   const filtered = filteredItems();
+  /* v35: 🎒 겨울방학 추천 — '방학특강만 보기' ON일 때만 목록 맨 위에 1개. 이때 중간 배너(12번째 뒤)는 빼고 맨 아래 배너는 그대로 둔다. */
+  const showVacRec = !!state.vacationOnly;
   if (!filtered.length) {
     _midAdSeq = -1;
-    list.innerHTML = '<div class="empty">조건에 맞는 체험이 없어요. 검색어나 필터를 바꿔 보세요.</div>';
+    list.innerHTML = (showVacRec ? vacRecHtml() : "") + '<div class="empty">조건에 맞는 체험이 없어요. 검색어나 필터를 바꿔 보세요.</div>';
     return;
   }
-  /* v35: 중간 배너 — 강좌가 12개 이상일 때 '12번째 강좌 다음'에 딱 1개 (12개 미만이면 생략) · 맨 아래 배너와 같은 업체면 건너뜀 */
-  const withMidAd = filtered.length >= 12;
+  /* v35: 중간 배너 — 강좌가 12개 이상일 때 '12번째 강좌 다음'에 딱 1개 (12개 미만이면 생략) · 맨 아래 배너와 같은 업체면 건너뜀 · 🎒 겨울방학 추천 코너가 나오면 생략 */
+  const withMidAd = !showVacRec && filtered.length >= 12;
   let midSeq = -1;
   if (withMidAd) {
     midSeq = nextFeedSeqAvoiding(feedAdStartSeq(0), 1, currentBottomVendor());
@@ -3391,7 +3469,7 @@ function renderList(){
   } else {
     _midAdSeq = -1;
   }
-  let html = "";
+  let html = showVacRec ? vacRecHtml() : "";
   filtered.forEach((it, i) => {
     html += cardHtml(it);
     if (withMidAd && i === 11) {
@@ -4033,6 +4111,7 @@ $$("#cat-row .chip").forEach((b) => {
 const vacToggleEl = $("#vac-toggle");
 if (vacToggleEl) vacToggleEl.addEventListener("click", () => {
   state.vacationOnly = !state.vacationOnly; // v23: 단독 토글 — 재클릭 시 해제
+  if (state.vacationOnly) vacRecFlipTrip(); // v35: 겨울방학 추천의 가족 나들이 배너(마이리얼트립↔클룩)를 켤 때마다 번갈아
   saveState();
   applyFilters();
 });
