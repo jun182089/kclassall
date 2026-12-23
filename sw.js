@@ -1,5 +1,5 @@
-const CACHE = "kclassall-v33";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./data-meta.js", "./data-1.js", "./data-2.js", "./data-3.js", "./data-4.js", "./data-5.js", "./data-6.js", "./data-7.js", "./data-8.js", "./data-9.js", "./data-10.js", "./data-11.js", "./data-12.js", "./data-13.js", "./data-14.js"];
+const CACHE = "kclassall-v34";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./data-meta.js", "./data-1.js", "./data-2.js", "./data-3.js", "./data-4.js", "./data-5.js", "./data-6.js", "./data-7.js", "./data-8.js", "./data-9.js", "./data-10.js", "./data-11.js", "./data-12.js", "./data-13.js", "./data-14.js", "./class-ads.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -38,6 +38,23 @@ self.addEventListener("fetch", (e) => {
           return res;
         })
         .catch(() => caches.match(e.request).then((m) => m || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  // v34: class-ads.js (detail-page banner config) is network-first, so editing that one file
+  // alone reaches every page without bumping CACHE. Falls back to the cached copy offline.
+  if (url.pathname === "/class-ads.js") {
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            const clone = res.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(e.request))
     );
     return;
   }

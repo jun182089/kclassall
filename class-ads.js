@@ -1,0 +1,201 @@
+/*!
+ * K클래스올 강좌 상세 페이지 공통 배너 (v34 · 2026-12-23)
+ * ------------------------------------------------------------------
+ * - 981개 강좌 상세 페이지의 <div id="class-ad-slot" data-closed="..."> 한 곳에
+ *   메인과 같은 11종 제휴 배너를 한 번에 1개씩 순환 표시한다.
+ * - 배너 목록·링크·이미지·수수료 고지 문구는 이 파일 하나로만 관리한다.
+ *   (개별 HTML에는 마커와 이 스크립트 로드만 있음 → 이 파일만 고치면 전체 반영)
+ * - 페이지를 열 때마다 랜덤 시작 → 10초마다 자동 전환(호버·비활성 탭 정지)
+ *   + 좌우 화살표(‹ ›)·좌우 스와이프(40px) 수동 넘김.
+ * - 쿠팡 배너(vendor === "coupang") 바로 아래에 쿠팡 파트너스 수수료 문구를 표시.
+ */
+(function () {
+  "use strict";
+
+  var COUPANG_NOTE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+  var ROTATE_MS = 10000;
+
+  /* ===== 메인 index.html FEED_ADS 11종과 동일한 배너 목록 =====
+     바꾸려면 이 배열만 수정하세요. (vendor: 업체 키 · note: 필수 고지 문구) */
+  var CLASS_ADS = [
+    { vendor: "myrealtrip", href: "https://click.linkprice.com/click.php?m=myrealtrip&a=A100712796&l=jGwo&u_id=", img: "https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png", alt: "마이리얼트립 제휴 배너" },
+    { vendor: "toss", type: "og", href: "https://toss.shopping/_m/t4b7XmBw", img: "/banners/toss_deals_800x150.png", alt: "토스쇼핑 선착순 특가", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+    { vendor: "babybjorn", href: "https://click.linkprice.com/click.php?m=babybjorn&a=A100712796&l=65zU&u_id=", img: "https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png", alt: "Babybjorn 제휴 배너" },
+    { vendor: "toss", type: "og", href: "https://toss.shopping/_m/9lywZMru", img: "/banners/toss_home_800x150.png", alt: "토스쇼핑", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+    { vendor: "klook", href: "https://click.linkprice.com/click.php?m=klook&a=A100712796&l=0015&u_id=", img: "http://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg", alt: "클룩 제휴 배너" },
+    { vendor: "coupang", type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jGGayRNeRo", title: "🎄 출산·유아동 크리스마스 홀리데이 특가", sub: "아이 선물·겨울 육아템 기획전 한눈에 보기", cta: "특가 보기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+    { vendor: "toss", type: "og", href: "https://toss.shopping/_m/Zp30TBcy", img: "/banners/toss_fresh_800x150.png", alt: "토스쇼핑 오아시스", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+    { vendor: "coupang", type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jGIMM2mLpk", title: "🎁 산타 선물 OPEN", sub: "연말·크리스마스 아이 선물 모음", cta: "보러 가기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+    { vendor: "ypbooks", href: "https://click.linkprice.com/click.php?m=ypbooks&a=A100712796&l=ripq&u_id=", img: "https://img.linkprice.com/files/glink/ypbooks/20250206/67a43806d24d0_728x90.png", alt: "인터넷영풍문고 제휴 배너" },
+    { vendor: "ali", type: "og", href: "https://appu.kr/?i=12545775", img: "/banners/ali_800x150.png", alt: "알리익스프레스", w: 800, h: 150, note: "이 포스팅은 알리익스프레스 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+    { vendor: "coupang", type: "coupang_carousel", src: "https://ads-partners.coupang.com/widgets.html?id=577509&template=carousel&trackingCode=AF7035269&subId=&width=680&height=140&tsource=", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." }
+  ];
+
+  var slot = document.getElementById("class-ad-slot");
+  if (!slot) return;
+
+  /* ===== 스타일 주입 (#class-ad-slot 범위로 한정) ===== */
+  var CSS = [
+    "#class-ad-slot{position:relative;margin:18px 0;min-width:0;font-family:\"Pretendard\",-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",\"Segoe UI\",sans-serif;line-height:1.5;color:var(--text,#1F2937);}",
+    "#class-ad-slot *{box-sizing:border-box;}",
+    "#class-ad-slot .cad-card{position:relative;overflow:hidden;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;min-height:120px;padding:8px 12px 10px;background:var(--surface,#FFFFFF);border:1px solid var(--line,#DCEDEA);border-radius:14px;box-shadow:0 2px 8px rgba(17,24,39,.05);}",
+    "#class-ad-slot .cad-label{position:relative;z-index:6;align-self:flex-start;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.08em;line-height:1.5;color:#64748B;background:#F1F5F5;border:1px solid #DCE7E5;white-space:nowrap;}",
+    "#class-ad-slot .cad-card.has-nav{padding-left:32px;padding-right:32px;}",
+    "#class-ad-slot .cad-inner{position:relative;width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:1;transform:translateX(0);transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .4s ease;}",
+    "#class-ad-slot .cad-inner.is-leaving{opacity:0;transform:translateX(-18%);}",
+    "#class-ad-slot .cad-inner.is-entering{transition:none;opacity:0;transform:translateX(18%);}",
+    "#class-ad-slot .cad-inner.is-leaving-rev{opacity:0;transform:translateX(18%);}",
+    "#class-ad-slot .cad-inner.is-entering-rev{transition:none;opacity:0;transform:translateX(-18%);}",
+    "#class-ad-slot a{display:block;line-height:0;text-decoration:none;}",
+    "#class-ad-slot img{display:block;width:auto;max-width:100%;height:auto;max-height:90px;object-fit:contain;margin:0 auto;border-radius:10px;border:0;box-shadow:0 1px 4px rgba(17,24,39,.08);}",
+    "#class-ad-slot .cad-html{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:84px;padding:14px 16px;line-height:1.4;border-radius:10px;color:#1F2937;background:linear-gradient(120deg,#FFF5F5 0%,#FFFDF9 52%,#EEF7F2 100%);border:1px solid #F2D8D5;box-shadow:0 1px 4px rgba(17,24,39,.06);}",
+    "#class-ad-slot .cad-txt{display:flex;flex-direction:column;justify-content:center;gap:6px;flex:1 1 auto;min-width:0;line-height:1.4;}",
+    "#class-ad-slot .cad-heading{display:flex;align-items:flex-start;gap:6px;min-width:0;}",
+    "#class-ad-slot .cad-html strong{display:block;flex:1 1 auto;min-width:0;margin:0;font-size:15.5px;font-weight:800;line-height:1.4;white-space:normal;word-break:keep-all;color:#B42318;letter-spacing:-0.02em;}",
+    "#class-ad-slot .cad-sub{display:block;margin:0;font-size:13px;font-weight:500;line-height:1.4;white-space:normal;word-break:keep-all;color:#475569;}",
+    "#class-ad-slot .cad-go{flex:0 0 auto;white-space:nowrap;background:#2E7D5B;color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;line-height:1.2;}",
+    "#class-ad-slot .cad-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#C81E1E;color:#FFFFFF;border:1px solid #B91C1C;font-size:12px;font-weight:800;line-height:1.35;padding:2px 7px;border-radius:5px;letter-spacing:-0.01em;white-space:nowrap;}",
+    "#class-ad-slot .cad-og{display:block;width:min(680px,100%);margin:0 auto;line-height:0;}",
+    "#class-ad-slot .cad-og img{display:block;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:800/150;object-fit:cover;border-radius:10px;}",
+    "#class-ad-slot .cad-note{margin:4px 0 0;text-align:center;font-size:10.5px;line-height:1.4;color:#9CA3AF;word-break:keep-all;overflow-wrap:anywhere;}",
+    "#class-ad-slot .cad-og + .cad-note{margin:6px 0 0;font-size:10px;}",
+    "#class-ad-slot .cad-carousel{width:100%;max-width:680px;margin:0 auto;}",
+    "#class-ad-slot .cad-carousel iframe{display:block;width:100%;max-width:680px;height:140px;border:0;border-radius:10px;margin:0 auto;background:transparent;overflow:hidden;}",
+    "#class-ad-slot .cad-carousel .cad-note{margin:6px 0 0;}",
+    "#class-ad-slot .cad-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:7;width:28px;height:28px;padding:0;margin:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.9);border:1px solid #DCE7E5;color:#334155;font-size:19px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(17,24,39,.10);-webkit-user-select:none;user-select:none;}",
+    "#class-ad-slot .cad-nav:hover{background:#FFFFFF;border-color:#9FCBC4;color:#008B7B;}",
+    "#class-ad-slot .cad-nav:active{transform:translateY(-50%) scale(0.94);}",
+    "#class-ad-slot .cad-nav.prev{left:2px;}",
+    "#class-ad-slot .cad-nav.next{right:2px;}",
+    "@media (max-width:480px){#class-ad-slot .cad-card.has-nav{padding-left:30px;padding-right:30px;}#class-ad-slot .cad-card.has-nav .cad-html{padding:12px 13px;gap:8px;}#class-ad-slot .cad-nav.prev{left:0;}#class-ad-slot .cad-nav.next{right:0;}}",
+    "@media (prefers-color-scheme: dark){#class-ad-slot .cad-card{box-shadow:none;}#class-ad-slot .cad-label{background:#243337;border-color:#324A4D;color:#9AA3AF;}}"
+  ].join("\n");
+
+  if (!document.getElementById("class-ads-css")) {
+    var st = document.createElement("style");
+    st.id = "class-ads-css";
+    st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function noteOf(ad) {
+    if (ad.note) return ad.note;
+    return ad.vendor === "coupang" ? COUPANG_NOTE : "";
+  }
+
+  function bannerHtml(ad) {
+    var note = noteOf(ad);
+    var noteHtml = note ? '<p class="cad-note">' + esc(note) + "</p>" : "";
+    if (ad.type === "coupang_carousel") {
+      return '<div class="cad-carousel" aria-label="쿠팡 파트너스 추천 상품">' +
+        '<iframe src="' + esc(ad.src) + '" width="680" height="140" loading="lazy" referrerpolicy="unsafe-url" scrolling="no" title="쿠팡 파트너스 추천 상품"></iframe>' +
+        noteHtml + "</div>";
+    }
+    if (ad.type === "holiday") {
+      var badge = ad.badge ? '<span class="cad-badge">' + esc(ad.badge) + "</span>" : "";
+      var sub = ad.sub ? '<span class="cad-sub">' + esc(ad.sub) + "</span>" : "";
+      var aria = (ad.badge ? ad.badge + " " : "") + ad.title;
+      return '<a class="cad-html" href="' + esc(ad.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(aria) + '">' +
+        '<div class="cad-txt"><div class="cad-heading">' + badge + "<strong>" + esc(ad.title) + "</strong></div>" + sub + "</div>" +
+        '<span class="cad-go">' + esc(ad.cta) + "</span></a>" + noteHtml;
+    }
+    if (ad.type === "og") {
+      return '<a class="cad-og" href="' + esc(ad.href) + '" target="_blank" rel="noopener noreferrer sponsored" aria-label="' + esc(ad.alt) + '">' +
+        '<img src="' + esc(ad.img) + '" alt="' + esc(ad.alt) + '" width="' + (ad.w || 1200) + '" height="' + (ad.h || 630) + '" loading="lazy" /></a>' + noteHtml;
+    }
+    return '<a href="' + esc(ad.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ad.alt) + '">' +
+      '<img src="' + esc(ad.img) + '" alt="' + esc(ad.alt) + '" width="728" height="90" loading="lazy" /></a>' + noteHtml;
+  }
+
+  var n = CLASS_ADS.length;
+  var cur = Math.floor(Math.random() * n);
+  var swapping = false;
+  var timer = null;
+  var hover = false;
+
+  slot.innerHTML = '<div class="cad-card has-nav" data-vendor="" data-seq="">' +
+    '<span class="cad-label">광고</span>' +
+    '<div class="cad-inner"></div>' +
+    '<button type="button" class="cad-nav prev" aria-label="이전 배너">‹</button>' +
+    '<button type="button" class="cad-nav next" aria-label="다음 배너">›</button>' +
+    "</div>";
+
+  var card = slot.querySelector(".cad-card");
+  var inner = slot.querySelector(".cad-inner");
+
+  function paint(next, dir) {
+    cur = ((next % n) + n) % n;
+    card.setAttribute("data-seq", String(cur));
+    card.setAttribute("data-vendor", CLASS_ADS[cur].vendor || "");
+    if (dir === 0) {
+      inner.innerHTML = bannerHtml(CLASS_ADS[cur]);
+      return;
+    }
+    if (swapping) return;
+    swapping = true;
+    var leave = dir < 0 ? "is-leaving-rev" : "is-leaving";
+    var enter = dir < 0 ? "is-entering-rev" : "is-entering";
+    inner.classList.add(leave);
+    setTimeout(function () {
+      if (!slot.isConnected) { swapping = false; return; }
+      inner.innerHTML = bannerHtml(CLASS_ADS[cur]);
+      inner.classList.remove(leave);
+      inner.classList.add(enter);
+      void inner.offsetWidth;
+      inner.classList.remove(enter);
+      setTimeout(function () { swapping = false; }, 550);
+    }, 400);
+  }
+
+  function restart() {
+    if (timer) { clearInterval(timer); timer = null; }
+    start();
+  }
+
+  function start() {
+    if (timer) return;
+    timer = setInterval(function () {
+      if (document.hidden || hover) return;
+      if (swapping) return;
+      paint(cur + 1, 1);
+    }, ROTATE_MS);
+  }
+
+  var prevBtn = slot.querySelector(".cad-nav.prev");
+  var nextBtn = slot.querySelector(".cad-nav.next");
+  if (prevBtn) prevBtn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); paint(cur - 1, -1); restart(); });
+  if (nextBtn) nextBtn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); paint(cur + 1, 1); restart(); });
+
+  card.addEventListener("mouseenter", function () { hover = true; });
+  card.addEventListener("mouseleave", function () { hover = false; });
+
+  var sx = 0, sy = 0, tracking = false;
+  card.addEventListener("touchstart", function (e) {
+    if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, { passive: true });
+  card.addEventListener("touchend", function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    paint(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    restart();
+  }, { passive: true });
+  card.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+
+  /* 첫 배너 렌더 + 나머지 배너 이미지 미리 받기 */
+  paint(cur, 0);
+  CLASS_ADS.forEach(function (ad) {
+    if (ad.img) { var im = new Image(); im.src = ad.img; }
+  });
+  start();
+})();
