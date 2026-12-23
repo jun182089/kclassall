@@ -46,7 +46,7 @@ self.addEventListener("fetch", (e) => {
   // alone reaches every page without bumping CACHE. Falls back to the cached copy offline.
   if (url.pathname === "/class-ads.js") {
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: "no-cache" })
         .then((res) => {
           if (res && res.status === 200 && res.type === "basic") {
             const clone = res.clone();
