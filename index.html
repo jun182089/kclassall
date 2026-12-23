@@ -863,6 +863,18 @@
   .vac-rec-feed .feed-ad-html span.fah-go{flex:0 0 auto;white-space:nowrap;background:#2E7D5B;color:#fff;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;}
   .vac-rec-feed .feed-ad-html .coupang-badge{font-size:10.5px;padding:1px 6px;}
   .vac-rec-feed .ba-disclosure{margin:0;text-align:left;font-size:9.5px;line-height:1.35;color:#9CA3AF;}
+  @media (max-width:699px){
+    /* v35 모바일: 옆으로 밀어 보는 가로 스크롤 + 스냅, 첫 화면에 아래 강좌 카드까지 보이도록 컴팩트하게 */
+    .vac-rec{padding:9px 8px 6px;}
+    .vac-rec-head{margin:0 4px 6px;}
+    .vac-rec-row{gap:8px;}
+    .vac-rec-card{flex-basis:74%;padding:8px 9px 9px;gap:4px;}
+    .vac-rec-feed .feed-ad-html{flex-direction:column;align-items:flex-start;gap:6px;padding:8px 9px;}
+    .vac-rec-feed .feed-ad-html strong{font-size:12.5px;line-height:1.3;}
+    .vac-rec-feed .feed-ad-html span.fah-sub{font-size:11px;line-height:1.3;}
+    .vac-rec-feed .feed-ad-html span.fah-go{font-size:11px;padding:4px 10px;}
+    .vac-rec-feed .ba-disclosure{font-size:9px;line-height:1.3;}
+  }
   @media (min-width:700px){
     .vac-rec-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible;padding:0;scroll-snap-type:none;}
     .vac-rec-card{flex:none;max-width:none;}
