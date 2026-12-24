@@ -3774,15 +3774,19 @@ function closeCalSheet(){
 let map = null, mapInited = false, mapLayer = null, myMarker = null, mapStatus = "all";
 
 function mapItems(){
-  // 지도는 기본 상태에서 503개 마커 전체를 유지한다. (목록의 마감 숨김과 별개로 지도 자체 상태 칩 사용)
+  // v38: 지도는 지도 자체 상태 칩(mapStatus)과 좌표 보유 여부만으로 거른다 — 목록의 지역·구/군·검색어·대상·수강료·방학특강 필터는 지도에 적용하지 않는다.
   return ITEMS.filter((it) => {
-    if (!matchNonPlace(it)) return false;
-    if (!matchPlace(it)) return false;
     if (mapStatus !== "all" && it.status !== mapStatus) return false;
     return typeof it.lat === "number" && typeof it.lng === "number";
   });
 }
 function setMapNote(text){ const el = $("#map-note"); if (el) el.textContent = text; }
+function mapCountNote(n){
+  let t = "지도에 " + n + "개 표시 중 · 빨강 마감 임박 / 초록 접수 중 / 회색 마감";
+  // v38: 목록 탭 필터(지역/검색/대상/수강료/방학특강)가 켜져 있어도 지도는 전국 기준임을 안내
+  if (!isDefaultListView()) t += " (목록에 건 필터와 별개로 전국 기준이에요)";
+  return t;
+}
 
 function popupHtml(it){
   const saved = isBM(it.id);
@@ -3844,7 +3848,7 @@ function renderMapMarkers(){
       .bindPopup(popupGroupHtml(g), { maxWidth: 320 })
       .addTo(mapLayer);
   });
-  setMapNote("지도에 " + items.length + "개 표시 중 · 빨강 마감 임박 / 초록 접수 중 / 회색 마감");
+  setMapNote(mapCountNote(items.length));
 }
 
 function initMap(){
@@ -3872,7 +3876,7 @@ function showAllKorea(){
   const pts = mapItems().map((it) => [it.lat, it.lng]);
   if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 7 });
   else map.setView([36.2, 127.8], 7);
-  setMapNote("지도에 " + pts.length + "개 표시 중 · 빨강 마감 임박 / 초록 접수 중 / 회색 마감");
+  setMapNote(mapCountNote(pts.length));
 }
 
 function showNearMe(){
