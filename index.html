@@ -221,15 +221,15 @@
     padding:8px 12px;border-radius:10px;
   }
 
-  /* v12: 필터 영역 — 진한 패널 + 큰 칩 글씨로 필터존을 또렷하게 */
-  /* v22: 필터 패널 전체(지역+구/군+무료/유료+카테고리+검색창) 반짝 강조 — 파스텔 민트 그라데이션·청록 빛맥동(2.4s)+광택 스윕(2.6s)+모서리 ✨ 스파클 2개 */
+  /* v12: 필터 영역 — v41: 흰색 계열 박스로 깔끔하게 + 패딩·줄 간격을 넉넉하게 키워 한눈에 보이도록 */
+  /* v22: 필터 패널 전체(지역+구/군+무료/유료+카테고리+방학특강+검색창) 반짝 강조 */
   .filters{
     position:relative;overflow:hidden;
-    display:flex;flex-direction:column;gap:10px;margin-bottom:16px;
-    padding:12px;border-radius:18px;
-    background:linear-gradient(180deg,#F0FDFA 0%,#DFF7F3 100%);border:1.5px solid #5EEAD4;
-    box-shadow:0 4px 14px rgba(0,139,123,.10);
-    --kca-glow:rgba(45,212,191,.45);--kca-shadow-base:0 4px 14px rgba(0,139,123,.10);
+    display:flex;flex-direction:column;gap:12px;margin-bottom:16px;
+    padding:18px 20px;border-radius:18px;
+    background:#FFFFFF;border:1.5px solid #DCE5E8;
+    box-shadow:0 4px 16px rgba(15,23,42,.05);
+    --kca-glow:rgba(0,168,150,.18);--kca-shadow-base:0 4px 16px rgba(15,23,42,.05);
     animation:kcaGlowPulse 2.4s ease-in-out infinite;
   }
   .filters::before{
@@ -299,6 +299,19 @@
   #district-row{display:flex;gap:7px;overflow-x:auto;padding:3px 44px 3px 10px;border-left:3px solid #00A896;min-width:0;scrollbar-width:none;}
   #district-row[hidden]{display:none;}
   #district-row::-webkit-scrollbar{display:none;}
+  /* v41: 지역 필터(시·도 #reg-row · 구/군 #district-row)는 PC·모바일 모두 가로 스크롤·좌우 화살표·우측 페이드 없이 flex-wrap 줄바꿈으로 전부 노출. 구/군 칩은 시·도 바로 아래에 줄바꿈 표시. 수강료(#fee-row)·대상(#cat-row) 줄은 기존 가로 스크롤 유지 */
+  #reg-wrap,#district-wrap{padding:0;}
+  #reg-wrap::after,#district-wrap::after{display:none;content:none;}
+  #reg-wrap > .chip-nav,#district-wrap > .chip-nav{display:none;}
+  html .filters #reg-row{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;gap:6px 7px;padding:2px 0;cursor:default;}
+  html .filters #district-row{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;gap:6px 7px;padding:4px 0 4px 10px;cursor:default;}
+  /* v41: 모바일(<900px) 컴팩트 튜닝 — 18개 시·도 칩이 첫 화면을 과하게 밀지 않도록 글자·여백·간격을 소폭 축소(터치 가능한 크기 유지) */
+  @media (max-width:899px){
+    .filters{padding:14px 13px;gap:10px;}
+    html .filters #reg-row{gap:5px 6px;padding:2px 0;}
+    html .filters #district-row{gap:5px 6px;padding:3px 0 3px 8px;}
+    html .filters #reg-row .chip,html .filters #district-row .chip{min-height:32px;padding:5px 9px;font-size:12px;letter-spacing:-0.02em;}
+  }
   .chip.sub2{
     min-height:34px;padding:0 11px;font-size:12.5px;font-weight:700;
     background:#FFFFFF;border:1.5px solid #B8DDD7;color:#1E293B;
@@ -309,10 +322,10 @@
   .chip.sub2:active{transform:scale(0.97);background:#D3F1EC;border-color:#00A896;color:#006B5E;}
   .chip.sub2.active{background:#00A896;border-color:#00A896;color:#FFFFFF;font-weight:800;box-shadow:0 2px 8px rgba(0,168,150,.28);}
   .chip.sub2.active:active{transform:scale(0.97);background:#008B7B;border-color:#008B7B;color:#FFFFFF;}
-  /* v23: 🎒 방학특강 — 지역 줄(#reg-row) 맨 윗줄의 단독 AND 토글. 대상 필터와 섞이지 않게 코랄 포인트로 확 구분 */
+  /* v23/v41: 🎒 방학특강 — 검색창 바로 위 문단의 단독 AND 토글. 대상 필터와 섞이지 않게 코랄 포인트로 확 구분 */
   .vac-row{
     display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-    padding:2px 4px 9px 8px;margin-bottom:1px;border-bottom:1px dashed #99E0D5;
+    padding:12px 4px 2px 2px;margin-top:2px;border-top:1px dashed #C9DFDB;
   }
   .vac-row .chip.vac-toggle{
     min-height:40px;padding:0 16px;font-size:14px;font-weight:800;letter-spacing:-0.01em;
@@ -908,7 +921,7 @@
   }
   @media (prefers-color-scheme: dark){
     .chip.active,.chip.sub.active,.chip.sub2.active{color:#06211E;}
-    .filters{background:#102B28;border-color:#2DD4BF;box-shadow:none;--kca-glow:rgba(45,212,191,.45);--kca-shadow-base:none;}
+    .filters{background:#102B28;border-color:#2F5D57;box-shadow:none;--kca-glow:rgba(45,212,191,.35);--kca-shadow-base:none;}
     .chip-scroll::after{background:linear-gradient(to left,#102B28 0%,rgba(16,43,40,0) 100%);}
     .chip-nav{background:rgba(21,46,43,.90);border-color:#2F5D57;color:#5EEAD4;box-shadow:0 2px 6px rgba(0,0,0,.40);}
     .chip-nav:hover{background:#163A35;}
@@ -918,7 +931,7 @@
     .chip:hover{background:#163A35;border-color:#3E857B;color:var(--accent);}
     .chip.sub2{background:#152E2B;border-color:#2F5D57;color:var(--text);}
     .chip.sub2:hover{background:#163A35;border-color:#3E857B;color:var(--accent);}
-    .vac-row{border-bottom-color:#2F5D57;}
+    .vac-row{border-top-color:#2F5D57;}
     .vac-row .chip.vac-toggle{background:var(--surface);border-color:#7A4335;color:#FF9A7F;}
     .vac-row .chip.vac-toggle:hover{background:#3B231D;border-color:#FF6B4A;color:#FFB199;}
     .vac-row .chip.vac-toggle.active,
@@ -1091,12 +1104,8 @@
     <a class="guide-slim-btn" href="/guide/">📚 무료 체험·특강 신청 가이드 8편 보기</a>
 
     <div class="filters">
-      <!-- v23: 🎒 방학특강 전용 단독 토글 줄 — 지역 줄(#reg-row) 맨 윗줄, 대상 필터와 분리된 AND(교집합) 필터 -->
-      <div class="vac-row" id="vac-row" aria-label="방학특강 필터">
-        <button type="button" class="chip vac-toggle" id="vac-toggle" aria-pressed="false">🎒 방학특강만 보기<span class="chip-cnt" id="vac-cnt"></span></button>
-        <span class="vac-hint" id="vac-hint">지역·대상 필터와 함께 좁혀 보세요</span>
-      </div>
-      <div class="chip-scroll"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row" id="reg-row" aria-label="지역 필터"></div><button type="button" class="chip-nav next" aria-label="오른쪽으로 스크롤">›</button></div>
+      <!-- v41: 지역 줄(#reg-row)이 맨 윗줄 · 🎒 방학특강 전용 단독 토글 줄은 검색창 바로 위로 이동 -->
+      <div class="chip-scroll" id="reg-wrap"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row" id="reg-row" aria-label="지역 필터"></div><button type="button" class="chip-nav next" aria-label="오른쪽으로 스크롤">›</button></div>
       <div class="chip-scroll" id="district-wrap"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row district-row" id="district-row" aria-label="세부 지역 필터" hidden></div><button type="button" class="chip-nav next" aria-label="오른쪽으로 스크롤">›</button></div>
       <div class="chip-scroll"><button type="button" class="chip-nav prev" aria-label="왼쪽으로 스크롤">‹</button><div class="chip-row" id="fee-row" aria-label="수강료 필터">
         <button class="chip" data-fee="all">전체</button>
@@ -1110,6 +1119,11 @@
         <button class="chip" data-cat="youth">🌱 청년</button>
         <button class="chip" data-cat="closed">🔒 마감</button>
       </div><button type="button" class="chip-nav next" aria-label="오른쪽으로 스크롤">›</button></div>
+      <!-- v41: 🎒 방학특강 전용 단독 토글 줄 — 검색창 바로 위 문단(대상 필터와 분리된 AND 교집합 필터) -->
+      <div class="vac-row" id="vac-row" aria-label="방학특강 필터">
+        <button type="button" class="chip vac-toggle" id="vac-toggle" aria-pressed="false">🎒 방학특강만 보기<span class="chip-cnt" id="vac-cnt"></span></button>
+        <span class="vac-hint" id="vac-hint">지역·대상 필터와 함께 좁혀 보세요</span>
+      </div>
       <div class="search-wrap">
         <input class="search" id="q" type="search" placeholder="기관명·체험명·지역 검색 (예: 박물관, 독서, 라탄, 부산)" />
       </div>
@@ -4036,6 +4050,8 @@ $$(".chip-scroll").forEach((wrap) => {
   let down = false, dragged = false, suppressClick = false, startX = 0, startLeft = 0;
   row.addEventListener("mousedown", (e) => {
     if (e.button !== 0) return;
+    /* v41: PC에서 #reg-row/#district-row가 줄바꿈(wrap)으로 바뀌면 가로 스크롤이 없으므로 드래그 스크롤 비활성(칩 클릭 억제 방지) */
+    if (row.scrollWidth <= row.clientWidth + 2) return;
     down = true; dragged = false; suppressClick = false; startX = e.clientX; startLeft = row.scrollLeft;
   });
   row.addEventListener("mousemove", (e) => {
