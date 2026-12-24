@@ -299,18 +299,24 @@
   #district-row{display:flex;gap:7px;overflow-x:auto;padding:3px 44px 3px 10px;border-left:3px solid #00A896;min-width:0;scrollbar-width:none;}
   #district-row[hidden]{display:none;}
   #district-row::-webkit-scrollbar{display:none;}
-  /* v41: 지역 필터(시·도 #reg-row · 구/군 #district-row)는 PC·모바일 모두 가로 스크롤·좌우 화살표·우측 페이드 없이 flex-wrap 줄바꿈으로 전부 노출. 구/군 칩은 시·도 바로 아래에 줄바꿈 표시. 수강료(#fee-row)·대상(#cat-row) 줄은 기존 가로 스크롤 유지 */
+  /* v41: 지역 필터(시·도 #reg-row · 구/군 #district-row)는 PC·모바일 모두 가로 스크롤·좌우 화살표·우측 페이드 없이 flex-wrap 줄바꿈으로 전부 노출. 구/군 칩은 시·도 바로 아래에 줄바꿈 표시. 수강료·대상 줄은 v42에서 줄바꿈으로 전환 */
   #reg-wrap,#district-wrap{padding:0;}
   #reg-wrap::after,#district-wrap::after{display:none;content:none;}
   #reg-wrap > .chip-nav,#district-wrap > .chip-nav{display:none;}
   html .filters #reg-row{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;gap:6px 7px;padding:2px 0;cursor:default;}
   html .filters #district-row{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;gap:6px 7px;padding:4px 0 4px 10px;cursor:default;}
+  /* v42: 수강료(#fee-row)·대상(#cat-row) 줄도 PC·모바일 전 화면 가로 스크롤·좌우 화살표·우측 페이드 없이 flex-wrap 줄바꿈 — 필터 박스 4개 줄(#reg-row·#district-row·#fee-row·#cat-row) 전부 가로 스크롤 0 */
+  html .filters .chip-scroll{padding:0;}
+  html .filters .chip-scroll::after{display:none;content:none;}
+  html .filters .chip-scroll > .chip-nav{display:none !important;}
+  html .filters #fee-row,html .filters #cat-row{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;padding:0;gap:6px 7px;cursor:default;}
   /* v41: 모바일(<900px) 컴팩트 튜닝 — 18개 시·도 칩이 첫 화면을 과하게 밀지 않도록 글자·여백·간격을 소폭 축소(터치 가능한 크기 유지) */
   @media (max-width:899px){
     .filters{padding:14px 13px;gap:10px;}
     html .filters #reg-row{gap:5px 6px;padding:2px 0;}
     html .filters #district-row{gap:5px 6px;padding:3px 0 3px 8px;}
-    html .filters #reg-row .chip,html .filters #district-row .chip{min-height:32px;padding:5px 9px;font-size:12px;letter-spacing:-0.02em;}
+    html .filters #fee-row,html .filters #cat-row{gap:5px 6px;padding:0;}
+    html .filters #reg-row .chip,html .filters #district-row .chip,html .filters #fee-row .chip,html .filters #cat-row .chip{min-height:32px;padding:5px 9px;font-size:12px;letter-spacing:-0.02em;}
   }
   .chip.sub2{
     min-height:34px;padding:0 11px;font-size:12.5px;font-weight:700;
