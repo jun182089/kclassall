@@ -127,45 +127,45 @@
     <div class="field">
       <label for="camp">방·게시판 구분 메모</label>
       <input id="camp" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="예: busan1, momcafe" aria-describedby="campHint" />
-      <p class="hint" id="campHint">적으면 주소 끝에 <code>utm_campaign=…</code>이 자동으로 붙어요. 비워 두면 붙지 않아요.</p>
+      <p class="hint" id="campHint">적으면 초단축 주소에 <code>?c=메모</code>로, 상세 주소에는 <code>utm_campaign=…</code>으로 붙어요. 비워 두면 붙지 않아요.</p>
     </div>
     <div class="field">
       <label for="target">공유할 상세·가이드 주소</label>
       <input id="target" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="기본: https://kclassall.com/" aria-describedby="targetHint" />
-      <p class="hint" id="targetHint">「/guide/…」「/class/…」처럼 경로만 넣어도 돼요. 기존 주소에 붙은 <code>?</code> 뒤 값은 그대로 두고 출처만 더해요.</p>
+      <p class="hint" id="targetHint">비우거나 <code>https://kclassall.com/</code>만 넣으면 초단축 주소로 복사해요. 「/guide/…」「/class/…」처럼 경로를 넣으면 그 주소에 출처만 더해요.</p>
     </div>
   </section>
 
   <section class="card" aria-label="채널별 복사 버튼">
     <h2 class="card-title">채널 고르고 한 번에 복사</h2>
     <div class="channels">
-      <button type="button" class="ch kakao" data-src="kakao" data-med="chat" data-label="카카오톡 단톡방">
+      <button type="button" class="ch kakao" data-short="k" data-src="kakao" data-med="chat" data-label="카카오톡 단톡방">
         <span class="ico" aria-hidden="true">💬</span>
-        <span class="txt"><span class="name">카카오톡 단톡방</span><span class="utm">utm: kakao · chat</span></span>
+        <span class="txt"><span class="name">카카오톡 단톡방</span><span class="utm">kclassall.com/k/ · kakao·chat</span></span>
         <span class="go" aria-hidden="true">복사</span>
       </button>
-      <button type="button" class="ch naver" data-src="naver_cafe" data-med="community" data-label="네이버카페">
+      <button type="button" class="ch naver" data-short="n" data-src="naver_cafe" data-med="community" data-label="네이버카페">
         <span class="ico" aria-hidden="true">🍀</span>
-        <span class="txt"><span class="name">네이버카페</span><span class="utm">utm: naver_cafe · community</span></span>
+        <span class="txt"><span class="name">네이버카페</span><span class="utm">kclassall.com/n/ · naver_cafe·community</span></span>
         <span class="go" aria-hidden="true">복사</span>
       </button>
-      <button type="button" class="ch daangn" data-src="daangn" data-med="community" data-label="당근">
+      <button type="button" class="ch daangn" data-short="d" data-src="daangn" data-med="community" data-label="당근">
         <span class="ico" aria-hidden="true">🥕</span>
-        <span class="txt"><span class="name">당근</span><span class="utm">utm: daangn · community</span></span>
+        <span class="txt"><span class="name">당근</span><span class="utm">kclassall.com/d/ · daangn·community</span></span>
         <span class="go" aria-hidden="true">복사</span>
       </button>
-      <button type="button" class="ch blog" data-src="blog" data-med="post" data-label="블로그·티스토리">
+      <button type="button" class="ch blog" data-short="b" data-src="blog" data-med="post" data-label="블로그·티스토리">
         <span class="ico" aria-hidden="true">✍️</span>
-        <span class="txt"><span class="name">블로그·티스토리</span><span class="utm">utm: blog · post</span></span>
+        <span class="txt"><span class="name">블로그·티스토리</span><span class="utm">kclassall.com/b/ · blog·post</span></span>
         <span class="go" aria-hidden="true">복사</span>
       </button>
-      <button type="button" class="ch insta" data-src="instagram" data-med="social" data-label="인스타·스레드">
+      <button type="button" class="ch insta" data-short="i" data-src="instagram" data-med="social" data-label="인스타·스레드">
         <span class="ico" aria-hidden="true">📸</span>
-        <span class="txt"><span class="name">인스타·스레드</span><span class="utm">utm: instagram · social</span></span>
+        <span class="txt"><span class="name">인스타·스레드</span><span class="utm">kclassall.com/i/ · instagram·social</span></span>
         <span class="go" aria-hidden="true">복사</span>
       </button>
     </div>
-    <p class="ch-note">주소 끝에 <code>utm_source</code>와 <code>utm_medium</code>이 자동으로 붙어요.</p>
+    <p class="ch-note">기본 주소는 <code>kclassall.com/k/</code> 같은 초단축 주소로, 상세·가이드 주소는 <code>utm_source</code>·<code>utm_medium</code>이 붙은 주소로 복사돼요.</p>
   </section>
 
   <section class="card" aria-label="복사된 주소 미리보기">
@@ -214,14 +214,33 @@
     return new URL("/" + s.replace(/^\/+/, ""), ORIGIN);
   }
 
+  var SHORT = { kakao: "k", naver_cafe: "n", daangn: "d", blog: "b", instagram: "i" };
+
+  function isHome(u) {
+    return u.origin === ORIGIN && (u.pathname === "/" || u.pathname === "/index.html") && !u.search && !u.hash;
+  }
+
   function buildUrl(src, med) {
     var u = normalizeTarget(targetEl.value);
+    var c = cleanCampaign(campEl.value);
+    if (isHome(u) && SHORT[src]) {
+      var s = ORIGIN + "/" + SHORT[src] + "/";
+      if (c) s += "?c=" + encodeURIComponent(c);
+      return s;
+    }
     u.searchParams.set("utm_source", src);
     u.searchParams.set("utm_medium", med);
-    var c = cleanCampaign(campEl.value);
     if (c) u.searchParams.set("utm_campaign", c);
     else u.searchParams.delete("utm_campaign");
     return u.toString();
+  }
+
+  function isShort(url) {
+    return /^https:\/\/kclassall\.com\/[kndbi]\/(\?c=[^&]*)?$/.test(url);
+  }
+
+  function tagFor(label, url) {
+    return (label || "") + (isShort(url) ? " · 초단축" : " · UTM");
   }
 
   function setMsg(text, warn) {
@@ -323,7 +342,7 @@
       return;
     }
     lastBtn = btn;
-    showPreview(label, url, false);
+    showPreview(tagFor(label, url), url, false);
     copyText(url).then(function (ok) {
       if (ok) {
         markDone(btn);
@@ -344,7 +363,8 @@
     if (!lastBtn) return;
     var label = lastBtn.getAttribute("data-label");
     try {
-      showPreview(label, buildUrl(lastBtn.getAttribute("data-src"), lastBtn.getAttribute("data-med")), false);
+      var _u = buildUrl(lastBtn.getAttribute("data-src"), lastBtn.getAttribute("data-med"));
+      showPreview(tagFor(label, _u), _u, false);
       setMsg("");
     } catch (e) {
       showPreview(label, "주소 형식이 올바르지 않아요. https://kclassall.com/ 또는 /guide/… 처럼 다시 넣어 주세요.", true);
