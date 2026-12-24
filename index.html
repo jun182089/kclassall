@@ -82,28 +82,28 @@
   body{padding:16px 14px calc(104px + env(safe-area-inset-bottom));}
   .wrap{max-width:1080px;margin:0 auto;}
 
-  /* ===== v8 hero header (white clean base · teal/coral rebrand) ===== */
+  /* ===== v43 hero header — 민트·틸 그라데이션 + 화이트/민트 타이포 + 산호 '올' 포인트 (글자 대비 4.5:1 이상) ===== */
   .hero{
-    position:relative;overflow:hidden;text-align:left;color:#1F2937;
-    background:linear-gradient(180deg,#FFFFFF 0%,#F4FBFA 100%);
-    border:1px solid #E6EFEE;border-radius:22px;padding:18px 18px 16px;margin-bottom:14px;
-    box-shadow:0 6px 18px rgba(0,139,123,.07);
+    position:relative;overflow:hidden;text-align:left;color:#FFFFFF;
+    background:linear-gradient(135deg,#0F766E 0%,#0C6159 52%,#0A4B47 100%);
+    border:1px solid #0B5A54;border-radius:22px;padding:18px 18px 16px;margin-bottom:14px;
+    box-shadow:0 8px 22px rgba(10,75,71,.20);
   }
   .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;}
   .hero-brand{display:flex;flex-direction:column;gap:1px;min-width:0;}
-  .hero-brand .logo{font-size:clamp(36px, 8.5vw, 54px);font-weight:900;letter-spacing:-0.04em;line-height:1.05;color:#1F2937;white-space:nowrap;}
-  .hero-brand .logo .lg-k{color:#00A896;font-weight:900;display:inline-block;transform:skewX(-7deg);margin-right:2px;letter-spacing:-0.05em;}
-  .hero-brand .logo .lg-o{color:#FF6B4A;}
-  .hero-brand .tag{font-size:11.5px;font-weight:600;color:#64748B;letter-spacing:0.01em;}
+  .hero-brand .logo{font-size:clamp(36px, 8.5vw, 54px);font-weight:900;letter-spacing:-0.04em;line-height:1.05;color:#FFFFFF;white-space:nowrap;}
+  .hero-brand .logo .lg-k{color:#99F6E4;font-weight:900;display:inline-block;transform:skewX(-7deg);margin-right:2px;letter-spacing:-0.05em;}
+  .hero-brand .logo .lg-o{color:#FFB199;}
+  .hero-brand .tag{font-size:11.5px;font-weight:700;color:#D5F2EE;letter-spacing:0.01em;}
   .hero-nav{display:flex;gap:6px;flex-wrap:wrap;}
   .hero-nav a,.hero-nav button{
     display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:999px;
-    border:1px solid #D3ECE8;background:rgba(255,255,255,.85);color:#475569;
-    font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap;
-    backdrop-filter:blur(4px);
+    border:1px solid #FFFFFF;background:#FFFFFF;color:#0B5F58;
+    font-family:inherit;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap;
+    box-shadow:0 1px 4px rgba(4,47,44,.18);
   }
-  .hero-nav a:hover,.hero-nav button:hover{background:#fff;border-color:#9ED9D0;color:#008B7B;}
-  .hero-nav button.active{background:#ECF8F6;color:#008B7B;border-color:#8FD6CC;box-shadow:0 2px 6px rgba(0,139,123,.12);}
+  .hero-nav a:hover,.hero-nav button:hover{background:#E6FAF7;border-color:#B7E8E1;color:#0B4F4B;}
+  .hero-nav button.active{background:#CCFBF1;color:#0B4F4B;border-color:#99F6E4;box-shadow:0 2px 6px rgba(4,47,44,.22);}
   /* v21: 상단 가이드 버튼 — 파스텔 피치·코랄 강조 + 글씨 1.5배(18px) */
   .hero-nav a.guide-top-btn{
     background:#FFF0EB;border:1.5px solid #FFCAB8;color:#C2410C;
@@ -113,14 +113,14 @@
   .hero-nav a.guide-top-btn:hover{background:#FFE3D9;border-color:#FFB199;color:#9A3412;}
   .hero-badges{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 9px;}
   .hero-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;}
-  .hero-badge.b1{background:#ECF8F6;color:#008B7B;border:1px solid #CDEDE8;}
-  .hero-h1{position:relative;margin:0 0 4px;font-size:15.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.45;color:#1F2937;word-break:keep-all;overflow-wrap:anywhere;}
-  .hero-sub{position:relative;margin:0;font-size:12.5px;color:#64748B;line-height:1.55;word-break:keep-all;}
+  .hero-badge.b1{background:#FFFFFF;color:#0B5F58;border:1px solid #D5F2EE;}
+  .hero-h1{position:relative;margin:0 0 4px;font-size:15.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.45;color:#FFFFFF;word-break:keep-all;overflow-wrap:anywhere;}
+  .hero-sub{position:relative;margin:0;font-size:12.5px;font-weight:600;color:#DDF5F1;line-height:1.55;word-break:keep-all;}
   .hero-stats{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px;}
-  .hero-stat{background:#FFFFFF;border:1px solid #D6EFEB;border-radius:14px;padding:10px 6px 9px;text-align:center;color:#1F2937;box-shadow:0 2px 8px rgba(0,139,123,.07);min-width:0;}
-  .hero-stat .lbl{display:block;font-size:11px;font-weight:700;color:#64748B;line-height:1.25;white-space:nowrap;}
-  .hero-stat .num{display:block;margin-top:1px;font-size:21px;font-weight:900;letter-spacing:-0.02em;color:#00A896;line-height:1.2;white-space:nowrap;}
-  .hero-stat .sub{display:block;margin-top:1px;font-size:10px;font-weight:600;color:#64748B;line-height:1.2;white-space:nowrap;}
+  .hero-stat{background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.85);border-radius:14px;padding:10px 6px 9px;text-align:center;color:#1F2937;box-shadow:0 4px 12px rgba(4,47,44,.18);min-width:0;}
+  .hero-stat .lbl{display:block;font-size:11px;font-weight:800;color:#475569;line-height:1.25;white-space:nowrap;}
+  .hero-stat .num{display:block;margin-top:1px;font-size:21px;font-weight:900;letter-spacing:-0.02em;color:#0F766E;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .hero-stat .sub{display:block;margin-top:1px;font-size:10px;font-weight:700;color:#64748B;line-height:1.2;white-space:nowrap;}
   @media (max-width:420px){
     .hero{padding:14px 12px 12px;border-radius:18px;}
     .hero-brand .tag{font-size:11px;}
@@ -229,14 +229,6 @@
     padding:18px 20px;border-radius:18px;
     background:#FFFFFF;border:1.5px solid #DCE5E8;
     box-shadow:0 4px 16px rgba(15,23,42,.05);
-    --kca-glow:rgba(0,168,150,.18);--kca-shadow-base:0 4px 16px rgba(15,23,42,.05);
-    animation:kcaGlowPulse 2.4s ease-in-out infinite;
-  }
-  .filters::before{
-    content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;pointer-events:none;z-index:4;
-    background:linear-gradient(110deg, transparent 35%, rgba(255,255,255,.58) 50%, transparent 65%);
-    transform:translateX(-160%) skewX(-12deg);
-    animation:kcaShimSweep 2.6s ease-in-out infinite;
   }
   /* v20: 가로 스크롤 + 오른쪽 페이드 힌트("옆으로 넘기면 더 있어요") */
   .chip-scroll{position:relative;min-width:0;max-width:100%;}
@@ -439,10 +431,10 @@
   .hero-soon-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;}
   .hero-soon{
     display:inline-flex;align-items:center;gap:4px;margin:0;padding:4px 10px;
-    border-radius:999px;background:#F1FAF9;border:1px solid #CDEBE6;color:#5B7083;
-    font-size:11px;font-weight:700;letter-spacing:0.01em;line-height:1.3;white-space:nowrap;
+    border-radius:999px;background:#E6FAF7;border:1px solid #B7E8E1;color:#0B5F58;
+    font-size:11px;font-weight:800;letter-spacing:0.01em;line-height:1.3;white-space:nowrap;
   }
-  .hero-soon.hero-daily{background:#ECF8F6;border-color:#BFE8E2;color:#008B7B;}
+  .hero-soon.hero-daily{background:#FFFFFF;border-color:#99F6E4;color:#0B4F47;}
 
   /* ===== 3 tab views ===== */
   .view{display:none;}
@@ -540,54 +532,71 @@
   .sa-disc{display:block;font-size:9.5px;font-weight:500;line-height:1.35;color:var(--muted);word-break:keep-all;}
   .ba-card-toss .ba-link img,.ba-card-ali .ba-link img{display:block;margin:0 auto;width:min(680px,100%);max-height:none;height:auto;aspect-ratio:800/150;object-fit:cover;border-radius:10px;}
   .ba-card-toss .ba-disclosure,.ba-card-ali .ba-disclosure{margin-top:6px;font-size:10px;line-height:1.4;color:#9CA3AF;}
-  /* v21: 광고 배너 GIF처럼 눈에 띄는 반짝 — 2.6s 대각선 광택 스윕 + 모서리 ✨ 스파클 2개 + 2.4s 테두리 빛맥동 (오직 광고 배너에만) */
-  @keyframes kcaShimSweep{
-    0%{transform:translateX(-160%) skewX(-12deg);}
-    55%,100%{transform:translateX(340%) skewX(-12deg);}
+  /* v43: 반짝임·대각선 광택 스윕·테두리 빛맥동·스파클 장식 전면 제거 — 차분한 공공 큐레이션 배너 카드(레이아웃만 유지) */
+  .side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card{position:relative;overflow:hidden;}
+
+  /* ===== v43: 카드 날짜·D-Day 강조 배지 — 마감일을 제목·기관명에 버금가는 급으로 ===== */
+  .kca-date{
+    display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;
+    padding:7px 10px;border-radius:10px;border:1px solid #D9E1E8;
+    background:#F4F6F8;color:#334155;
+    font-size:14px;font-weight:800;letter-spacing:-0.01em;line-height:1.3;
+    font-variant-numeric:tabular-nums;
   }
-  @keyframes kcaSparklePulse{
-    0%,100%{transform:scale(.6);opacity:.15;}
-    50%{transform:scale(1.15);opacity:1;}
+  .kca-date-main{min-width:0;white-space:nowrap;}
+  .kca-date-note{font-size:11px;font-weight:700;color:#64748B;white-space:nowrap;}
+  .kca-date-dday{
+    margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    padding:3px 9px;border-radius:999px;background:#475569;color:#FFFFFF;
+    font-size:13px;font-weight:900;letter-spacing:0;line-height:1.25;white-space:nowrap;
   }
-  @keyframes kcaGlowPulse{
-    0%,100%{box-shadow:var(--kca-shadow-base, 0 0 0 0 transparent);}
-    50%{box-shadow:0 0 16px 3px var(--kca-glow, rgba(0,168,150,.40)), var(--kca-shadow-base, 0 0 0 0 transparent);}
+  .kca-date-urgent{background:#FFF3EE;border-color:#FFC9B8;color:#9A3412;}
+  .kca-date-urgent .kca-date-dday{background:#C2410C;color:#FFFFFF;}
+  .kca-date-mid{background:#ECF8F6;border-color:#B9E4DE;color:#0B5F58;}
+  .kca-date-mid .kca-date-dday{background:#0F766E;color:#FFFFFF;}
+  .kca-date-far{background:#F4F6F8;border-color:#D9E1E8;color:#334155;}
+  .kca-date-far .kca-date-dday{background:#475569;color:#FFFFFF;}
+  .kca-date-upcoming{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8;}
+  .kca-date-closed{background:#F1F5F9;border-color:#DDE3E9;color:#475569;}
+  .kca-date-none{background:#F8FAFC;border-color:#E2E8F0;color:#475569;}
+  .card.closed .kca-date-main{opacity:.9;}
+
+  /* ===== v43: 목록 정렬 바 — 결과 개수 + 정렬 칩 3개(마감 임박순 기본) ===== */
+  .list-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin:0 2px 10px;}
+  .list-count{font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap;}
+  .list-count strong{font-size:15px;font-weight:900;color:#0F766E;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;}
+  .sort-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .sort-chip{
+    display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 10px;border-radius:999px;
+    border:1px solid #D3E3E1;background:#FFFFFF;color:#475569;
+    font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+    transition:border-color .15s ease,background .15s ease,color .15s ease;
   }
-  .side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card{
-    position:relative;overflow:hidden;animation:kcaGlowPulse 2.4s ease-in-out infinite;
+  .sort-chip:hover{border-color:#8FD6CC;background:#F1FAF9;color:#0B6E66;}
+  .sort-chip.active{background:#0F766E;border-color:#0F766E;color:#FFFFFF;font-weight:800;box-shadow:0 2px 6px rgba(15,118,110,.22);}
+  @media (max-width:420px){
+    .list-bar{gap:6px 8px;}
+    .list-count{font-size:12px;}
+    .list-count strong{font-size:14px;}
+    .sort-chips{gap:5px;}
+    .sort-chip{min-height:30px;padding:0 9px;font-size:11.5px;}
+    .kca-date{font-size:14px;padding:7px 9px;}
+    .kca-date-dday{font-size:12.5px;padding:3px 8px;}
   }
-  /* v22: 지역구 줄(#district-wrap)의 앰버 강조는 제거하고 필터 패널 전체(.filters)로 이동 — 구/군 줄은 깔끔한 기본 모양 유지 */
-  .side-affiliate .sa-card::after, #list .feed-ad::after, #bottom-affiliate-slot .ba-card::after{
-    content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:55%;pointer-events:none;z-index:4;
-    background:linear-gradient(110deg, transparent 35%, rgba(255,255,255,.58) 50%, transparent 65%);
-    transform:translateX(-160%) skewX(-12deg);
-    animation:kcaShimSweep 2.6s ease-in-out infinite;
-  }
-  .side-affiliate .sa-card{--kca-glow:rgba(0,168,150,.34);--kca-shadow-base:0 4px 16px rgba(25,31,40,.08);}
-  .side-affiliate .sa-card-ali{--kca-glow:rgba(230,46,4,.36);}
-  .side-affiliate .sa-card-toss{--kca-glow:rgba(49,130,246,.42);}
-  .side-affiliate .sa-card-holiday{--kca-glow:rgba(255,107,74,.38);}
-  .side-affiliate .sa-card-coupang-widget{--kca-glow:rgba(255,107,74,.38);}
-  #list .feed-ad{--kca-glow:rgba(0,168,150,.34);--kca-shadow-base:0 2px 8px rgba(17,24,39,.05);}
-  #list .feed-ad:has(a[href*="toss.shopping"]){--kca-glow:rgba(49,130,246,.42);}
-  #list .feed-ad:has(a[href*="appu.kr"]){--kca-glow:rgba(230,46,4,.36);}
-  #list .feed-ad:has(a[href*="coupang"]){--kca-glow:rgba(255,107,74,.38);}
-  #bottom-affiliate-slot .ba-card{--kca-glow:rgba(0,168,150,.34);--kca-shadow-base:none;}
-  #bottom-affiliate-slot .ba-card:has(a[href*="toss.shopping"]){--kca-glow:rgba(49,130,246,.42);}
-  #bottom-affiliate-slot .ba-card:has(a[href*="appu.kr"]){--kca-glow:rgba(230,46,4,.36);}
-  #bottom-affiliate-slot .ba-card:has(a[href*="coupang"]){--kca-glow:rgba(255,107,74,.38);}
-  .kca-spark{position:absolute;z-index:5;pointer-events:none;line-height:1;font-size:14px;
-    filter:drop-shadow(0 0 4px rgba(255,255,255,.85));animation:kcaSparklePulse 1.6s ease-in-out infinite;will-change:transform,opacity;}
-  .kca-spark.sp1{top:3px;right:5px;}
-  .kca-spark.sp2{bottom:4px;left:5px;font-size:11px;animation-delay:.8s;}
-  #bottom-affiliate-slot .kca-spark.sp1,#list .feed-ad .kca-spark.sp1{top:6px;right:8px;}
-  #bottom-affiliate-slot .kca-spark.sp2,#list .feed-ad .kca-spark.sp2{bottom:6px;left:8px;}
-  .filters > .kca-spark.sp1{top:4px;right:7px;font-size:15px;}
-  .filters > .kca-spark.sp2{bottom:5px;left:7px;font-size:12px;}
-  @media (prefers-reduced-motion: reduce){
-    .side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card, .filters{animation:none !important;}
-    .side-affiliate .sa-card::after, #list .feed-ad::after, #bottom-affiliate-slot .ba-card::after, .filters::before{display:none !important;animation:none !important;}
-    .kca-spark{display:none !important;animation:none !important;}
+  @media (prefers-color-scheme: dark){
+    .kca-date-urgent{background:#3A1F18;border-color:#8A4332;color:#FFB199;}
+    .kca-date-urgent .kca-date-dday{background:#FF8A6E;color:#3A1206;}
+    .kca-date-mid{background:#102E2B;border-color:#2F5D57;color:#99F6E4;}
+    .kca-date-mid .kca-date-dday{background:#5EEAD4;color:#06211E;}
+    .kca-date-far{background:#1B262B;border-color:#33454B;color:#CBD5E1;}
+    .kca-date-far .kca-date-dday{background:#CBD5E1;color:#1B262B;}
+    .kca-date-upcoming{background:#17253B;border-color:#2B4570;color:#93C5FD;}
+    .kca-date-closed,.kca-date-none{background:#141E22;border-color:#2A3A3D;color:#9AA3AF;}
+    .list-count{color:#CBD5E1;}
+    .list-count strong{color:#5EEAD4;}
+    .sort-chip{background:var(--surface);border-color:#2F5D57;color:#CBD5E1;}
+    .sort-chip:hover{background:#163A35;border-color:#3E857B;color:#5EEAD4;}
+    .sort-chip.active{background:#5EEAD4;border-color:#5EEAD4;color:#06211E;}
   }
   .coupang-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#C81E1E;color:#FFFFFF;border:1px solid #B91C1C;font-size:12px;font-weight:800;line-height:1.35;padding:2px 7px;border-radius:5px;letter-spacing:-0.01em;white-space:nowrap;}
   .side-affiliate .sa-name .coupang-badge{font-size:11px;padding:2px 6px;margin-right:5px;vertical-align:1px;}
@@ -927,12 +936,10 @@
   }
   @media (prefers-color-scheme: dark){
     .chip.active,.chip.sub.active,.chip.sub2.active{color:#06211E;}
-    .filters{background:#102B28;border-color:#2F5D57;box-shadow:none;--kca-glow:rgba(45,212,191,.35);--kca-shadow-base:none;}
+    .filters{background:#102B28;border-color:#2F5D57;box-shadow:none;}
     .chip-scroll::after{background:linear-gradient(to left,#102B28 0%,rgba(16,43,40,0) 100%);}
     .chip-nav{background:rgba(21,46,43,.90);border-color:#2F5D57;color:#5EEAD4;box-shadow:0 2px 6px rgba(0,0,0,.40);}
     .chip-nav:hover{background:#163A35;}
-    .hero-nav a.guide-top-btn{background:#3B231D;border-color:#7A4335;color:#FF9A7F;}
-    .hero-nav a.guide-top-btn:hover{background:#4A2C24;border-color:#9A5543;color:#FFB199;}
     .chip{background:var(--surface);border-color:#2F5D57;color:var(--text);}
     .chip:hover{background:#163A35;border-color:#3E857B;color:var(--accent);}
     .chip.sub2{background:#152E2B;border-color:#2F5D57;color:var(--text);}
@@ -1143,6 +1150,16 @@
       </div>
       <div class="rec-grid" id="rec-grid"></div>
     </section>
+
+    <!-- v43: 목록 정렬 바 — 결과 개수 + 정렬 칩 3개 (기본 마감 임박순 · 접수 시작순 · 최신 등록순) -->
+    <div class="list-bar" id="list-bar" aria-label="강좌 목록 정렬">
+      <span class="list-count" aria-live="polite">총 <strong id="list-count">960</strong>개 강좌</span>
+      <div class="sort-chips" id="sort-chips" role="group" aria-label="정렬 기준">
+        <button type="button" class="sort-chip active" data-sort="deadline" aria-pressed="true">마감 임박순</button>
+        <button type="button" class="sort-chip" data-sort="start" aria-pressed="false">접수 시작순</button>
+        <button type="button" class="sort-chip" data-sort="latest" aria-pressed="false">최신 등록순</button>
+      </div>
+    </div>
 
     <main class="grid" id="list"></main>
 
@@ -2492,7 +2509,7 @@ function dateLine(it){
 }
 
 /* ===== v15: 필터 다중 선택 + 재클릭 해제(토글) — state.cats / state.regions / state.districts 배열 ===== */
-let state = { cats: [], regions: [], districts: [], fee: "all", q: "", tab: "list", vacationOnly: false };
+let state = { cats: [], regions: [], districts: [], fee: "all", q: "", tab: "list", vacationOnly: false, sort: "deadline" };
 const CAT_MULTI = ["kid", "adult", "youth"];
 const CAT_SPECIAL = ["closed"]; // 마감은 단독 모드 토글 (신청완료는 v17 찜·신청 탭으로 통합)
 /* 이전 버전(state.region·state.reg·state.district·state.cat 단일값) 저장본도 안전하게 배열 상태로 마이그레이션 */
@@ -2512,6 +2529,7 @@ function normalizeFilterState(src){
   state.districts = state.regions.length ? districtsRaw.filter((d, i, a) => typeof d === "string" && d && a.indexOf(d) === i) : [];
   state.fee = ["all", "free", "paid"].indexOf(src.fee) >= 0 ? src.fee : "all";
   state.q = typeof src.q === "string" ? src.q : "";
+  state.sort = (src.sort === "start" || src.sort === "latest") ? src.sort : "deadline";
 }
 /* v22: 새로고침(reload·당겨서 새로고침)으로 열면 필터는 항상 '전체 지역·전체·전체'로 초기화 — ⭐찜(kca_bm_)·✓신청완료(kca_done_) localStorage 데이터는 그대로 유지 */
 let NAV_TYPE = "navigate";
@@ -2559,7 +2577,7 @@ try {
 
 function saveState(){
   try {
-    sessionStorage.setItem("kclassall_filter_v5", JSON.stringify({ cats: state.cats, regions: state.regions, districts: state.districts, fee: state.fee || "all", q: state.q || "", vacationOnly: !!state.vacationOnly }));
+    sessionStorage.setItem("kclassall_filter_v5", JSON.stringify({ cats: state.cats, regions: state.regions, districts: state.districts, fee: state.fee || "all", q: state.q || "", vacationOnly: !!state.vacationOnly, sort: state.sort || "deadline" }));
     try { sessionStorage.removeItem("kclassall_filter_v4"); } catch(e){}
   } catch(e){}
 }
@@ -2934,20 +2952,139 @@ function feeBadge(it){
   }
   return `<span class="badge fee-${ft}">${esc(label)}</span>`;
 }
-function deadlineBadge(it){
-  if (it.status === "closed") return "";
+/* ===== v43: 마감일·접수 시작일 단일 추출 — 카드 날짜 강조 배지·D-Day·기본 정렬(마감 임박순)이 같은 값을 쓴다 ===== */
+function kcaTodayYear(){ return parseInt(KCA_TODAY.slice(0, 4), 10) || 2026; }
+function kcaMDToYMD(mo, da){
+  const mm = parseInt(mo, 10), dd = parseInt(da, 10);
+  const cm = parseInt(KCA_TODAY.slice(5, 7), 10) || 1;
+  return (mm >= cm ? kcaTodayYear() : kcaTodayYear() + 1) + "-" + pad2(mm) + "-" + pad2(dd);
+}
+function kcaClauses(txt){ return String(txt || "").split(/·|[.!?]\s|\n/).map((s) => s.trim()).filter(Boolean); }
+function kcaDeadlineYMD(it){
+  if (!it || it.status === "closed") return "";
+  const per = kcaPeriod(it);
+  if (per && per.en) return per.en;
   const srcs = [it.period || "", it.guide || "", it.summary || ""];
   for (const txt of srcs){
-    let m = txt.match(/접수[^\d]{0,12}\d{4}-\d{2}-\d{2}\s*[~\-]\s*(\d{4})-(\d{2})-(\d{2})/);
-    if (m) return `<span class="badge reg">마감일: ${parseInt(m[2],10)}월 ${parseInt(m[3],10)}일</span>`;
-    m = txt.match(/(?:접수|모집)[^.]*?(?:\d{4}년\s*)?\d{1,2}월\s*\d{1,2}일[^.]*?(?:부터|~|\-)\s*(?:\d{4}년\s*)?(\d{1,2})월\s*(\d{1,2})일/);
-    if (m) return `<span class="badge reg">마감일: ${parseInt(m[1],10)}월 ${parseInt(m[2],10)}일</span>`;
-    if ((txt.includes("접수") || txt.includes("모집") || txt.includes("신청")) && !/^일시는/.test(txt.trim())){
-      m = txt.match(/(\d{1,2})월\s*(\d{1,2})일(?:\([^)]*\))?(?:\s*오[전후]\s*[\d:시분\s]+|\s*밤\s*[\d:시분\s]+)?까지/);
-      if (m) return `<span class="badge reg">마감일: ${parseInt(m[1],10)}월 ${parseInt(m[2],10)}일</span>`;
+    const m = txt.match(/접수[^\d]{0,12}\d{4}-\d{2}-\d{2}\s*[~\-]\s*(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[1] + "-" + m[2] + "-" + m[3];
+  }
+  /* 문장(· 구분) 단위로 접수·모집·신청·마감을 말하는 문장에서만 날짜를 읽는다 — 운영기간 문장을 마감일로 잘못 읽지 않게 */
+  for (const txt of srcs){
+    for (const cl of kcaClauses(txt)){
+      if (!/(접수|모집|신청|마감)/.test(cl)) continue;
+      let m = cl.match(/(?:(\d{4})년\s*)?\d{1,2}월\s*\d{1,2}일[^.]*?(?:부터|~|\-)\s*(?:(\d{4})년\s*)?(\d{1,2})월\s*(\d{1,2})일/);
+      if (m) return (m[2] || kcaMDToYMD(m[3], m[4]).slice(0, 4)) + "-" + pad2(m[3]) + "-" + pad2(m[4]);
+      if (!/^일시는/.test(cl)){
+        m = cl.match(/(\d{1,2})월\s*(\d{1,2})일(?:\([^)]*\))?(?:\s*오[전후]\s*[\d:시분\s]+|\s*밤\s*[\d:시분\s]+)?까지/);
+        if (m) return kcaMDToYMD(m[1], m[2]);
+      }
     }
   }
   return "";
+}
+function kcaStartYMD(it){
+  if (!it) return "";
+  const per = kcaPeriod(it);
+  if (per && per.st) return per.st;
+  const srcs = [it.period || "", it.guide || "", it.summary || ""];
+  for (const txt of srcs){
+    const m = txt.match(/(?:접수|모집|신청)[^\d]{0,20}(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[1] + "-" + m[2] + "-" + m[3];
+  }
+  for (const txt of srcs){
+    for (const cl of kcaClauses(txt)){
+      if (!/(접수|모집|신청)/.test(cl)) continue;
+      const m = cl.match(/(?:(\d{4})년\s*)?(\d{1,2})월\s*(\d{1,2})일(?:\([^)]*\))?\s*(?:오[전후]\s*[\d:시분\s]+|밤\s*[\d:시분\s]+)?부터/);
+      if (m) return (m[1] || kcaMDToYMD(m[2], m[3]).slice(0, 4)) + "-" + pad2(m[2]) + "-" + pad2(m[3]);
+    }
+  }
+  return "";
+}
+function kcaDaysLeft(ymd){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd || "")) return null;
+  return Math.round((parseYMD(ymd) - parseYMD(KCA_TODAY)) / 86400000);
+}
+/* v43: 카드 날짜 강조 배지 — 접수 중+마감일(코랄/틸/슬레이트 D-Day) · 접수예정(블루 '접수 시작') · 마감(그레이) · 마감일 미정 */
+function kcaDateHtml(it){
+  const st = applyState(it);
+  if (st === "closed") return '<div class="kca-date kca-date-closed"><span class="kca-date-main">접수 마감</span></div>';
+  if (st === "upcoming"){
+    const s = kcaStartYMD(it);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)){
+      const d = parseYMD(s);
+      return '<div class="kca-date kca-date-upcoming"><span class="kca-date-main">' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 접수 시작</span></div>';
+    }
+    return '<div class="kca-date kca-date-upcoming"><span class="kca-date-main">접수 시작일 확인 중</span></div>';
+  }
+  const en = kcaDeadlineYMD(it);
+  if (!en) return '<div class="kca-date kca-date-none"><span class="kca-date-main">마감일 미정</span><span class="kca-date-note">공식 페이지 확인</span></div>';
+  const d = parseYMD(en);
+  const days = kcaDaysLeft(en);
+  const tone = days <= 7 ? "urgent" : days <= 30 ? "mid" : "far";
+  const dday = days < 0 ? "마감 지남" : days === 0 ? "D-DAY" : "D-" + days;
+  return '<div class="kca-date kca-date-' + tone + '"><span class="kca-date-main">마감 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일</span><span class="kca-date-dday">' + dday + '</span></div>';
+}
+
+/* ===== v43: 정렬 — 기본 마감 임박순(접수 중 마감 가까운 순 → 마감일 미정 → 접수예정 시작 가까운 순 → 마감 맨 뒤) · 접수 시작순 · 최신 등록순 ===== */
+const KCA_SORTS = ["deadline", "start", "latest"];
+function kcaDayVal(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s || "") ? parseYMD(s).getTime() : null; }
+function kcaRecVal(it){ const m = String((it && it.date) || "").match(/^(\d{1,2})\.(\d{1,2})$/); return m ? parseInt(m[1], 10) * 100 + parseInt(m[2], 10) : 0; }
+function kcaSortRank(it){
+  const st = applyState(it);
+  if (st === "closed") return 3;
+  if (st === "upcoming") return 2;
+  return kcaDeadlineYMD(it) ? 0 : 1;
+}
+function sortKcaItems(items, mode){
+  const m = KCA_SORTS.indexOf(mode) >= 0 ? mode : "deadline";
+  const arr = items.map((it, i) => ({ it: it, i: i }));
+  arr.sort((a, b) => {
+    const A = a.it, B = b.it;
+    const sA = applyState(A), sB = applyState(B);
+    const cA = sA === "closed", cB = sB === "closed";
+    if (cA !== cB) return cA ? 1 : -1; // 마감은 모든 정렬에서 맨 뒤
+    if (cA && cB) return (kcaRecVal(B) - kcaRecVal(A)) || (a.i - b.i);
+    if (m === "latest") return (kcaRecVal(B) - kcaRecVal(A)) || (a.i - b.i);
+    if (m === "start"){
+      const uA = sA === "upcoming", uB = sB === "upcoming";
+      if (uA !== uB) return uA ? -1 : 1; // 곧 접수 시작하는 강좌 먼저
+      const tA = kcaDayVal(kcaStartYMD(A)), tB = kcaDayVal(kcaStartYMD(B));
+      if (tA !== tB){
+        if (tA === null) return 1;
+        if (tB === null) return -1;
+        return uA ? (tA - tB) : (tB - tA); // 접수예정은 시작 가까운 순, 이미 열린 강좌는 최근에 시작한 순
+      }
+      return a.i - b.i;
+    }
+    const rA = kcaSortRank(A), rB = kcaSortRank(B);
+    if (rA !== rB) return rA - rB;
+    if (rA === 0){
+      const tA = kcaDayVal(kcaDeadlineYMD(A)), tB = kcaDayVal(kcaDeadlineYMD(B));
+      if (tA !== tB) return tA - tB;
+      if (sA !== sB) return sA === "closing" ? -1 : 1;
+      return a.i - b.i;
+    }
+    if (rA === 2){
+      const tA = kcaDayVal(kcaStartYMD(A)), tB = kcaDayVal(kcaStartYMD(B));
+      if (tA !== tB){
+        if (tA === null) return 1;
+        if (tB === null) return -1;
+        return tA - tB;
+      }
+      return a.i - b.i;
+    }
+    if (sA !== sB) return sA === "closing" ? -1 : 1; // 마감일 미정 중에서는 마감 임박 상태 먼저
+    return a.i - b.i;
+  });
+  return arr.map((x) => x.it);
+}
+function syncSortChips(){
+  $$("#sort-chips .sort-chip").forEach((b) => {
+    const on = b.dataset.sort === (state.sort || "deadline");
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
 }
 function srcLine(it){
   if (it.source === "public_data") return `<div class="src-line">공공데이터 · 기준일 ${esc(it.data_date || "")}</div>`;
@@ -3248,8 +3385,8 @@ function cardHtml(it, idPrefix, toggleKey){
           <span class="badge reg">${esc(it.region)}${it.district ? " · " + esc(it.district) : ""}</span>
           <span class="badge ${it.cat === "kid" ? "kid" : "adult"}">${it.cat === "kid" ? "어린이·가족" : (isYouth(it) ? "청년" : "성인")}</span>
         </div>
+        ${kcaDateHtml(it)}
         <div class="badges" style="margin-top:-2px;">
-          ${deadlineBadge(it)}
           ${seatBadge(it)}
           ${feeBadge(it)}
         </div>
@@ -3378,21 +3515,8 @@ function decorateFeedAdSlots(){
     slot.classList.add("has-nav");
     addBannerNav(slot, (dir) => stepFeedAdSlot(slot, dir));
   });
-  decorateSparkles();
 }
-/* v21/v22: 광고 배너(사이드바·중간·하단) + 필터 패널 전체(.filters) 반짝 스파클 ✨ 2개 장식 — 추천 클래스 배지·구/군 줄(#district-wrap)에는 넣지 않음 */
-function decorateSparkles(root){
-  $$("#side-affiliate .sa-card, #list .feed-ad, #bottom-affiliate-slot .ba-card, .filters", root || document).forEach((el) => {
-    if (el.querySelector(":scope > .kca-spark")) return;
-    ["sp1", "sp2"].forEach((cls) => {
-      const s = document.createElement("span");
-      s.className = "kca-spark " + cls;
-      s.setAttribute("aria-hidden", "true");
-      s.textContent = "✨";
-      el.appendChild(s);
-    });
-  });
-}
+/* v43: 반짝 스파클 장식은 전면 제거 — 광고 배너·필터 패널은 차분한 기본 모양만 둔다 */
 function restartFeedAdTimer(){
   if (_feedAdTimer){ clearInterval(_feedAdTimer); _feedAdTimer = null; }
   startFeedAdRotation();
@@ -3555,7 +3679,11 @@ function vacRecHtml(){
 function renderList(){
   renderRecommended();
   const list = $("#list");
-  const filtered = filteredItems();
+  /* v43: 기본 마감 임박순(또는 선택한 정렬) + 결과 개수·정렬 칩 동기화 */
+  const filtered = sortKcaItems(filteredItems(), state.sort || "deadline");
+  const cntEl = $("#list-count");
+  if (cntEl) cntEl.textContent = filtered.length.toLocaleString("ko-KR");
+  syncSortChips();
   /* v35: 🎒 겨울방학 추천 — '방학특강만 보기' ON일 때만 목록 맨 위에 1개. 이때 중간 배너(12번째 뒤)는 빼고 맨 아래 배너는 그대로 둔다. */
   const showVacRec = !!state.vacationOnly;
   if (!filtered.length) {
@@ -4252,6 +4380,14 @@ $$("#fee-row .chip").forEach((b) => {
     applyFilters();
   });
 });
+/* v43: 정렬 칩 — 마감 임박순(기본) · 접수 시작순 · 최신 등록순 */
+$$("#sort-chips .sort-chip").forEach((b) => {
+  b.addEventListener("click", () => {
+    state.sort = KCA_SORTS.indexOf(b.dataset.sort) >= 0 ? b.dataset.sort : "deadline";
+    saveState();
+    renderList();
+  });
+});
 $$("#tabbar button").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 /* v27: 찜·신청 탭 하단 문의 카드 — '각 기관 바로 확인'은 목록 탭으로 이동 */
 const contactGoList = $("#contact-go-list");
@@ -4280,7 +4416,6 @@ renderList();
 renderCalendar();
 renderSaved();
 switchTab(state.tab);
-decorateSparkles();
 
 // Service Worker 등록 (v8: 바탕화면 추가·PWA 설치 배너/버튼 UI는 제거, sw.js·manifest.json은 유지)
 if ("serviceWorker" in navigator) {
