@@ -1,15 +1,15 @@
 /* K클래스올 데이터 기준일·집계 단일 소스 — work/kclassall-reserve/sync_stats.py가
    data-1~14.js와 guide/ 폴더에서 자동 계산해 기록합니다. 직접 고치지 말고 sync_stats.py를 실행하세요. */
 window.__KCA_DATA_META__ = {
-  "data_date": "2026-12-24",
-  "updated_at": "2026-12-24T07:30:00+09:00",
+  "data_date": "2026-12-25",
+  "updated_at": "2026-12-25T07:30:00+09:00",
   "total": 981,
-  "active": 960,
-  "closed": 21,
-  "open": 773,
-  "soon": 187,
-  "upcoming": 172,
-  "closing": 11,
+  "active": 920,
+  "closed": 61,
+  "open": 734,
+  "soon": 186,
+  "upcoming": 169,
+  "closing": 10,
   "guideCount": 8,
   "sources": {
     "official": 105,
@@ -18,5 +18,5 @@ window.__KCA_DATA_META__ = {
     "평생교육진흥원": 52,
     "교육청 도서관 통합예약": 52
   },
-  "updatedLabel": "12.24 오전 7시 기준"
+  "updatedLabel": "12.25 오전 7시 기준"
 };
