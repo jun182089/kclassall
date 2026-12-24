@@ -115,6 +115,8 @@
   .stat.paid strong{color:var(--blue);}
   .stat.soon{background:var(--red-soft);color:var(--red);border-color:transparent;}
   .stat.soon strong{color:var(--red);}
+  .stat.upcoming{background:var(--blue-soft);color:var(--blue);border-color:transparent;}
+  .stat.upcoming strong{color:var(--blue);}
   h2.sec-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
   ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   li.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;}
@@ -124,6 +126,7 @@
   .c-meta b{color:var(--text);font-weight:700;}
   .c-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;vertical-align:1px;}
   .c-tag.open{background:var(--green-soft);color:var(--green);}
+  .c-tag.upcoming{background:var(--blue-soft);color:var(--blue);}
   .c-tag.soon{background:var(--red-soft);color:var(--red);}
   .c-tag.closed{background:var(--bg);color:var(--muted);border:1px solid var(--line);}
   .c-actions{display:flex;flex-wrap:wrap;gap:8px;}
@@ -166,11 +169,12 @@
     </div>
     <p class="sh-crumb"><a href="/">홈</a> › <a href="/gyeongnam/">경남</a> › <span>창원시 성산구</span></p>
     <h1 class="sh-h1">경남 창원시 성산구 무료·원데이 체험·강좌 모음</h1>
-    <p class="sh-sub">접수 중·마감 임박 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
+    <p class="sh-sub">접수 중·접수예정 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
     <div class="stats">
-      <span class="stat">접수 중·마감 임박 <strong>137</strong>건</span>
+      <span class="stat">접수 중 <strong>137</strong>건</span>
       <span class="stat free">무료 <strong>9</strong>건</span>
       <span class="stat paid">유료 <strong>128</strong>건</span>
+      <span class="stat upcoming">접수예정 <strong>0</strong>건</span>
       <span class="stat soon">마감 임박 <strong>0</strong>건</span>
       <span class="stat">마감 <strong>1</strong>건</span>
       <span class="stat">기준일 <strong>2026-12-24</strong></span>
@@ -178,11 +182,11 @@
   </header>
 
   <article class="article">
-    <p class="lead">경남 창원시 성산구에서 2026년 12월 23일 기준 신청할 수 있는 무료·원데이 체험·강좌는 모두 137건으로 무료 9건, 유료 128건입니다. 가음정평생학습센터, 사파평생학습센터, 중앙평생학습센터 등이 운영하며, 평생학습관·주민자치회 정기강좌가 많아 접수 기간이 연말까지 이어지는 경우가 있으니, 수업 요일과 실제 운영 기간을 원문 공고에서 확인하세요. 유료 강좌는 재료비·수강료가 별도로 안내되므로 신청 전 결제 금액을 확인하세요.</p>
+    <p class="lead">경남 창원시 성산구에서 2026년 12월 24일 기준 신청할 수 있는 무료·원데이 체험·강좌는 모두 137건으로 무료 9건, 유료 128건입니다. 가음정평생학습센터, 사파평생학습센터, 중앙평생학습센터 등이 운영하며, 평생학습관·주민자치회 정기강좌가 많아 접수 기간이 연말까지 이어지는 경우가 있으니, 수업 요일과 실제 운영 기간을 원문 공고에서 확인하세요. 유료 강좌는 재료비·수강료가 별도로 안내되므로 신청 전 결제 금액을 확인하세요.</p>
   </article>
 
   <section aria-label="강좌 목록">
-      <h2 class="sec-title">접수 중·마감 임박 강좌 (137건)</h2>
+      <h2 class="sec-title">접수 중 강좌 (137건)</h2>
       <ul class="courses">
       <li class="course">
         <a class="c-title" href="/class/pd_006/">(왕)초보 영어 교실</a>

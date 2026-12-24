@@ -115,6 +115,8 @@
   .stat.paid strong{color:var(--blue);}
   .stat.soon{background:var(--red-soft);color:var(--red);border-color:transparent;}
   .stat.soon strong{color:var(--red);}
+  .stat.upcoming{background:var(--blue-soft);color:var(--blue);border-color:transparent;}
+  .stat.upcoming strong{color:var(--blue);}
   h2.sec-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
   ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   li.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;}
@@ -124,6 +126,7 @@
   .c-meta b{color:var(--text);font-weight:700;}
   .c-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;vertical-align:1px;}
   .c-tag.open{background:var(--green-soft);color:var(--green);}
+  .c-tag.upcoming{background:var(--blue-soft);color:var(--blue);}
   .c-tag.soon{background:var(--red-soft);color:var(--red);}
   .c-tag.closed{background:var(--bg);color:var(--muted);border:1px solid var(--line);}
   .c-actions{display:flex;flex-wrap:wrap;gap:8px;}
@@ -166,38 +169,25 @@
     </div>
     <p class="sh-crumb"><a href="/">홈</a> › <span>충남</span></p>
     <h1 class="sh-h1">충남 무료·원데이 체험·강좌 모음</h1>
-    <p class="sh-sub">접수 중·마감 임박 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
+    <p class="sh-sub">접수 중·접수예정 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
     <div class="stats">
-      <span class="stat">접수 중·마감 임박 <strong>14</strong>건</span>
+      <span class="stat">접수 중 <strong>14</strong>건</span>
       <span class="stat free">무료 <strong>6</strong>건</span>
       <span class="stat paid">유료 <strong>8</strong>건</span>
-      <span class="stat soon">마감 임박 <strong>2</strong>건</span>
+      <span class="stat upcoming">접수예정 <strong>0</strong>건</span>
+      <span class="stat soon">마감 임박 <strong>1</strong>건</span>
       <span class="stat">마감 <strong>3</strong>건</span>
       <span class="stat">기준일 <strong>2026-12-24</strong></span>
     </div>
   </header>
 
   <article class="article">
-    <p class="lead">충남 지역에서 2026년 12월 23일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 14건으로 무료 6건, 유료 8건입니다. 천안시 성정평생학습관, 국립공주박물관, 논산시청 등이 주로 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 유료 강좌는 재료비·수강료가 별도로 안내되므로 신청 전 결제 금액을 확인하세요.</p>
+    <p class="lead">충남 지역에서 2026년 12월 24일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 14건으로 무료 6건, 유료 8건입니다. 천안시 성정평생학습관, 국립공주박물관, 논산시청 등이 주로 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 유료 강좌는 재료비·수강료가 별도로 안내되므로 신청 전 결제 금액을 확인하세요.</p>
   </article>
 
   <section aria-label="강좌 목록">
-      <h2 class="sec-title">접수 중·마감 임박 강좌 (14건)</h2>
+      <h2 class="sec-title">접수 중 강좌 (14건)</h2>
       <ul class="courses">
-      <li class="course">
-        <a class="c-title" href="/class/nb2_018/">[특별전 연계] 우리 가족 슬기로운 공작생활 - 생태계의 터전 계룡산</a>
-        <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
-          <span>기관·장소: <b>국립공주박물관</b></span>
-          <span>지역: <b>충남 공주시</b></span>
-          <span>일정: <b>접수 2026-10-19~2027-02-26 · 운영 2026-10-24~2027-02-27</b></span>
-          <span>비용: <b>무료</b></span>
-        </div>
-        <div class="c-actions">
-          <a class="c-apply" href="https://gongju.museum.go.kr/prog/eduPrgrm/kor/sub03_01/view.do?prgrmNo=1089" target="_blank" rel="noopener noreferrer">원본 신청 페이지에서 확인하기 →</a>
-          <a class="c-detail" href="/class/nb2_018/">상세 페이지 보기</a>
-        </div>
-      </li>
       <li class="course">
         <a class="c-title" href="/class/1222_a1/">(원데이클래스)글라스아트 액막이 도어벨 만들기(성인)</a>
         <div class="c-meta">
@@ -210,6 +200,20 @@
         <div class="c-actions">
           <a class="c-apply" href="https://asan.go.kr/naeil/program/?location_set=&amp;m_mode=list" target="_blank" rel="noopener noreferrer">원본 신청 페이지에서 확인하기 →</a>
           <a class="c-detail" href="/class/1222_a1/">상세 페이지 보기</a>
+        </div>
+      </li>
+      <li class="course">
+        <a class="c-title" href="/class/nb2_018/">[특별전 연계] 우리 가족 슬기로운 공작생활 - 생태계의 터전 계룡산</a>
+        <div class="c-meta">
+          <span><span class="c-tag open">접수 중</span></span>
+          <span>기관·장소: <b>국립공주박물관</b></span>
+          <span>지역: <b>충남 공주시</b></span>
+          <span>일정: <b>접수 2026-10-19~2027-02-26 · 운영 2026-10-24~2027-02-27</b></span>
+          <span>비용: <b>무료</b></span>
+        </div>
+        <div class="c-actions">
+          <a class="c-apply" href="https://gongju.museum.go.kr/prog/eduPrgrm/kor/sub03_01/view.do?prgrmNo=1089" target="_blank" rel="noopener noreferrer">원본 신청 페이지에서 확인하기 →</a>
+          <a class="c-detail" href="/class/nb2_018/">상세 페이지 보기</a>
         </div>
       </li>
       <li class="course">

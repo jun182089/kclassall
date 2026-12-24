@@ -115,6 +115,8 @@
   .stat.paid strong{color:var(--blue);}
   .stat.soon{background:var(--red-soft);color:var(--red);border-color:transparent;}
   .stat.soon strong{color:var(--red);}
+  .stat.upcoming{background:var(--blue-soft);color:var(--blue);border-color:transparent;}
+  .stat.upcoming strong{color:var(--blue);}
   h2.sec-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
   ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   li.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;}
@@ -124,6 +126,7 @@
   .c-meta b{color:var(--text);font-weight:700;}
   .c-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;vertical-align:1px;}
   .c-tag.open{background:var(--green-soft);color:var(--green);}
+  .c-tag.upcoming{background:var(--blue-soft);color:var(--blue);}
   .c-tag.soon{background:var(--red-soft);color:var(--red);}
   .c-tag.closed{background:var(--bg);color:var(--muted);border:1px solid var(--line);}
   .c-actions{display:flex;flex-wrap:wrap;gap:8px;}
@@ -166,28 +169,29 @@
     </div>
     <p class="sh-crumb"><a href="/">홈</a> › <span>인천</span></p>
     <h1 class="sh-h1">인천 무료·원데이 체험·강좌 모음</h1>
-    <p class="sh-sub">접수 중·마감 임박 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
+    <p class="sh-sub">접수 중·접수예정 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
     <div class="stats">
-      <span class="stat">접수 중·마감 임박 <strong>39</strong>건</span>
+      <span class="stat">접수 중 <strong>39</strong>건</span>
       <span class="stat free">무료 <strong>30</strong>건</span>
       <span class="stat paid">유료 <strong>9</strong>건</span>
-      <span class="stat soon">마감 임박 <strong>6</strong>건</span>
+      <span class="stat upcoming">접수예정 <strong>5</strong>건</span>
+      <span class="stat soon">마감 임박 <strong>0</strong>건</span>
       <span class="stat">마감 <strong>1</strong>건</span>
       <span class="stat">기준일 <strong>2026-12-24</strong></span>
     </div>
   </header>
 
   <article class="article">
-    <p class="lead">인천 지역에서 2026년 12월 23일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 39건으로 무료 30건, 유료 9건입니다. 인천국민안전체험관, 계양구여성회관, 인천대공원사업소 등이 주로 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
+    <p class="lead">인천 지역에서 2026년 12월 24일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 39건으로 무료 30건, 유료 9건입니다. 인천국민안전체험관, 계양구여성회관, 인천대공원사업소 등이 주로 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
   </article>
 
   <section aria-label="강좌 목록">
-      <h2 class="sec-title">접수 중·마감 임박 강좌 (39건)</h2>
+      <h2 class="sec-title">접수 중 강좌 (39건)</h2>
       <ul class="courses">
       <li class="course">
         <a class="c-title" href="/class/nb1_022/">(1월)동절기 산림치유프로그램_겨울온기숲</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>인천대공원사업소 · 인천대공원 어린이동물원</b></span>
           <span>지역: <b>인천 남동구</b></span>
           <span>일정: <b>접수 2026-12-25~2027-01-27 · 운영 2027-01-02~2027-01-30</b></span>
@@ -201,7 +205,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_023/">(1월)동절기 산림치유프로그램_소리울림숲</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>인천대공원사업소 · 인천대공원 어린이동물원</b></span>
           <span>지역: <b>인천 남동구</b></span>
           <span>일정: <b>접수 2026-12-25~2027-01-26 · 운영 2027-01-02~2027-01-29</b></span>
@@ -215,7 +219,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_024/">[검단선사박물관] 겨울방학 교육프로그램 &lt;왈강달강 석기 장인&gt; 1/5 (오전)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>검단선사박물관</b></span>
           <span>지역: <b>인천 검단구</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-01 · 운영 2027-01-05</b></span>
@@ -229,7 +233,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_025/">[검단선사박물관] 겨울방학 교육프로그램 &lt;우리동네 고고학자&gt; 1/8 (오전)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>검단선사박물관</b></span>
           <span>지역: <b>인천 검단구</b></span>
           <span>일정: <b>접수 2026-12-30~선착순 마감 · 운영 2027-01-08</b></span>
@@ -241,23 +245,9 @@
         </div>
       </li>
       <li class="course">
-        <a class="c-title" href="/class/elib_017/">[비대면] 2027년 초등 고전 인문 교실</a>
-        <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
-          <span>기관·장소: <b>인천광역시교육청화도진도서관 · 온라인 줌(zoom)</b></span>
-          <span>지역: <b>인천 제물포구</b></span>
-          <span>일정: <b>접수 2026-12-24~2027-01-13 · 운영 2027-01-16~2027-02-27</b></span>
-          <span>비용: <b>무료</b></span>
-        </div>
-        <div class="c-actions">
-          <a class="c-apply" href="https://lib.ice.go.kr/ice/module/teach/detail.do?homepage_id=h5&amp;group_idx=1&amp;category_idx=0&amp;teach_idx=9871&amp;menu_idx=92" target="_blank" rel="noopener noreferrer">원본 신청 페이지에서 확인하기 →</a>
-          <a class="c-detail" href="/class/elib_017/">상세 페이지 보기</a>
-        </div>
-      </li>
-      <li class="course">
         <a class="c-title" href="/class/elib_018/">2027년 제114회 겨울 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>인천광역시교육청화도진도서관 · 화도진도서관 평생학습1실</b></span>
           <span>지역: <b>인천 제물포구</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-13 · 운영 2027-01-18~2027-01-20</b></span>
@@ -714,6 +704,20 @@
         <div class="c-actions">
           <a class="c-apply" href="https://lib.ice.go.kr/ice/module/teach/detail.do?homepage_id=h1&amp;group_idx=15&amp;category_idx=0&amp;teach_idx=9868&amp;menu_idx=92" target="_blank" rel="noopener noreferrer">원본 신청 페이지에서 확인하기 →</a>
           <a class="c-detail" href="/class/elib_016/">상세 페이지 보기</a>
+        </div>
+      </li>
+      <li class="course">
+        <a class="c-title" href="/class/elib_017/">[비대면] 2027년 초등 고전 인문 교실</a>
+        <div class="c-meta">
+          <span><span class="c-tag open">접수 중</span></span>
+          <span>기관·장소: <b>인천광역시교육청화도진도서관 · 온라인 줌(zoom)</b></span>
+          <span>지역: <b>인천 제물포구</b></span>
+          <span>일정: <b>접수 2026-12-24~2027-01-13 · 운영 2027-01-16~2027-02-27</b></span>
+          <span>비용: <b>무료</b></span>
+        </div>
+        <div class="c-actions">
+          <a class="c-apply" href="https://lib.ice.go.kr/ice/module/teach/detail.do?homepage_id=h5&amp;group_idx=1&amp;category_idx=0&amp;teach_idx=9871&amp;menu_idx=92" target="_blank" rel="noopener noreferrer">원본 신청 페이지에서 확인하기 →</a>
+          <a class="c-detail" href="/class/elib_017/">상세 페이지 보기</a>
         </div>
       </li>
       <li class="course">

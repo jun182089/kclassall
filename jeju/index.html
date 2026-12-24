@@ -115,6 +115,8 @@
   .stat.paid strong{color:var(--blue);}
   .stat.soon{background:var(--red-soft);color:var(--red);border-color:transparent;}
   .stat.soon strong{color:var(--red);}
+  .stat.upcoming{background:var(--blue-soft);color:var(--blue);border-color:transparent;}
+  .stat.upcoming strong{color:var(--blue);}
   h2.sec-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
   ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   li.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;}
@@ -124,6 +126,7 @@
   .c-meta b{color:var(--text);font-weight:700;}
   .c-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;vertical-align:1px;}
   .c-tag.open{background:var(--green-soft);color:var(--green);}
+  .c-tag.upcoming{background:var(--blue-soft);color:var(--blue);}
   .c-tag.soon{background:var(--red-soft);color:var(--red);}
   .c-tag.closed{background:var(--bg);color:var(--muted);border:1px solid var(--line);}
   .c-actions{display:flex;flex-wrap:wrap;gap:8px;}
@@ -166,23 +169,24 @@
     </div>
     <p class="sh-crumb"><a href="/">홈</a> › <span>제주</span></p>
     <h1 class="sh-h1">제주 무료·원데이 체험·강좌 모음</h1>
-    <p class="sh-sub">접수 중·마감 임박 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
+    <p class="sh-sub">접수 중·접수예정 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
     <div class="stats">
-      <span class="stat">접수 중·마감 임박 <strong>15</strong>건</span>
+      <span class="stat">접수 중 <strong>15</strong>건</span>
       <span class="stat free">무료 <strong>15</strong>건</span>
       <span class="stat paid">유료 <strong>0</strong>건</span>
-      <span class="stat soon">마감 임박 <strong>3</strong>건</span>
+      <span class="stat upcoming">접수예정 <strong>2</strong>건</span>
+      <span class="stat soon">마감 임박 <strong>1</strong>건</span>
       <span class="stat">마감 <strong>0</strong>건</span>
       <span class="stat">기준일 <strong>2026-12-24</strong></span>
     </div>
   </header>
 
   <article class="article">
-    <p class="lead">제주 지역에서 2026년 12월 23일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 15건으로 무료 15건, 유료 0건입니다. 제남도서관, 조천읍도서관, 표선도서관 등이 주로 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
+    <p class="lead">제주 지역에서 2026년 12월 24일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 15건으로 무료 15건, 유료 0건입니다. 제남도서관, 조천읍도서관, 표선도서관 등이 주로 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
   </article>
 
   <section aria-label="강좌 목록">
-      <h2 class="sec-title">접수 중·마감 임박 강좌 (15건)</h2>
+      <h2 class="sec-title">접수 중 강좌 (15건)</h2>
       <ul class="courses">
       <li class="course">
         <a class="c-title" href="/class/pd_002/">토요 시네마</a>
@@ -201,7 +205,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb2_064/">(초등3~6학년) 표선도서관 재능기부 프로그램 &#x27;도전! 영어 원서 한 권 읽기&#x27;</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>표선도서관</b></span>
           <span>지역: <b>제주 서귀포시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-13 · 운영 2027-01-19~2027-02-25</b></span>
@@ -215,7 +219,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb2_063/">2027년 기적의도서관 &#x27;노수미 작가와 함께하는 겨울방학 글쓰기 교실&#x27;</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서귀포기적의도서관</b></span>
           <span>지역: <b>제주 서귀포시</b></span>
           <span>일정: <b>접수 2027-01-05~2027-01-18 · 운영 2027-01-19~2027-01-22</b></span>

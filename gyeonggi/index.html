@@ -115,6 +115,8 @@
   .stat.paid strong{color:var(--blue);}
   .stat.soon{background:var(--red-soft);color:var(--red);border-color:transparent;}
   .stat.soon strong{color:var(--red);}
+  .stat.upcoming{background:var(--blue-soft);color:var(--blue);border-color:transparent;}
+  .stat.upcoming strong{color:var(--blue);}
   h2.sec-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
   ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   li.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;}
@@ -124,6 +126,7 @@
   .c-meta b{color:var(--text);font-weight:700;}
   .c-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;vertical-align:1px;}
   .c-tag.open{background:var(--green-soft);color:var(--green);}
+  .c-tag.upcoming{background:var(--blue-soft);color:var(--blue);}
   .c-tag.soon{background:var(--red-soft);color:var(--red);}
   .c-tag.closed{background:var(--bg);color:var(--muted);border:1px solid var(--line);}
   .c-actions{display:flex;flex-wrap:wrap;gap:8px;}
@@ -166,23 +169,24 @@
     </div>
     <p class="sh-crumb"><a href="/">홈</a> › <span>경기</span></p>
     <h1 class="sh-h1">경기 무료·원데이 체험·강좌 모음</h1>
-    <p class="sh-sub">접수 중·마감 임박 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
+    <p class="sh-sub">접수 중·접수예정 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
     <div class="stats">
-      <span class="stat">접수 중·마감 임박 <strong>138</strong>건</span>
+      <span class="stat">접수 중 <strong>138</strong>건</span>
       <span class="stat free">무료 <strong>128</strong>건</span>
       <span class="stat paid">유료 <strong>10</strong>건</span>
-      <span class="stat soon">마감 임박 <strong>110</strong>건</span>
+      <span class="stat upcoming">접수예정 <strong>106</strong>건</span>
+      <span class="stat soon">마감 임박 <strong>4</strong>건</span>
       <span class="stat">마감 <strong>1</strong>건</span>
       <span class="stat">기준일 <strong>2026-12-24</strong></span>
     </div>
   </header>
 
   <article class="article">
-    <p class="lead">경기 지역에서 2026년 12월 23일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 138건으로 무료 128건, 유료 10건입니다. 수지도서관, 수원시 평생학습관, 경기도교육청성남도서관 등이 주로 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
+    <p class="lead">경기 지역에서 2026년 12월 24일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 138건으로 무료 128건, 유료 10건입니다. 수지도서관, 수원시 평생학습관, 경기도교육청성남도서관 등이 주로 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
   </article>
 
   <section aria-label="강좌 목록">
-      <h2 class="sec-title">접수 중·마감 임박 강좌 (138건)</h2>
+      <h2 class="sec-title">접수 중 강좌 (138건)</h2>
       <ul class="courses">
       <li class="course">
         <a class="c-title" href="/class/pd_001/">노래교실</a>
@@ -243,7 +247,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi15/">2027년 겨울 남사도서관 고학년 독서교실 : 고전 명작 속으로 풍덩! 제대로 이해하고, 마음껏 쓰는 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>남사도서관 · 남사도서관 2층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-11~2027-01-15</b></span>
@@ -257,7 +261,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi16/">2027년 겨울 남사도서관 저학년 독서교실 : 내 마음이 쑥쑥 자라는 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>남사도서관 · 남사도서관 2층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-11~2027-01-15</b></span>
@@ -271,7 +275,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi55/">2027년 겨울 동천도서관 고학년 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>동천도서관 · 동천도서관 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-11~2027-01-15</b></span>
@@ -285,7 +289,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi56/">2027년 겨울 동천도서관 저학년 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>동천도서관 · 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-11~2027-01-15</b></span>
@@ -299,7 +303,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg05/">[방학특강] 동화나라 요리여행(초등 1~2학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>복정도서관 · 복정도서관 문화교실(4층)</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-03 · 운영 2027-01-11~2027-01-14</b></span>
@@ -313,7 +317,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi80/">2027년 겨울 보라도서관 고학년 방학특강</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>보라도서관 · 보라도서관 지하1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-02 · 운영 2027-01-12~2027-01-15</b></span>
@@ -327,7 +331,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi81/">2027년 겨울 보라도서관 저학년 방학특강</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>보라도서관 · 보라도서관 지하1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-02 · 운영 2027-01-12~2027-01-15</b></span>
@@ -341,7 +345,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi03/">2027년 양지해밀도서관 고학년 겨울방학특강- AI 상상력 창작소 &lt;상상은 내가, 표현은 AI와 함께)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>양지해밀도서관 · 양지해밀도서관 2층 컴퓨터실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-14 · 운영 2027-01-12~2027-01-15</b></span>
@@ -355,7 +359,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi36/">[2027년 수지도서관 메이커스페이스 겨울방학] 쓱쓱 그리고 꾹! 「디지털드로잉 커스텀 티셔츠」</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 메이커스페이스</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-05 · 운영 2027-01-12~2027-01-15</b></span>
@@ -369,7 +373,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg15/">[분당도서관 겨울방학특강] 나도 뮤직 크리에이터! - AI로 만드는 나만의 노래(초3~4)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>분당도서관 · 분당도서관 제2문화교실(2층)</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-03 · 운영 2027-01-12~2027-01-21</b></span>
@@ -383,7 +387,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi76/">2027 겨울 고학년 독서교실 모집 안내 「책으로 상상하고 손으로 짓는 작은 세상」 2027. 1. 18.~ 1. 22.(금), 14시~16시</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>흥덕도서관 · 흥덕도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-06 · 운영 2027-01-18~2027-01-22</b></span>
@@ -397,7 +401,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi77/">2027 겨울 저학년 독서교실 모집 안내 「나와 친구의 마음을 발견하는 문해력 책놀이」 2027. 1. 18.(월)~ 1. 22.(금), 10~12시</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>흥덕도서관 · 흥덕도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-06 · 운영 2027-01-18~2027-01-22</b></span>
@@ -411,7 +415,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi70/">2027년 겨울 고학년 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>모현도서관 · 모현도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-17 · 운영 2027-01-18~2027-01-22</b></span>
@@ -425,7 +429,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi78/">2027년 겨울 보라도서관 고학년 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>보라도서관 · 보라도서관 지하1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-18~2027-01-22</b></span>
@@ -439,7 +443,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi79/">2027년 겨울 보라도서관 저학년 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>보라도서관 · 보라도서관 지하1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-18~2027-01-22</b></span>
@@ -453,7 +457,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi71/">2027년 겨울 저학년 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>모현도서관 · 모현도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-17 · 운영 2027-01-18~2027-01-22</b></span>
@@ -467,7 +471,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi52/">2027년 보정도서관 겨울 고학년 독서교실(초등 3-5학년) - 그림책 연극 교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>보정도서관 · 보정도서관 시청각실(4층)</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-08 · 운영 2027-01-18~2027-01-22</b></span>
@@ -481,7 +485,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi51/">2027년 보정도서관 겨울 저학년 독서교실(초등 1-3학년) - 그림책 똑똑, 문해력 팡팡!</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>보정도서관 · 보정도서관 시청각실(4층)</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-08 · 운영 2027-01-18~2027-01-22</b></span>
@@ -495,7 +499,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi23/">2027년 수지도서관 겨울 고학년 독서교실 (초3~6학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-18~2027-01-22</b></span>
@@ -509,7 +513,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi24/">2027년 수지도서관 겨울 저학년 독서교실 (초1~2학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-18~2027-01-22</b></span>
@@ -523,7 +527,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi26/">2027년 용인중앙도서관 겨울 독서교실 초1~2학년</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>용인중앙도서관 · 중앙 어린이도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-03 · 운영 2027-01-18~2027-01-22</b></span>
@@ -537,7 +541,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi25/">2027년 용인중앙도서관 겨울 독서교실 초3~4학년</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>용인중앙도서관 · 중앙 어린이도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-03 · 운영 2027-01-18~2027-01-22</b></span>
@@ -551,7 +555,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg08/">[2027 겨울방학특강] 그림책과 함께하는 로봇코딩</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서현도서관 · 서현도서관 제1문화교실(지하 1층)</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-04~2027-01-15 · 운영 2027-01-18~2027-01-21</b></span>
@@ -565,7 +569,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi13/">2027년 겨울 남사도서관 고학년 방학특강 : 슬기로운 경제생활 (나도 기업가!)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>남사도서관 · 남사도서관 2층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-13 · 운영 2027-01-19~2027-01-22</b></span>
@@ -579,7 +583,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi14/">2027년 겨울 남사도서관 저학년 방학특강 : 과학으로 놀자! 실험왕 도전</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>남사도서관 · 남사도서관 2층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-13 · 운영 2027-01-19~2027-01-22</b></span>
@@ -593,7 +597,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi53/">2027년 겨울 동천도서관 고학년 방학특강</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>동천도서관 · 동천도서관 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-19~2027-01-22</b></span>
@@ -607,7 +611,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi54/">2027년 겨울 동천도서관 저학년 방학특강</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>동천도서관 · 동천도서관 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-19~2027-01-22</b></span>
@@ -621,7 +625,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi37/">2027년 기흥도서관 겨울방학 고학년 방학특강(초3~5)-세계문화 유산 : 세계를 사로잡은 아주 특별한 것들</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>기흥도서관 · 기흥도서관 별관 1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-19~2027-01-22</b></span>
@@ -635,7 +639,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi38/">2027년 기흥도서관 겨울방학 저학년 방학특강(초1~2)-출동! 그림책 히어로 지구를 지켜라</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>기흥도서관 · 기흥도서관 별관 1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-19~2027-01-22</b></span>
@@ -649,7 +653,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi74/">2027년 영덕도서관 겨울 고학년 방학특강 「경제, 이렇게 재밌어도 돼?」</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>영덕도서관 · 영덕도서관 2층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-19 · 운영 2027-01-19~2027-01-22</b></span>
@@ -663,7 +667,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi72/">2027년 영덕도서관 겨울 저학년 방학특강 「호기심 톡톡! 과학 탐험대」</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>영덕도서관 · 영덕도서관 2층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-19 · 운영 2027-01-19~2027-01-22</b></span>
@@ -677,7 +681,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi58/">2027년 포곡도서관 저학년 겨울 방학특강</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>포곡도서관 · B1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-15 · 운영 2027-01-19~2027-01-22</b></span>
@@ -691,7 +695,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg10/">[2027년 겨울방학특강] 아는 만큼 보인다! 박물관 속 작은 유물, 거대한 역사</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수정도서관 · 수정도서관 1층 세미나실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-14 · 운영 2027-01-19~2027-01-22</b></span>
@@ -705,7 +709,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi35/">[2027년 수지도서관 메이커스페이스 겨울방학] 사진 속 내가 캐릭터가 된다 「내사진으로 이모티콘 &amp; 3D피규어까지」 A팀</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 메이커스페이스</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-08 · 운영 2027-01-19~2027-01-20</b></span>
@@ -719,7 +723,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_002/">겨울 그림책 미술 놀이터</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청과천도서관</b></span>
           <span>지역: <b>경기 과천시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-13 · 운영 2027-01-19~2027-01-21</b></span>
@@ -733,7 +737,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi60/">고학년 방학특강 : 곤충탐험대, 책과 함께 떠나는 생태여행</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서농도서관 · 서농도서관 3층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-12 · 운영 2027-01-19~2027-01-22</b></span>
@@ -747,7 +751,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi08/">나만의 윈터송 만들기: 작사·작곡 클래스 (고학년 방학특강)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>상현도서관 · 상현도서관 4층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-19~2027-01-22</b></span>
@@ -761,7 +765,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_005/">빛과 색으로 만나는 그림책 공예실 (냅킨캔버스조명만들기)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-19~2027-01-20</b></span>
@@ -775,7 +779,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi61/">저학년 방학특강 : 동화나라 요리여행</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서농도서관 · 서농도서관 3층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-12 · 운영 2027-01-19~2027-01-22</b></span>
@@ -789,7 +793,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_001/">책으로 놀고, 몸으로 표현하고!</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청과천도서관</b></span>
           <span>지역: <b>경기 과천시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-13 · 운영 2027-01-19~2027-01-21</b></span>
@@ -803,7 +807,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi07/">향기로 읽는 책, 오감으로 떠나는 힐링여행 (저학년 방학특강)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>상현도서관 · 상현도서관 4층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-19~2027-01-22</b></span>
@@ -817,7 +821,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_gy02/">2027년 겨울방학 책이랑 놀자</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>높빛도서관 · 높빛도서관 1층 동아리방</b></span>
           <span>지역: <b>경기 고양시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-18 · 운영 2027-01-20~2027-02-10</b></span>
@@ -831,7 +835,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi34/">[2027년 수지도서관 메이커스페이스 겨울방학] 사진 속 내가 캐릭터가 된다 「내사진으로 이모티콘 &amp; 3D피규어까지」 B팀</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 메이커스페이스</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-08 · 운영 2027-01-21~2027-01-22</b></span>
@@ -845,7 +849,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_004/">책과 함께 맛보는 요리 속의 과학 실험</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-21~2027-01-22</b></span>
@@ -859,7 +863,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_008/">한 수 앞을 생각하는 멘사 보드게임</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청김포도서관</b></span>
           <span>지역: <b>경기 김포시</b></span>
           <span>일정: <b>접수 2027-01-05~2027-01-21 · 운영 2027-01-21~2027-01-22</b></span>
@@ -873,7 +877,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi31/">[2027년 수지도서관 메이커스페이스 겨울방학] 새해를 여는 행운의 문걸이 「3D펜 도어 걸이」 A팀</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 메이커스페이스</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-12 · 운영 2027-01-23~2027-01-23</b></span>
@@ -887,7 +891,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_011/">책이랑 뒹굴뒹굴 신체 표현 놀이</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관 · 경기도교육청성남도서관 강의실 채움</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-23~2027-01-30</b></span>
@@ -901,7 +905,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi65/">2027년 구성도서관 겨울 고학년 독서교실 「책장을 넘기면 세계사가 열린다」초등4~6학년 *학생 ID로 접수*</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>구성도서관 · 구성도서관 지하 1층 커뮤니티실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-15 · 운영 2027-01-25~2027-01-29</b></span>
@@ -915,7 +919,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi66/">2027년 구성도서관 겨울 저학년 독서교실 「와글와글 옛이야기 역사 놀이터」초등1~3학년 *학생 ID로 접수*</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>구성도서관 · 구성도서관 지하 1층 커뮤니티실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-15 · 운영 2027-01-25~2027-01-29</b></span>
@@ -929,7 +933,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi40/">2027년 기흥도서관 겨울방학 고학년(초3~5학년)독서교실- 겨울방학 책 탐험대 : 읽고, 쓰고, 당당하게 말하기</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>기흥도서관 · 기흥도서관 별관 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-25~2027-01-29</b></span>
@@ -943,7 +947,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi39/">2027년 기흥도서관 겨울방학 저학년 독서교실(초1~2학년)-그림으로 만나는 우리역사 : 선사시대부터 조선시대</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>기흥도서관 · 기흥도서관 별관 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-25~2027-01-29</b></span>
@@ -957,7 +961,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi69/">2027년 영덕도서관 겨울 고학년 독서교실 「생각을 그리는 가치 있는 독서 미술」</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>영덕도서관 · 영덕도서관 2층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-24 · 운영 2027-01-25~2027-01-29</b></span>
@@ -971,7 +975,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi68/">2027년 영덕도서관 겨울 고학년 독서교실 「호랑이도 깜짝! 신나는 옛 이야기 교실」</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>영덕도서관 · 영덕도서관 2층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-24 · 운영 2027-01-25~2027-01-29</b></span>
@@ -985,7 +989,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi57/">2027년 포곡도서관 고학년 겨울 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>포곡도서관 · B1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-15 · 운영 2027-01-25~2027-01-29</b></span>
@@ -999,7 +1003,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi59/">2027년 포곡도서관 저학년 겨울 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>포곡도서관 · B1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-15 · 운영 2027-01-25~2027-01-29</b></span>
@@ -1013,7 +1017,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi05/">K-컬처, 신나는 우리 역사 탐험대 (저학년 독서교실)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>상현도서관 · 상현도서관 4층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-25~2027-01-29</b></span>
@@ -1027,7 +1031,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg09/">[2027 겨울방학특강] AI시대의 어린이 철학교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서현도서관 · 서현도서관 제2문화교실(2층)</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-04~2027-01-15 · 운영 2027-01-25~2027-01-28</b></span>
@@ -1041,7 +1045,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg11/">[겨울방학특강] 슬기로운 경제생활</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>판교도서관 · 판교도서관 제2문화교실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-13 · 운영 2027-01-25~2027-01-28</b></span>
@@ -1055,7 +1059,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi62/">고학년 독서교실 : 고전 명작 탐험대 출발!</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서농도서관 · 서농도서관 3층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-12 · 운영 2027-01-25~2027-01-29</b></span>
@@ -1069,7 +1073,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi06/">생각이 자라는 똑똑한 보드게임 경제 놀이터 (고학년 독서교실)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>상현도서관 · 상현도서관 4층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-25~2027-01-29</b></span>
@@ -1083,7 +1087,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi67/">저학년 독서교실 : 에너지 팡팡! 북스포츠 챌린지</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서농도서관 · 서농도서관 3층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-12 · 운영 2027-01-25~2027-01-29</b></span>
@@ -1097,7 +1101,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi73/">2027 겨울 고학년 방학특강 모집 안내 「언플러그드 SW플레이랩 놀이로 배우는 코딩 원리」 2027. 1. 26.(화) ~ 1. 29.(금), 14~16시</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>흥덕도서관 · 흥덕도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-17 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1111,7 +1115,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi75/">2027 겨울 저학년 방학특강 모집안내 「반짝이는 겨울방학, 나와 지구를 위한 착한공예 만들기 」 2027. 1. 26.(화) ~ 1. 29.(금), 10~12시</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>흥덕도서관 · 흥덕도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-17 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1125,7 +1129,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_007/">2027년 겨울 독서교실(남학생)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1139,7 +1143,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_013/">2027년 겨울 독서교실(여학생)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관 · 경기도교육청성남도서관 강의실 채움</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1153,7 +1157,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_011/">2027년 겨울독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청김포도서관</b></span>
           <span>지역: <b>경기 김포시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-21 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1167,7 +1171,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi50/">2027년 보정도서관 겨울 고학년 방학특강(초등 4-6학년) - 보드게임으로 키우는 경제머니(Money) 브레인</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>보정도서관 · 보정도서관 시청각실(4층)</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-08 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1181,7 +1185,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi49/">2027년 보정도서관 겨울 저학년 방학특강(초등1-3학년) - 핑퐁! 그림책 문해력 탐험대</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>보정도서관 · 보정도서관 시청각실(4층)</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-08 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1195,7 +1199,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi28/">2027년 용인중앙도서관 겨울 방학특강 초1~2학년</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>용인중앙도서관 · 중앙 어린이도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-03 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1209,7 +1213,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi27/">2027년 용인중앙도서관 겨울 방학특강 초3~5학년</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>용인중앙도서관 · 중앙 어린이도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-03 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1223,7 +1227,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi02/">2027년 이동꿈틀도서관 겨울 저학년 독서교실 - 나와 너, 그리고 우리</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>이동꿈틀도서관 · 이동꿈틀도서관 2층 세미나실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-21 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1237,7 +1241,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi01/">2027년 이동꿈틀도서관 겨울방학 방학특강 - 우리동네 곤충 탐험대</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>이동꿈틀도서관 · 이동꿈틀도서관 2층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-21 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1251,7 +1255,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi33/">[2027년 수지도서관 메이커스페이스 겨울방학] 본편보다 짜릿한 1분 「AI 영화 예고편 프로젝트」</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 메이커스페이스</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-15 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1265,7 +1269,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg07/">[겨울 독서교실] 마음탐험대 - 체험하는 미술테라피</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수정도서관 · 수정도서관 1층 세미나실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-13~2027-01-20 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1279,7 +1283,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg14/">[겨울방학특강] 그림책으로 만나는 초록 지구 이야기</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>판교어린이도서관 · 판교어린이도서관 3층 세미나실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-13 · 운영 2027-01-26~2027-01-28</b></span>
@@ -1293,7 +1297,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi12/">[동백] 2027년 겨울 고학년 방학특강</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>동백도서관 · 지하 1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-26 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1307,7 +1311,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi11/">[동백] 2027년 겨울 저학년 방학특강</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>동백도서관 · 지하 1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-26 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1321,7 +1325,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg06/">[방학특강] 곤충 탐험대(초등 3~5학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>복정도서관 · 복정도서관 다목적실(4층)</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-03 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1335,7 +1339,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi48/">고학년 방학특강 *학생ID로 신청</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>청덕도서관 · 청덕도서관 3층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-17 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1349,7 +1353,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_009/">그림책과 함께하는 AI 애니메이션 만들기</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청김포도서관</b></span>
           <span>지역: <b>경기 김포시</b></span>
           <span>일정: <b>접수 2027-01-05~2027-01-26 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1363,7 +1367,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi47/">저학년 방학특강 *학생ID로 신청</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>청덕도서관 · 청덕도서관 3층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-17 · 운영 2027-01-26~2027-01-29</b></span>
@@ -1377,7 +1381,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_006/">책 속 환경 이야기를 담은 작은 세상, 미니어처 만들기</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-26~2027-01-27</b></span>
@@ -1391,7 +1395,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi21/">2027년 수지도서관 겨울 고학년 방학특강 (초3~6학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-27~2027-01-30</b></span>
@@ -1405,7 +1409,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi22/">2027년 수지도서관 겨울 저학년 방학특강 (초1~2학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-13 · 운영 2027-01-27~2027-01-30</b></span>
@@ -1419,7 +1423,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg12/">[겨울방학특강] 신나는 과학탐험대</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>판교도서관 · 판교도서관 제1문화교실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-13 · 운영 2027-02-01~2027-02-04</b></span>
@@ -1433,7 +1437,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg13/">[겨울방학특강] 향기로 읽는 책, 오감으로 떠나는 힐링여행</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>판교도서관 · 판교도서관 제2문화교실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-13 · 운영 2027-02-01~2027-02-04</b></span>
@@ -1447,7 +1451,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi10/">[동백] 2027년 겨울 고학년 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>동백도서관 · 지하 1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-02-01 · 운영 2027-02-01~2027-02-05</b></span>
@@ -1461,7 +1465,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi09/">[동백] 2027년 겨울 저학년 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>동백도서관 · 지하 1층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-02-01 · 운영 2027-02-01~2027-02-05</b></span>
@@ -1475,7 +1479,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi46/">고학년 독서교실 *학생ID로 신청</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>청덕도서관 · 청덕도서관 3층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-17 · 운영 2027-02-01~2027-02-05</b></span>
@@ -1489,7 +1493,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi45/">저학년 독서교실 *학생ID로 신청</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>청덕도서관 · 청덕도서관 3층 시청각실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-17 · 운영 2027-02-01~2027-02-05</b></span>
@@ -1503,7 +1507,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi63/">2027년 구성도서관 겨울 고학년 방학특강 「글 심폐소생 프로젝트」초등4~6학년 *학생 ID로 접수*</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>구성도서관 · 구성도서관 지하 1층 커뮤니티실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-15 · 운영 2027-02-02~2027-02-05</b></span>
@@ -1517,7 +1521,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi64/">2027년 구성도서관 겨울 저학년 방학특강 「이야기를 읽고, 마음을 짓다」초등1~3학년 *학생 ID로 접수*</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>구성도서관 · 구성도서관 지하 1층 커뮤니티실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-15 · 운영 2027-02-02~2027-02-05</b></span>
@@ -1531,7 +1535,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi04/">2027년 양지해밀도서관 저학년 독서교실- 그림책으로 떠나는 K 컬처 탐험대</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>양지해밀도서관 · 양지해밀도서관 2층 세미나실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-31 · 운영 2027-02-02~2027-02-05</b></span>
@@ -1545,7 +1549,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_010/">무료인 줄 알았는데 저작권에 걸린다고?</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청김포도서관</b></span>
           <span>지역: <b>경기 김포시</b></span>
           <span>일정: <b>접수 2027-01-05~2027-01-31 · 운영 2027-02-02~2027-02-03</b></span>
@@ -1559,7 +1563,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi29/">[2027년 수지도서관 메이커스페이스 겨울방학] 새학기 내 시간을 부탁해 「3D펜 동물모양 시계」</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 메이커스페이스</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-12 · 운영 2027-02-11~2027-02-12</b></span>
@@ -1573,7 +1577,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi44/">2027년 성복도서관 겨울 저학년 방학특강(초1-2) - 우리는 씨앗</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>성복도서관 · 성복도서관 다목적실 지하1층</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-18 · 운영 2027-02-13~2027-02-13</b></span>
@@ -1587,7 +1591,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi30/">[2027년 수지도서관 메이커스페이스 겨울방학] 새해를 여는 행운의 문걸이 「3D펜 도어 걸이」 B팀</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 메이커스페이스</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-12 · 운영 2027-02-13~2027-02-13</b></span>
@@ -1601,7 +1605,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi41/">2027년 성복도서관 겨울 고학년 독서교실(초3-4) - 초등 독서토론교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>성복도서관 · 성복도서관 다목적실 지하1층</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-18 · 운영 2027-02-15~2027-02-19</b></span>
@@ -1615,7 +1619,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi42/">2027년 성복도서관 겨울 저학년 독서교실(초1-2) - 내 말이 글이 되는 그림책 한 권</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>성복도서관 · 성복도서관 다목적실 지하1층</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-18 · 운영 2027-02-15~2027-02-19</b></span>
@@ -1629,7 +1633,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi32/">[2027년 수지도서관 메이커스페이스 겨울방학] 응답하라 2037! 「미래 우주탐사 대작전」</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 수지도서관 3층 메이커스페이스</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-22 · 운영 2027-02-16~2027-02-19</b></span>
@@ -1643,7 +1647,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi19/">[신봉] 2027년 신봉도서관 겨울 고학년 방학특강 (초등 3~6학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 신봉도서관 1층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-31 · 운영 2027-02-16~2027-02-19</b></span>
@@ -1657,7 +1661,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi20/">[신봉] 2027년 신봉도서관 겨울 저학년 방학특강 (초등 1~2학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 신봉도서관 1층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-31 · 운영 2027-02-16~2027-02-19</b></span>
@@ -1671,7 +1675,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_012/">꿀꺽 코딩 엔트리</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청김포도서관 · 경기도교육청김포도서관 강의실(1층)</b></span>
           <span>지역: <b>경기 김포시</b></span>
           <span>일정: <b>접수 2027-01-05~2027-01-31 · 운영 2027-02-16~2027-02-19</b></span>
@@ -1685,7 +1689,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi43/">2027년 성복도서관 겨울 고학년 방학특강(초3-4) - 아는 것이 힘이다</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>성복도서관 · 성복도서관 다목적실 지하1층</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-18 · 운영 2027-02-20~2027-02-20</b></span>
@@ -1699,7 +1703,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi17/">[신봉] 2027년 신봉도서관 겨울 고학년 독서교실 (초등 4~6학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 신봉도서관 1층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-31 · 운영 2027-02-22~2027-02-26</b></span>
@@ -1713,7 +1717,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex2_yi18/">[신봉] 2027년 신봉도서관 겨울 저학년 독서교실 (초등 1~3학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수지도서관 · 신봉도서관 1층 다목적실</b></span>
           <span>지역: <b>경기 용인시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-31 · 운영 2027-02-22~2027-02-26</b></span>

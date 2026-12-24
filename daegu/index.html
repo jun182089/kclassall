@@ -115,6 +115,8 @@
   .stat.paid strong{color:var(--blue);}
   .stat.soon{background:var(--red-soft);color:var(--red);border-color:transparent;}
   .stat.soon strong{color:var(--red);}
+  .stat.upcoming{background:var(--blue-soft);color:var(--blue);border-color:transparent;}
+  .stat.upcoming strong{color:var(--blue);}
   h2.sec-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
   ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   li.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;}
@@ -124,6 +126,7 @@
   .c-meta b{color:var(--text);font-weight:700;}
   .c-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;vertical-align:1px;}
   .c-tag.open{background:var(--green-soft);color:var(--green);}
+  .c-tag.upcoming{background:var(--blue-soft);color:var(--blue);}
   .c-tag.soon{background:var(--red-soft);color:var(--red);}
   .c-tag.closed{background:var(--bg);color:var(--muted);border:1px solid var(--line);}
   .c-actions{display:flex;flex-wrap:wrap;gap:8px;}
@@ -166,42 +169,29 @@
     </div>
     <p class="sh-crumb"><a href="/">홈</a> › <span>대구</span></p>
     <h1 class="sh-h1">대구 무료·원데이 체험·강좌 모음</h1>
-    <p class="sh-sub">접수 중·마감 임박 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
+    <p class="sh-sub">접수 중·접수예정 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
     <div class="stats">
-      <span class="stat">접수 중·마감 임박 <strong>70</strong>건</span>
+      <span class="stat">접수 중 <strong>70</strong>건</span>
       <span class="stat free">무료 <strong>45</strong>건</span>
       <span class="stat paid">유료 <strong>25</strong>건</span>
-      <span class="stat soon">마감 임박 <strong>9</strong>건</span>
+      <span class="stat upcoming">접수예정 <strong>8</strong>건</span>
+      <span class="stat soon">마감 임박 <strong>0</strong>건</span>
       <span class="stat">마감 <strong>0</strong>건</span>
       <span class="stat">기준일 <strong>2026-12-24</strong></span>
     </div>
   </header>
 
   <article class="article">
-    <p class="lead">대구 지역에서 2026년 12월 23일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 70건으로 무료 45건, 유료 25건입니다. 남구대명어울림도서관, 칠금평생교육원, 대구광역시립 북부도서관 등이 주로 운영하며, 도서관·박물관·청년센터·평생교육기관 공고가 섞여 있어 접수 시작일과 마감일을 강좌별로 확인해야 합니다. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
+    <p class="lead">대구 지역에서 2026년 12월 24일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 70건으로 무료 45건, 유료 25건입니다. 남구대명어울림도서관, 칠금평생교육원, 대구광역시립 북부도서관 등이 주로 운영하며, 도서관·박물관·청년센터·평생교육기관 공고가 섞여 있어 접수 시작일과 마감일을 강좌별로 확인해야 합니다. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
   </article>
 
   <section aria-label="강좌 목록">
-      <h2 class="sec-title">접수 중·마감 임박 강좌 (70건)</h2>
+      <h2 class="sec-title">접수 중 강좌 (70건)</h2>
       <ul class="courses">
-      <li class="course">
-        <a class="c-title" href="/class/elib_038/">2027년 겨울방학 독서교실-곤충탐험대</a>
-        <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
-          <span>기관·장소: <b>남구대명어울림도서관 · 남구대명어울림도서관 3층 다목적강당</b></span>
-          <span>지역: <b>대구 남구</b></span>
-          <span>일정: <b>접수 2026-12-24~2027-01-07 · 운영 2027-01-08~2027-01-22</b></span>
-          <span>비용: <b>무료</b></span>
-        </div>
-        <div class="c-actions">
-          <a class="c-apply" href="https://library.daegu.go.kr/namdm/module/course/detail.do?menu_idx=94&amp;crsUid=01MA0MMKG05JHNQK8XN1T5D5PK&amp;searchCate1=16&amp;homepage_id=h35&amp;groupUid=5&amp;ctgryUid=7&amp;lclsfUid=16" target="_blank" rel="noopener noreferrer">원본 신청 페이지에서 확인하기 →</a>
-          <a class="c-detail" href="/class/elib_038/">상세 페이지 보기</a>
-        </div>
-      </li>
       <li class="course">
         <a class="c-title" href="/class/elib_042/">2027년 겨울방학 특강- 출동! 미스터리 과학수사대(고학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>남구대명어울림도서관</b></span>
           <span>지역: <b>대구 남구</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-11 · 운영 2027-01-12~2027-01-15</b></span>
@@ -215,7 +205,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_043/">2027년 겨울방학 특강- 출동! 미스터리 과학수사대(저학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>남구대명어울림도서관</b></span>
           <span>지역: <b>대구 남구</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-11 · 운영 2027-01-12~2027-01-15</b></span>
@@ -229,7 +219,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_046/">2027년 달서영어도서관 겨울 독서교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>달서구립 달서영어도서관 · 달서구립 달서영어도서관 3층 프로그램실 2</b></span>
           <span>지역: <b>대구 달서구</b></span>
           <span>일정: <b>접수 2027-01-05~2027-01-11 · 운영 2027-01-19~2027-01-21</b></span>
@@ -243,7 +233,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_048/">복슬복슬 양키링 만들기</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대구광역시립 북부도서관 · 대구광역시립 북부도서관 1강좌실</b></span>
           <span>지역: <b>대구 북구</b></span>
           <span>일정: <b>접수 2026-12-30~2027-01-09 · 운영 2027-01-20~2027-01-20</b></span>
@@ -257,7 +247,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_050/">(봄)놀자! 영어 그림책</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대구광역시립 북부도서관 · 대구광역시립 북부도서관 2강좌실</b></span>
           <span>지역: <b>대구 북구</b></span>
           <span>일정: <b>접수 2027-01-14~2027-01-20 · 운영 2027-02-16~2027-02-19</b></span>
@@ -271,7 +261,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_051/">(봄)독서로 키우는 자신만만 발표력</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대구광역시립 북부도서관 · 대구광역시립 북부도서관 2강좌실</b></span>
           <span>지역: <b>대구 북구</b></span>
           <span>일정: <b>접수 2027-01-14~2027-01-20 · 운영 2027-02-16~2027-02-19</b></span>
@@ -285,7 +275,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_052/">(봄)봄방학 고전 챌린지</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대구광역시립 북부도서관 · 대구광역시립 북부도서관 3강좌실</b></span>
           <span>지역: <b>대구 북구</b></span>
           <span>일정: <b>접수 2027-01-14~2027-01-20 · 운영 2027-02-16~2027-02-19</b></span>
@@ -299,7 +289,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_053/">(봄)어린이 금융교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대구광역시립 북부도서관 · 대구광역시립 북부도서관 3강좌실</b></span>
           <span>지역: <b>대구 북구</b></span>
           <span>일정: <b>접수 2027-01-14~2027-01-20 · 운영 2027-02-16~2027-02-19</b></span>
@@ -924,6 +914,20 @@
         <div class="c-actions">
           <a class="c-apply" href="https://library.daegu.go.kr/namdm/module/course/detail.do?menu_idx=32&amp;crsUid=01M9VK3VZ5F6YDH2WRJJGCWQS0&amp;searchCate1=17&amp;homepage_id=h35&amp;groupUid=4&amp;ctgryUid=01M9VF6YM1NBBJ6F67BKMBRBB9&amp;lclsfUid=17" target="_blank" rel="noopener noreferrer">원본 신청 페이지에서 확인하기 →</a>
           <a class="c-detail" href="/class/elib_035/">상세 페이지 보기</a>
+        </div>
+      </li>
+      <li class="course">
+        <a class="c-title" href="/class/elib_038/">2027년 겨울방학 독서교실-곤충탐험대</a>
+        <div class="c-meta">
+          <span><span class="c-tag open">접수 중</span></span>
+          <span>기관·장소: <b>남구대명어울림도서관 · 남구대명어울림도서관 3층 다목적강당</b></span>
+          <span>지역: <b>대구 남구</b></span>
+          <span>일정: <b>접수 2026-12-24~2027-01-07 · 운영 2027-01-08~2027-01-22</b></span>
+          <span>비용: <b>무료</b></span>
+        </div>
+        <div class="c-actions">
+          <a class="c-apply" href="https://library.daegu.go.kr/namdm/module/course/detail.do?menu_idx=94&amp;crsUid=01MA0MMKG05JHNQK8XN1T5D5PK&amp;searchCate1=16&amp;homepage_id=h35&amp;groupUid=5&amp;ctgryUid=7&amp;lclsfUid=16" target="_blank" rel="noopener noreferrer">원본 신청 페이지에서 확인하기 →</a>
+          <a class="c-detail" href="/class/elib_038/">상세 페이지 보기</a>
         </div>
       </li>
       <li class="course">

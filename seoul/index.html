@@ -115,6 +115,8 @@
   .stat.paid strong{color:var(--blue);}
   .stat.soon{background:var(--red-soft);color:var(--red);border-color:transparent;}
   .stat.soon strong{color:var(--red);}
+  .stat.upcoming{background:var(--blue-soft);color:var(--blue);border-color:transparent;}
+  .stat.upcoming strong{color:var(--blue);}
   h2.sec-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
   ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   li.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;}
@@ -124,6 +126,7 @@
   .c-meta b{color:var(--text);font-weight:700;}
   .c-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;vertical-align:1px;}
   .c-tag.open{background:var(--green-soft);color:var(--green);}
+  .c-tag.upcoming{background:var(--blue-soft);color:var(--blue);}
   .c-tag.soon{background:var(--red-soft);color:var(--red);}
   .c-tag.closed{background:var(--bg);color:var(--muted);border:1px solid var(--line);}
   .c-actions{display:flex;flex-wrap:wrap;gap:8px;}
@@ -166,23 +169,24 @@
     </div>
     <p class="sh-crumb"><a href="/">홈</a> › <span>서울</span></p>
     <h1 class="sh-h1">서울 무료·원데이 체험·강좌 모음</h1>
-    <p class="sh-sub">접수 중·마감 임박 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
+    <p class="sh-sub">접수 중·접수예정 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
     <div class="stats">
-      <span class="stat">접수 중·마감 임박 <strong>106</strong>건</span>
+      <span class="stat">접수 중 <strong>106</strong>건</span>
       <span class="stat free">무료 <strong>94</strong>건</span>
       <span class="stat paid">유료 <strong>12</strong>건</span>
-      <span class="stat soon">마감 임박 <strong>4</strong>건</span>
+      <span class="stat upcoming">접수예정 <strong>2</strong>건</span>
+      <span class="stat soon">마감 임박 <strong>2</strong>건</span>
       <span class="stat">마감 <strong>4</strong>건</span>
       <span class="stat">기준일 <strong>2026-12-24</strong></span>
     </div>
   </header>
 
   <article class="article">
-    <p class="lead">서울 지역에서 2026년 12월 23일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 106건으로 무료 94건, 유료 12건입니다. 국립국악원, 서울시립과학관, 암사생태공원 등이 주로 운영하며, 평생학습관·주민자치회 정기강좌가 많아 접수 기간이 연말까지 이어지는 경우가 있으니, 수업 요일과 실제 운영 기간을 원문 공고에서 확인하세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
+    <p class="lead">서울 지역에서 2026년 12월 24일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 106건으로 무료 94건, 유료 12건입니다. 국립국악원, 서울시립과학관, 암사생태공원 등이 주로 운영하며, 평생학습관·주민자치회 정기강좌가 많아 접수 기간이 연말까지 이어지는 경우가 있으니, 수업 요일과 실제 운영 기간을 원문 공고에서 확인하세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
   </article>
 
   <section aria-label="강좌 목록">
-      <h2 class="sec-title">접수 중·마감 임박 강좌 (106건)</h2>
+      <h2 class="sec-title">접수 중 강좌 (106건)</h2>
       <ul class="courses">
       <li class="course">
         <a class="c-title" href="/class/1221_a2/">(원데이클래스)오늘의 집으로 내방 꾸미기(성인)</a>
@@ -215,7 +219,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_010/">[구로도서관] 2027년 겨울 독서교실 「어린이 CSI 과학수사대」</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서울특별시교육청 구로도서관 · 구로도서관 강의실(4층)</b></span>
           <span>지역: <b>서울 구로구</b></span>
           <span>일정: <b>접수 2027-01-04~2027-01-17 · 운영 2027-01-18~2027-01-20</b></span>
@@ -229,7 +233,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_009/">[대면/초등3~4학년](2026 겨울방학 특강) Move! AI 우주 탐사대</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서울특별시교육청 영등포평생학습관 · 영등포평생학습관 3강의실</b></span>
           <span>지역: <b>서울 영등포구</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-15 · 운영 2027-01-18~2027-01-22</b></span>

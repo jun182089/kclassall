@@ -115,6 +115,8 @@
   .stat.paid strong{color:var(--blue);}
   .stat.soon{background:var(--red-soft);color:var(--red);border-color:transparent;}
   .stat.soon strong{color:var(--red);}
+  .stat.upcoming{background:var(--blue-soft);color:var(--blue);border-color:transparent;}
+  .stat.upcoming strong{color:var(--blue);}
   h2.sec-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
   ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   li.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;}
@@ -124,6 +126,7 @@
   .c-meta b{color:var(--text);font-weight:700;}
   .c-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;vertical-align:1px;}
   .c-tag.open{background:var(--green-soft);color:var(--green);}
+  .c-tag.upcoming{background:var(--blue-soft);color:var(--blue);}
   .c-tag.soon{background:var(--red-soft);color:var(--red);}
   .c-tag.closed{background:var(--bg);color:var(--muted);border:1px solid var(--line);}
   .c-actions{display:flex;flex-wrap:wrap;gap:8px;}
@@ -166,28 +169,29 @@
     </div>
     <p class="sh-crumb"><a href="/">홈</a> › <span>대전</span></p>
     <h1 class="sh-h1">대전 무료·원데이 체험·강좌 모음</h1>
-    <p class="sh-sub">접수 중·마감 임박 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
+    <p class="sh-sub">접수 중·접수예정 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
     <div class="stats">
-      <span class="stat">접수 중·마감 임박 <strong>35</strong>건</span>
+      <span class="stat">접수 중 <strong>35</strong>건</span>
       <span class="stat free">무료 <strong>10</strong>건</span>
       <span class="stat paid">유료 <strong>25</strong>건</span>
-      <span class="stat soon">마감 임박 <strong>12</strong>건</span>
+      <span class="stat upcoming">접수예정 <strong>12</strong>건</span>
+      <span class="stat soon">마감 임박 <strong>0</strong>건</span>
       <span class="stat">마감 <strong>0</strong>건</span>
       <span class="stat">기준일 <strong>2026-12-24</strong></span>
     </div>
   </header>
 
   <article class="article">
-    <p class="lead">대전 지역에서 2026년 12월 23일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 35건으로 무료 10건, 유료 25건입니다. 대전시민대학, 대전시립연정국악원, 대전119시민체험센터 등이 주로 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 유료 강좌는 재료비·수강료가 별도로 안내되므로 신청 전 결제 금액을 확인하세요.</p>
+    <p class="lead">대전 지역에서 2026년 12월 24일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 35건으로 무료 10건, 유료 25건입니다. 대전시민대학, 대전시립연정국악원, 대전119시민체험센터 등이 주로 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 유료 강좌는 재료비·수강료가 별도로 안내되므로 신청 전 결제 금액을 확인하세요.</p>
   </article>
 
   <section aria-label="강좌 목록">
-      <h2 class="sec-title">접수 중·마감 임박 강좌 (35건)</h2>
+      <h2 class="sec-title">접수 중 강좌 (35건)</h2>
       <ul class="courses">
       <li class="course">
         <a class="c-title" href="/class/le1_d07/">매일 가정요리</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 본관 203호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-15~2027-03-19</b></span>
@@ -201,7 +205,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d09/">영화 속 인문학여행(영화가 필요한 시간)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 406호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-15~2027-03-19</b></span>
@@ -215,7 +219,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d08/">편리한 일상생활을 위한 스마트폰 활용</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 본관 309호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-15~2027-03-19</b></span>
@@ -229,7 +233,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d06/">힐링 충전! 티&amp;아로마에센셜 오일 테라피</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 본관 204호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-15~2027-03-19</b></span>
@@ -243,7 +247,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d12/">(배움나눔)음악: 통기타(Guitar)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 501호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-04 · 운영 2027-01-16~2027-04-03</b></span>
@@ -257,7 +261,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d10/">그림책 하브루타-그림책이 묻고, 부모인 내가 답하다</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 508호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-04 · 운영 2027-01-16~2027-04-03</b></span>
@@ -271,7 +275,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d02/">나를 돕는 AI, 나를 속이는 AI</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 본관 309호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-16~2027-04-03</b></span>
@@ -285,7 +289,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d01/">내 집에서 맛보는 숨은 맛집 레시피</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 본관 203호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-16~2027-04-03</b></span>
@@ -299,7 +303,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d11/">바른자세 모델워킹</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 본관 405호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-04 · 운영 2027-01-16~2027-04-03</b></span>
@@ -313,7 +317,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d03/">잃지 않는 주식투자와 고품격 절세 자산관리</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 본관 303호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-04 · 운영 2027-01-16~2027-04-03</b></span>
@@ -327,7 +331,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d05/">재즈피아노</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 504호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-04 · 운영 2027-01-16~2027-04-03</b></span>
@@ -341,7 +345,7 @@
       <li class="course">
         <a class="c-title" href="/class/le1_d04/">진짜 AI 실무자한테 배우는 AI 정복하기</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>대전시민대학 · 대전시민대학 본관 302호</b></span>
           <span>지역: <b>대전 중구</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-04 · 운영 2027-01-16~2027-04-03</b></span>

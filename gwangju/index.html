@@ -115,6 +115,8 @@
   .stat.paid strong{color:var(--blue);}
   .stat.soon{background:var(--red-soft);color:var(--red);border-color:transparent;}
   .stat.soon strong{color:var(--red);}
+  .stat.upcoming{background:var(--blue-soft);color:var(--blue);border-color:transparent;}
+  .stat.upcoming strong{color:var(--blue);}
   h2.sec-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
   ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   li.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;}
@@ -124,6 +126,7 @@
   .c-meta b{color:var(--text);font-weight:700;}
   .c-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;vertical-align:1px;}
   .c-tag.open{background:var(--green-soft);color:var(--green);}
+  .c-tag.upcoming{background:var(--blue-soft);color:var(--blue);}
   .c-tag.soon{background:var(--red-soft);color:var(--red);}
   .c-tag.closed{background:var(--bg);color:var(--muted);border:1px solid var(--line);}
   .c-actions{display:flex;flex-wrap:wrap;gap:8px;}
@@ -166,28 +169,29 @@
     </div>
     <p class="sh-crumb"><a href="/">홈</a> › <span>광주</span></p>
     <h1 class="sh-h1">광주 무료·원데이 체험·강좌 모음</h1>
-    <p class="sh-sub">접수 중·마감 임박 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
+    <p class="sh-sub">접수 중·접수예정 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
     <div class="stats">
-      <span class="stat">접수 중·마감 임박 <strong>37</strong>건</span>
+      <span class="stat">접수 중 <strong>37</strong>건</span>
       <span class="stat free">무료 <strong>31</strong>건</span>
       <span class="stat paid">유료 <strong>6</strong>건</span>
-      <span class="stat soon">마감 임박 <strong>5</strong>건</span>
+      <span class="stat upcoming">접수예정 <strong>5</strong>건</span>
+      <span class="stat soon">마감 임박 <strong>0</strong>건</span>
       <span class="stat">마감 <strong>0</strong>건</span>
       <span class="stat">기준일 <strong>2026-12-24</strong></span>
     </div>
   </header>
 
   <article class="article">
-    <p class="lead">광주 지역에서 2026년 12월 23일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 37건으로 무료 31건, 유료 6건입니다. 신가동주민자치회, 우산동주민자치회, 광산문화원 생활문화센터 등이 주로 운영하며, 평생학습관·주민자치회 정기강좌가 많아 접수 기간이 연말까지 이어지는 경우가 있으니, 수업 요일과 실제 운영 기간을 원문 공고에서 확인하세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
+    <p class="lead">광주 지역에서 2026년 12월 24일 기준 접수 중이거나 마감 임박한 무료·원데이 체험·강좌는 모두 37건으로 무료 31건, 유료 6건입니다. 신가동주민자치회, 우산동주민자치회, 광산문화원 생활문화센터 등이 주로 운영하며, 평생학습관·주민자치회 정기강좌가 많아 접수 기간이 연말까지 이어지는 경우가 있으니, 수업 요일과 실제 운영 기간을 원문 공고에서 확인하세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
   </article>
 
   <section aria-label="강좌 목록">
-      <h2 class="sec-title">접수 중·마감 임박 강좌 (37건)</h2>
+      <h2 class="sec-title">접수 중 강좌 (37건)</h2>
       <ul class="courses">
       <li class="course">
         <a class="c-title" href="/class/ex23_gj04/">덕남정수장 견학</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>덕남정수장</b></span>
           <span>지역: <b>광주 남구</b></span>
           <span>일정: <b>접수 2027-01-01~2027-12-17 · 운영 2027-01-01~2027-12-24</b></span>
@@ -201,7 +205,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gj01/">어린이 안전체험관 2027년 01.월 교육</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>광주광역시 어린이 안전체험관 · 광주광역시청 1층 어린이 안전체험관</b></span>
           <span>지역: <b>광주 서구</b></span>
           <span>일정: <b>접수 2026-12-25~2027-01-15 · 운영 2027-01-01~2027-01-31</b></span>
@@ -215,7 +219,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gj07/">2027년 겨울 독서교실 &lt;명화를 통해 만나는 세계의 역사와 문화&gt;</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>최상준도서관 · 최상준도서관 문화강좌실</b></span>
           <span>지역: <b>광주 북구</b></span>
           <span>일정: <b>접수 2027-01-05~2027-01-17 · 운영 2027-01-19~2027-01-22</b></span>
@@ -229,7 +233,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gj05/">2027년 겨울 슬기로운 방학 생활 &lt;그림책놀이&gt;</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>최상준도서관 · 최상준도서관 문화강좌실</b></span>
           <span>지역: <b>광주 북구</b></span>
           <span>일정: <b>접수 2027-01-05~2027-01-17 · 운영 2027-01-26~2027-01-29</b></span>
@@ -243,7 +247,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gj06/">2027년 겨울 슬기로운 방학 생활 &lt;비누공방&gt;</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>최상준도서관 · 최상준도서관 문화강좌실</b></span>
           <span>지역: <b>광주 북구</b></span>
           <span>일정: <b>접수 2027-01-05~2027-01-17 · 운영 2027-01-26~2027-01-29</b></span>

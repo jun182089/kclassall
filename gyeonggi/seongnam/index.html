@@ -115,6 +115,8 @@
   .stat.paid strong{color:var(--blue);}
   .stat.soon{background:var(--red-soft);color:var(--red);border-color:transparent;}
   .stat.soon strong{color:var(--red);}
+  .stat.upcoming{background:var(--blue-soft);color:var(--blue);border-color:transparent;}
+  .stat.upcoming strong{color:var(--blue);}
   h2.sec-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
   ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   li.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;}
@@ -124,6 +126,7 @@
   .c-meta b{color:var(--text);font-weight:700;}
   .c-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;vertical-align:1px;}
   .c-tag.open{background:var(--green-soft);color:var(--green);}
+  .c-tag.upcoming{background:var(--blue-soft);color:var(--blue);}
   .c-tag.soon{background:var(--red-soft);color:var(--red);}
   .c-tag.closed{background:var(--bg);color:var(--muted);border:1px solid var(--line);}
   .c-actions{display:flex;flex-wrap:wrap;gap:8px;}
@@ -166,28 +169,29 @@
     </div>
     <p class="sh-crumb"><a href="/">홈</a> › <a href="/gyeonggi/">경기</a> › <span>성남시</span></p>
     <h1 class="sh-h1">경기 성남시 무료·원데이 체험·강좌 모음</h1>
-    <p class="sh-sub">접수 중·마감 임박 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
+    <p class="sh-sub">접수 중·접수예정 강좌를 일정·비용·원본 신청 링크와 함께 정리했어요.</p>
     <div class="stats">
-      <span class="stat">접수 중·마감 임박 <strong>23</strong>건</span>
+      <span class="stat">접수 중 <strong>23</strong>건</span>
       <span class="stat free">무료 <strong>21</strong>건</span>
       <span class="stat paid">유료 <strong>2</strong>건</span>
-      <span class="stat soon">마감 임박 <strong>17</strong>건</span>
+      <span class="stat upcoming">접수예정 <strong>17</strong>건</span>
+      <span class="stat soon">마감 임박 <strong>0</strong>건</span>
       <span class="stat">마감 <strong>0</strong>건</span>
       <span class="stat">기준일 <strong>2026-12-24</strong></span>
     </div>
   </header>
 
   <article class="article">
-    <p class="lead">경기 성남시에서 2026년 12월 23일 기준 신청할 수 있는 무료·원데이 체험·강좌는 모두 23건으로 무료 21건, 유료 2건입니다. 경기도교육청성남도서관, 판교대장도서관, 판교도서관 등이 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
+    <p class="lead">경기 성남시에서 2026년 12월 24일 기준 신청할 수 있는 무료·원데이 체험·강좌는 모두 23건으로 무료 21건, 유료 2건입니다. 경기도교육청성남도서관, 판교대장도서관, 판교도서관 등이 운영하며, 지자체 통합예약에서 신청하는 프로그램이 많아 회원가입·실명인증이 필요할 수 있으니 미리 로그인 정보를 확인해 두세요. 무료 강좌가 많아 조기 마감되기 쉬우므로 원하는 회차는 잔여 인원을 먼저 확인하는 것이 좋습니다.</p>
   </article>
 
   <section aria-label="강좌 목록">
-      <h2 class="sec-title">접수 중·마감 임박 강좌 (23건)</h2>
+      <h2 class="sec-title">접수 중 강좌 (23건)</h2>
       <ul class="courses">
       <li class="course">
         <a class="c-title" href="/class/ex23_gg05/">[방학특강] 동화나라 요리여행(초등 1~2학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>복정도서관 · 복정도서관 문화교실(4층)</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-03 · 운영 2027-01-11~2027-01-14</b></span>
@@ -201,7 +205,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg15/">[분당도서관 겨울방학특강] 나도 뮤직 크리에이터! - AI로 만드는 나만의 노래(초3~4)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>분당도서관 · 분당도서관 제2문화교실(2층)</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-03 · 운영 2027-01-12~2027-01-21</b></span>
@@ -215,7 +219,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg08/">[2027 겨울방학특강] 그림책과 함께하는 로봇코딩</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서현도서관 · 서현도서관 제1문화교실(지하 1층)</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-04~2027-01-15 · 운영 2027-01-18~2027-01-21</b></span>
@@ -229,7 +233,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg10/">[2027년 겨울방학특강] 아는 만큼 보인다! 박물관 속 작은 유물, 거대한 역사</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수정도서관 · 수정도서관 1층 세미나실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-14 · 운영 2027-01-19~2027-01-22</b></span>
@@ -243,7 +247,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_005/">빛과 색으로 만나는 그림책 공예실 (냅킨캔버스조명만들기)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-19~2027-01-20</b></span>
@@ -257,7 +261,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_004/">책과 함께 맛보는 요리 속의 과학 실험</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-21~2027-01-22</b></span>
@@ -271,7 +275,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_011/">책이랑 뒹굴뒹굴 신체 표현 놀이</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관 · 경기도교육청성남도서관 강의실 채움</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-23~2027-01-30</b></span>
@@ -285,7 +289,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg09/">[2027 겨울방학특강] AI시대의 어린이 철학교실</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>서현도서관 · 서현도서관 제2문화교실(2층)</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-04~2027-01-15 · 운영 2027-01-25~2027-01-28</b></span>
@@ -299,7 +303,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg11/">[겨울방학특강] 슬기로운 경제생활</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>판교도서관 · 판교도서관 제2문화교실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-13 · 운영 2027-01-25~2027-01-28</b></span>
@@ -313,7 +317,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_007/">2027년 겨울 독서교실(남학생)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-26~2027-01-29</b></span>
@@ -327,7 +331,7 @@
       <li class="course">
         <a class="c-title" href="/class/elib_013/">2027년 겨울 독서교실(여학생)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관 · 경기도교육청성남도서관 강의실 채움</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-26~2027-01-29</b></span>
@@ -341,7 +345,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg07/">[겨울 독서교실] 마음탐험대 - 체험하는 미술테라피</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>수정도서관 · 수정도서관 1층 세미나실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-13~2027-01-20 · 운영 2027-01-26~2027-01-29</b></span>
@@ -355,7 +359,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg14/">[겨울방학특강] 그림책으로 만나는 초록 지구 이야기</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>판교어린이도서관 · 판교어린이도서관 3층 세미나실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-13 · 운영 2027-01-26~2027-01-28</b></span>
@@ -369,7 +373,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg06/">[방학특강] 곤충 탐험대(초등 3~5학년)</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>복정도서관 · 복정도서관 다목적실(4층)</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-28~2027-01-03 · 운영 2027-01-26~2027-01-29</b></span>
@@ -383,7 +387,7 @@
       <li class="course">
         <a class="c-title" href="/class/nb1_006/">책 속 환경 이야기를 담은 작은 세상, 미니어처 만들기</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>경기도교육청성남도서관</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2026-12-29~2027-01-08 · 운영 2027-01-26~2027-01-27</b></span>
@@ -397,7 +401,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg12/">[겨울방학특강] 신나는 과학탐험대</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>판교도서관 · 판교도서관 제1문화교실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-13 · 운영 2027-02-01~2027-02-04</b></span>
@@ -411,7 +415,7 @@
       <li class="course">
         <a class="c-title" href="/class/ex23_gg13/">[겨울방학특강] 향기로 읽는 책, 오감으로 떠나는 힐링여행</a>
         <div class="c-meta">
-          <span><span class="c-tag soon">마감 임박</span></span>
+          <span><span class="c-tag upcoming">접수예정</span></span>
           <span>기관·장소: <b>판교도서관 · 판교도서관 제2문화교실</b></span>
           <span>지역: <b>경기 성남시</b></span>
           <span>일정: <b>접수 2027-01-06~2027-01-13 · 운영 2027-02-01~2027-02-04</b></span>
