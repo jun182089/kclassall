@@ -511,7 +511,7 @@
   .feed-ad-inner.is-entering-rev{transition:none;opacity:0;transform:translateX(-18%);}
   .feed-ad a{display:block;line-height:0;}
   .feed-ad img{display:block;width:auto;max-width:100%;height:auto;max-height:90px;object-fit:contain;margin:0 auto;border-radius:10px;border:0;box-shadow:0 1px 4px rgba(17,24,39,.08);}
-  /* v9: 쿠팡 HTML 배너(홀리데이·산타) — 텍스트 컨테이너 flex column + 고정 높이 해제로 줄바꿈 시 겹침 0 */
+  /* v9: 쿠팡 HTML 배너(타이포 카드형) — 텍스트 컨테이너 flex column + 고정 높이 해제로 줄바꿈 시 겹침 0 */
   .feed-ad .feed-ad-html{
     display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
     height:auto !important;min-height:84px;max-height:none !important;padding:14px 16px;line-height:1.4;
@@ -3424,7 +3424,7 @@ function cardHtml(it, idPrefix, toggleKey){
       </article>`;
 }
 
-/* ===== v35 중간 제휴 배너: 강좌 12개 이상일 때 '12번째 강좌 다음' 딱 1개(12개 미만이면 생략) · 11종 통합 슬라이드(링크프라이스·홀리데이·산타·알리익스프레스·토스쇼핑 3종 10종 + 쿠팡 캐러셀 iframe) 10초 회전 =====
+/* ===== v35 중간 제휴 배너: 강좌 12개 이상일 때 '12번째 강좌 다음' 딱 1개(12개 미만이면 생략) · 11종 통합 슬라이드(링크프라이스·쿠팡 겨울방학·새학기 2종·알리익스프레스·토스쇼핑 3종 10종 + 쿠팡 캐러셀 iframe) 10초 회전 =====
    vendor: 중간 배너와 맨 아래 배너에 같은 업체가 동시에 나오지 않도록 대조하는 업체 키(링크·이미지·수수료 문구는 기존 그대로) */
 const FEED_ADS = [
   { vendor: "myrealtrip", href: "https://click.linkprice.com/click.php?m=myrealtrip&a=A100712796&l=jGwo&u_id=", img: "https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png", alt: "마이리얼트립 제휴 배너" },
@@ -3432,9 +3432,9 @@ const FEED_ADS = [
   { vendor: "babybjorn", href: "https://click.linkprice.com/click.php?m=babybjorn&a=A100712796&l=65zU&u_id=", img: "https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png", alt: "Babybjorn 제휴 배너" },
   { vendor: "toss", type: "og", href: "https://toss.shopping/_m/9lywZMru", img: "/banners/toss_home_800x150.png", alt: "토스쇼핑", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { vendor: "klook", href: "https://click.linkprice.com/click.php?m=klook&a=A100712796&l=0015&u_id=", img: "http://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg", alt: "클룩 제휴 배너" },
-  { vendor: "coupang", type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jGGayRNeRo", title: "🎄 출산·유아동 크리스마스 홀리데이 특가", sub: "아이 선물·겨울 육아템 기획전 한눈에 보기", cta: "특가 보기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+  { vendor: "coupang", type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jLIhZ6lcrY", title: "🧩 겨울방학 실내놀이 · 보드게임", sub: "아이와 집에서 즐기는 흔한남매 방탈출 보드게임 보기", cta: "보러 가기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { vendor: "toss", type: "og", href: "https://toss.shopping/_m/Zp30TBcy", img: "/banners/toss_fresh_800x150.png", alt: "토스쇼핑 오아시스", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
-  { vendor: "coupang", type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jGIMM2mLpk", title: "🎁 산타 선물 OPEN", sub: "연말·크리스마스 아이 선물 모음", cta: "보러 가기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+  { vendor: "coupang", type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jLIh0b61lc", title: "🎒 초등 새학기 · 입학 준비물 세트", sub: "스테들러 학용품 문구 세트 한 번에 준비하기", cta: "보러 가기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { vendor: "ypbooks", href: "https://click.linkprice.com/click.php?m=ypbooks&a=A100712796&l=ripq&u_id=", img: "https://img.linkprice.com/files/glink/ypbooks/20250206/67a43806d24d0_728x90.png", alt: "인터넷영풍문고 제휴 배너" },
   { vendor: "ali", type: "og", href: "https://appu.kr/?i=12545775", img: "/banners/ali_800x150.png", alt: "알리익스프레스", w: 800, h: 150, note: "이 포스팅은 알리익스프레스 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
   { vendor: "coupang", type: "coupang_carousel", src: "https://ads-partners.coupang.com/widgets.html?id=1071774&template=carousel&trackingCode=AF8219068&subId=kclassall&width=680&height=140&tsource=", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." }
@@ -3645,14 +3645,14 @@ function renderRecommended(){
 
 /* ===== v35: 🎒 겨울방학 추천 — '방학특강만 보기'(state.vacationOnly) ON일 때만 강좌 목록 맨 위에 나오는 제휴 추천 3장 =====
    ① 가족 나들이: FEED_ADS 0(마이리얼트립) / 4(클룩) 중 1개 — 로드·토글 때 번갈아
-   ② 아이 선물:   FEED_ADS 5(쿠팡 jGGayRNeRo) / 7(쿠팡 jGIMM2mLpk) 중 1개 + 쿠팡 파트너스 수수료 문구 그대로
+   ② 방학·새학기: FEED_ADS 5(쿠팡 겨울방학 보드게임 jLIhZ6lcrY) / 7(쿠팡 새학기 문구세트 jLIh0b61lc) 중 1개 + 쿠팡 파트너스 수수료 문구 그대로
    ③ 방학 책:     FEED_ADS 8(인터넷영풍문고 ripq)
    링크·이미지·수수료 문구는 FEED_ADS 값을 그대로 쓴다. 코너가 나오는 동안 중간 배너(12번째 뒤)는 생략한다. */
 const VAC_TRIP_SEQ = [0, 4];
 const VAC_GIFT_SEQ = [5, 7];
 const VAC_BOOK_SEQ = 8;
 let _vacTripFlip = -1;   // -1: 아직 안 정함(첫 로드에서 무작위로 시작) → 토글할 때마다 반대 편으로
-let _vacGiftPick = -1;   // 로드마다 쿠팡 홀리데이(5)·산타 선물(7) 중 무작위 1개
+let _vacGiftPick = -1;   // 로드마다 쿠팡 겨울방학 보드게임(5)·새학기 문구세트(7) 중 무작위 1개
 function vacRecFlipTrip(){
   _vacTripFlip = (_vacTripFlip < 0) ? Math.floor(Math.random() * VAC_TRIP_SEQ.length) : (1 - _vacTripFlip);
 }
@@ -3670,7 +3670,7 @@ function vacRecHtml(){
   const tripCopy = trip.vendor === "klook"
     ? { brand: "클룩", mark: "K", hl: "아이랑 주말 나들이·입장권", sub: "테마파크·아쿠아리움·액티비티 특가", cta: "특가 보기 →", wm: "🎡" }
     : { brand: "마이리얼트립", mark: "M", hl: "겨울방학 가족 여행·체험", sub: "아이랑 가볼 만한 국내외 투어·티켓", cta: "티켓 보기 →", wm: "✈️" };
-  const giftCopy = { brand: "쿠팡", mark: "C", hl: gift.title, sub: gift.sub || "", cta: gift.cta || "보러 가기 →", wm: giftSeq === 5 ? "🎄" : "🎁" };
+  const giftCopy = { brand: "쿠팡", mark: "C", hl: gift.title, sub: gift.sub || "", cta: gift.cta || "보러 가기 →", wm: giftSeq === 5 ? "🧩" : "🎒" };
   const bookCopy = { brand: "인터넷영풍문고", mark: "Y", hl: "겨울방학 추천 도서·문제집", sub: "1만 원 이상 무료배송으로 챙겨요", cta: "도서 보기 →", wm: "📚" };
   const card = (cls, ad, seq, tag, c, note) =>
     '<div class="vac-rec-card ' + cls + ' vend-' + esc(ad.vendor) + '" data-vac-vendor="' + esc(ad.vendor) + '" data-feed-seq="' + seq + '">' +
@@ -3688,7 +3688,7 @@ function vacRecHtml(){
     '<div class="vac-rec-head"><h2 class="vac-rec-title">🎒 겨울방학 추천</h2><span class="ad-label vac-rec-adlabel">광고</span></div>' +
     '<div class="vac-rec-row">' +
       card('vac-rec-trip', trip, tripSeq, '🧳 가족 나들이', tripCopy, '') +
-      card('vac-rec-gift', gift, giftSeq, '🎁 아이 선물', giftCopy, gift.note) +
+      card('vac-rec-gift', gift, giftSeq, giftSeq === 5 ? '🧩 방학 실내놀이' : '🎒 새학기 준비물', giftCopy, gift.note) +
       card('vac-rec-book', book, bookSeq, '📚 방학 책', bookCopy, '') +
     '</div>' +
   '</section>';
