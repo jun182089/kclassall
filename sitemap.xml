@@ -175,13 +175,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kclassall.com/daegu/suseong/</loc>
+    <loc>https://kclassall.com/busan/namgu/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kclassall.com/busan/namgu/</loc>
+    <loc>https://kclassall.com/daegu/suseong/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -340,14 +340,14 @@
   <url>
     <loc>https://kclassall.com/class/1219_a1/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/1219_a3/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/1219_a5/</loc>
@@ -598,8 +598,8 @@
   <url>
     <loc>https://kclassall.com/class/pd_001/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/pd_002/</loc>
@@ -2512,8 +2512,8 @@
   <url>
     <loc>https://kclassall.com/class/nb1_013/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/nb1_014/</loc>
@@ -2818,8 +2818,8 @@
   <url>
     <loc>https://kclassall.com/class/nb1_064/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/nb1_065/</loc>
@@ -4318,8 +4318,8 @@
   <url>
     <loc>https://kclassall.com/class/le2_015/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/le2_016/</loc>
@@ -4348,14 +4348,14 @@
   <url>
     <loc>https://kclassall.com/class/le2_020/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/le2_021/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/le2_022/</loc>
@@ -4624,8 +4624,8 @@
   <url>
     <loc>https://kclassall.com/class/elib_015/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/elib_016/</loc>
@@ -5140,8 +5140,8 @@
   <url>
     <loc>https://kclassall.com/class/ex23_us09/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/ex23_us10/</loc>
@@ -6136,8 +6136,8 @@
   <url>
     <loc>https://kclassall.com/class/ex2_us03/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/ex2_us04/</loc>
