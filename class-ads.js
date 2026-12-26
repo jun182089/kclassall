@@ -1,5 +1,5 @@
 /*!
- * K클래스올 강좌 상세 페이지 공통 배너 (v34 · 2026-12-23)
+ * K클래스올 강좌 상세 페이지 공통 배너 (v34 · 2026-12-23 / v50 GA4 클릭 추적 · 2026-12-26)
  * ------------------------------------------------------------------
  * - 981개 강좌 상세 페이지의 <div id="class-ad-slot" data-closed="..."> 한 곳에
  *   메인과 같은 11종 제휴 배너를 한 번에 1개씩 순환 표시한다.
@@ -11,6 +11,87 @@
  */
 (function () {
   "use strict";
+
+  /* ===== v50(2026-12-26): GA4 클릭 이벤트 — 제휴 배너 affiliate_click · 기관 신청 apply_click =====
+     - /class/{id}/ 1,031장이 모두 이 파일을 로드하므로, 개별 HTML을 고치지 않고 이 한 곳에서 추적한다.
+     - 쿠팡 직영 캐러셀(1071774·1071773)은 타 도메인 iframe이라 내부 클릭을 잡을 수 없다(가짜 이벤트 없음).
+     - 링크 이동을 막지 않는다(preventDefault 없음) · transport_type: 'beacon' · gtag 없으면 조용히 통과. */
+  function kcaV50Network(href) {
+    try {
+      var h = new URL(href, location.href).hostname.toLowerCase();
+      if (/(^|\.)coupang\.com$/.test(h) || /(^|\.)coupa\.ng$/.test(h)) return "coupang";
+      if (/(^|\.)linkprice\.com$/.test(h) || /(^|\.)lptag\.net$/.test(h)) return "linkprice";
+      if (/(^|\.)toss\.im$/.test(h) || /(^|\.)toss\.shopping$/.test(h) || /(^|\.)toss\.to$/.test(h)) return "toss";
+      if (/(^|\.)appu\.kr$/.test(h) || /(^|\.)aliexpress\.com$/.test(h)) return "aliexpress";
+    } catch (e) {}
+    return "";
+  }
+  function kcaV50Track(name, params) {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", name, Object.assign({ transport_type: "beacon" }, params));
+    } catch (e) {}
+  }
+  function kcaV50Text(el) {
+    return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : "";
+  }
+  /* 상세 페이지 마크업에서 항목 메타를 읽는다 — build_class_pages.py 재생성 뒤에도 같은 구조(빵 경로·배지)라 유지된다. */
+  function kcaV50ApplyMeta() {
+    var id = "";
+    try {
+      var m = location.pathname.match(/\/class\/([^\/]+)\/?/);
+      if (m) id = decodeURIComponent(m[1]);
+    } catch (e) {}
+    var region = "";
+    var cr = document.querySelectorAll(".crumbs a");
+    if (cr.length >= 2) region = kcaV50Text(cr[1]);
+    var cat = "";
+    var catEl = document.querySelector(".hero .badges .badge.kid, .hero .badges .badge.adult");
+    if (catEl) {
+      if (catEl.classList.contains("kid")) cat = "kid";
+      else cat = kcaV50Text(catEl) === "청년" ? "youth" : "adult";
+    }
+    var st = "";
+    var stEl = document.querySelector(".hero .badges .badge.open, .hero .badges .badge.upcoming, .hero .badges .badge.soon, .hero .badges .badge.closed");
+    if (stEl) {
+      st = stEl.classList.contains("closed") ? "closed"
+        : stEl.classList.contains("soon") ? "closing"
+        : stEl.classList.contains("upcoming") ? "upcoming" : "open";
+    }
+    return { item_id: id, region: region, category: cat, status: st };
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.href || "";
+    var pagePath = location.pathname;
+    if (a.classList.contains("apply-btn")) {
+      var m = kcaV50ApplyMeta();
+      kcaV50Track("apply_click", {
+        item_id: m.item_id,
+        region: m.region,
+        category: m.category,
+        status: m.status,
+        link_url: href,
+        page_path: pagePath
+      });
+      return;
+    }
+    var net = kcaV50Network(href);
+    if (!net) return;
+    var al = (a.getAttribute("aria-label") || "").trim();
+    if (!al) {
+      var img = a.querySelector("img");
+      al = img && img.alt ? img.alt.trim() : kcaV50Text(a);
+    }
+    kcaV50Track("affiliate_click", {
+      affiliate_network: net,
+      ad_slot: a.closest("#class-ad-slot") ? "detail_banner" : "detail_other",
+      ad_label: al.slice(0, 80),
+      link_url: href,
+      page_path: pagePath
+    });
+  }, true);
 
   var COUPANG_NOTE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
   var ROTATE_MS = 10000;

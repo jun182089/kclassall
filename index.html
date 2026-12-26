@@ -3326,9 +3326,12 @@ function detailRow(label, val, opts){
 function detailHtml(it){
   const d = detailInfo(it);
   const closed = it.status === "closed";
+  /* v50: 신청하기 클릭 GA4 apply_click 용 항목 메타(항목 id·지역·분류·표시 상태) */
+  const applySt = applyState(it);
+  const applyCat = it.cat === "kid" ? "kid" : (isYouth(it) ? "youth" : "adult");
   const apply = closed
     ? '<button type="button" class="apply-btn" disabled>신청하기</button><div class="apply-note">마감된 강좌라 신청 버튼이 비활성화되어 있어요.</div>'
-    : '<a class="apply-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">신청하기 ↗</a><div class="apply-note">새 창에서 기관 공식 신청 페이지가 열려요. 접수·변경·취소는 기관 페이지에서 확인해 주세요.</div>';
+    : '<a class="apply-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" data-apply="1" data-item-id="' + esc(it.id) + '" data-region="' + esc(it.region || "") + '" data-category="' + applyCat + '" data-status="' + esc(applySt) + '">신청하기 ↗</a><div class="apply-note">새 창에서 기관 공식 신청 페이지가 열려요. 접수·변경·취소는 기관 페이지에서 확인해 주세요.</div>';
   const actions = '<div class="detail-actions">'
     + '<button type="button" class="d-act" data-share="' + esc(it.id) + '">🔗 공유</button>'
     + '<a class="d-act page" href="/class/' + esc(it.id) + '/">상세 페이지 →</a>'
@@ -4325,6 +4328,68 @@ function shareClassLink(id){
     fail();
   }
 }
+
+/* ===== v50: 제휴 배너·기관 신청 클릭 GA4 커스텀 이벤트 (affiliate_click · apply_click) =====
+   - 문서 클릭 위임(capture)으로 모든 일반 <a> 제휴 링크를 감지한다(홈 피드·하단·사이드·방학 추천·지도 배너).
+   - 쿠팡 직영 캐러셀 iframe(1071774·1071773) 내부 클릭은 동일출처 정책상 측정 불가 → 가짜 클릭 이벤트를 넣지 않는다.
+   - 링크 이동을 막지 않도록 preventDefault 하지 않으며, transport_type: 'beacon' 으로 보내고 gtag 가 없으면 조용히 통과한다. */
+function kcaTrackEvent(name, params){
+  try {
+    if (typeof window.gtag === "function") window.gtag("event", name, Object.assign({ transport_type: "beacon" }, params));
+  } catch (e) {}
+}
+function kcaAffNetwork(href){
+  try {
+    const h = new URL(href, location.href).hostname.toLowerCase();
+    if (/(^|\.)coupang\.com$/.test(h) || /(^|\.)coupa\.ng$/.test(h)) return "coupang";
+    if (/(^|\.)linkprice\.com$/.test(h) || /(^|\.)lptag\.net$/.test(h)) return "linkprice";
+    if (/(^|\.)toss\.im$/.test(h) || /(^|\.)toss\.shopping$/.test(h) || /(^|\.)toss\.to$/.test(h)) return "toss";
+    if (/(^|\.)appu\.kr$/.test(h) || /(^|\.)aliexpress\.com$/.test(h)) return "aliexpress";
+  } catch (e) {}
+  return "";
+}
+function kcaAdSlotOf(el){
+  if (el.closest("#vac-rec")) return "home_vac_rec";
+  if (el.closest("#list .feed-ad")) return "home_feed";
+  if (el.closest("#bottom-affiliate-slot")) return "home_bottom";
+  if (el.closest("#side-affiliate")) return "home_side";
+  if (el.closest("#map-ad-banner")) return "home_map_ad";
+  return "home_other";
+}
+function kcaAdLabelOf(a){
+  const al = (a.getAttribute("aria-label") || "").trim();
+  if (al) return al.slice(0, 80);
+  const img = a.querySelector("img");
+  if (img && img.alt) return img.alt.trim().slice(0, 80);
+  return (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+}
+document.addEventListener("click", (e) => {
+  const t = e.target;
+  const a = t && t.closest ? t.closest("a[href]") : null;
+  if (!a) return;
+  const href = a.href || "";
+  const pagePath = location.pathname;
+  if (a.classList.contains("apply-btn") && a.dataset.apply === "1") {
+    kcaTrackEvent("apply_click", {
+      item_id: a.dataset.itemId || "",
+      region: a.dataset.region || "",
+      category: a.dataset.category || "",
+      status: a.dataset.status || "",
+      link_url: href,
+      page_path: pagePath
+    });
+    return;
+  }
+  const net = kcaAffNetwork(href);
+  if (!net) return;
+  kcaTrackEvent("affiliate_click", {
+    affiliate_network: net,
+    ad_slot: kcaAdSlotOf(a),
+    ad_label: kcaAdLabelOf(a),
+    link_url: href,
+    page_path: pagePath
+  });
+}, true);
 
 /* ===================== events ===================== */
 document.addEventListener("click", (e) => {
