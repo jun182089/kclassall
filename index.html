@@ -2,14 +2,37 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="viewport" id="kca-viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script>
+  /* v52: PC로 보기 모드 — ?view=pc 이거나 localStorage kca_view_mode="pc" 이면 1280px 뷰포트로 PC 레이아웃 표시 */
+  (function () {
+    try {
+      var q = null;
+      try { q = new URLSearchParams(location.search).get("view"); } catch (e) {}
+      if (q === "pc") { try { localStorage.setItem("kca_view_mode", "pc"); } catch (e) {} }
+      else if (q === "mobile") { try { localStorage.removeItem("kca_view_mode"); } catch (e) {} }
+      if (q === "pc" || q === "mobile") {
+        try {
+          var u = new URL(location.href);
+          u.searchParams.delete("view");
+          history.replaceState(null, "", u.pathname + (u.searchParams.toString() ? "?" + u.searchParams.toString() : "") + u.hash);
+        } catch (e) {}
+      }
+      if (localStorage.getItem("kca_view_mode") === "pc") {
+        var m = document.getElementById("kca-viewport");
+        if (m) m.setAttribute("content", "width=1280, initial-scale=0.32, minimum-scale=0.25, maximum-scale=3, user-scalable=yes");
+        document.documentElement.classList.add("force-pc");
+      }
+    } catch (e) {}
+  })();
+</script>
 <title>K클래스올 | 전국 무료 체험 · 겨울방학 특강 · 원데이 클래스 모음</title>
-<meta name="description" content="전국 도서관·박물관·청년센터의 무료 체험, 겨울방학 특강, 성인·청년 원데이 클래스 접수 중 정보를 한눈에 모아보세요." />
-<meta name="keywords" content="무료 체험, 겨울방학 특강, 원데이 클래스, 도서관 프로그램, 박물관 체험, 청년센터, K클래스올" />
+<meta name="description" content="전국 주민센터·도서관·박물관의 무료 체험, 겨울방학 특강, 성인·청년 원데이 클래스 접수 중 정보를 한눈에 모아보세요." />
+<meta name="keywords" content="무료 체험, 겨울방학 특강, 원데이 클래스, 도서관 프로그램, 박물관 체험, 주민센터 체험프로그램, K클래스올" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="K클래스올" />
 <meta property="og:title" content="K클래스올 | 전국 무료·원데이 체험 모음" />
-<meta property="og:description" content="전국 도서관·박물관·청년센터 접수 중 프로그램을 지역별·대상별로 빠르게 찾아보세요." />
+<meta property="og:description" content="전국 주민센터 등 각 지역의 무료·유료 체험프로그램을 지역별·대상별로 빠르게 찾아보세요." />
 <meta property="og:url" content="https://kclassall.com/" />
 <meta property="og:image" content="https://kclassall.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -82,86 +105,60 @@
   body{padding:16px 14px calc(104px + env(safe-area-inset-bottom));}
   .wrap{max-width:1080px;margin:0 auto;}
 
-  /* ===== v44 hero header — 슬림화: 2칸 통계 카드 제거 · 960 1줄 배너 · 업데이트 앰버 배지(소개 옆) · 글자 대비 4.5:1 이상 ===== */
+  /* ===== v52 hero header — 미니멀 슬림: 로고 + 접수 수 · 우측 상단 업데이트 날짜만 · 배지/알약/이모지 제거 ===== */
   .hero{
     position:relative;overflow:hidden;text-align:left;color:#FFFFFF;
-    background:linear-gradient(135deg,#0F766E 0%,#0C6159 52%,#0A4B47 100%);
-    border:1px solid #0B5A54;border-radius:22px;padding:12px 18px 12px;margin-bottom:12px;
-    box-shadow:0 8px 22px rgba(10,75,71,.20);
+    background:linear-gradient(135deg,#0F766E 0%,#0C6159 100%);
+    border-radius:18px;padding:13px 22px 14px;margin-bottom:8px;
+    box-shadow:0 1px 3px rgba(10,75,71,.14);
   }
-  .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;}
-  .hero-brand{display:flex;flex-direction:column;gap:1px;min-width:0;}
-  .hero-brand .logo{font-size:clamp(36px, 8.5vw, 54px);font-weight:900;letter-spacing:-0.04em;line-height:1.05;color:#FFFFFF;white-space:nowrap;}
-  .hero-brand .logo .lg-k{color:#99F6E4;font-weight:900;display:inline-block;transform:skewX(-7deg);margin-right:2px;letter-spacing:-0.05em;}
+  .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px 12px;}
+  .hero-brand{display:flex;align-items:baseline;gap:10px;min-width:0;}
+  .hero-brand .logo{font-size:23px;font-weight:800;letter-spacing:-0.035em;line-height:1.1;color:#FFFFFF;white-space:nowrap;}
+  .hero-brand .logo .lg-k{color:#99F6E4;font-weight:800;display:inline-block;transform:skewX(-7deg);margin-right:2px;letter-spacing:-0.05em;}
   .hero-brand .logo .lg-o{color:#FFB199;}
-  .hero-brand .tag{font-size:11.5px;font-weight:700;color:#D5F2EE;letter-spacing:0.01em;}
-  .hero-nav{display:flex;gap:6px;flex-wrap:wrap;}
-  .hero-nav a,.hero-nav button{
-    display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:999px;
-    border:1px solid #FFFFFF;background:#FFFFFF;color:#0B5F58;
-    font-family:inherit;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap;
-    box-shadow:0 1px 4px rgba(4,47,44,.18);
-  }
-  .hero-nav a:hover,.hero-nav button:hover{background:#E6FAF7;border-color:#B7E8E1;color:#0B4F4B;}
-  .hero-nav button.active{background:#CCFBF1;color:#0B4F4B;border-color:#99F6E4;box-shadow:0 2px 6px rgba(4,47,44,.22);}
-  /* v21: 상단 가이드 버튼 — 파스텔 피치·코랄 강조 + 글씨 1.5배(18px) */
-  .hero-nav a.guide-top-btn{
-    background:#FFF0EB;border:1.5px solid #FFCAB8;color:#C2410C;
-    font-size:18px;font-weight:800;min-height:44px;padding:0 18px;border-radius:999px;
-    letter-spacing:-0.01em;
-  }
-  .hero-nav a.guide-top-btn:hover{background:#FFE3D9;border-color:#FFB199;color:#9A3412;}
-  /* v44: 업데이트 앰버 배지 — '소개' 바로 옆, 다른 색(따뜻한 골드) 작은 알약 */
-  .hero-nav .hero-upd-badge{
-    display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:34px;padding:0 11px;border-radius:999px;
-    background:#FEF3C7;border:1.5px solid #FCD34D;color:#92400E;
-    font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-0.01em;white-space:nowrap;
-    box-shadow:0 1px 4px rgba(4,47,44,.18);
-  }
-  .hero-nav .hero-upd-badge .upd-num{font-weight:900;font-variant-numeric:tabular-nums;}
-  .hero-nav .hero-upd-badge .upd-short{display:none;}
-  .hero-badges{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 5px;}
-  .hero-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;}
-  .hero-badge.b1{background:#FFFFFF;color:#0B5F58;border:1px solid #D5F2EE;}
-  .hero-h1{position:relative;margin:0 0 3px;font-size:15.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.45;color:#FFFFFF;word-break:keep-all;overflow-wrap:anywhere;}
-  .hero-sub{position:relative;margin:0;font-size:12.5px;font-weight:600;color:#DDF5F1;line-height:1.5;word-break:keep-all;}
-  /* v44: 기존 2칸 통계 카드 → '960' 1줄 슬림 화이트/민트 배너 (어플·업데이트 안내 한 줄) */
-  .hero-slim{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 8px;margin-top:7px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 12px rgba(4,47,44,.18);color:#0B5F58;}
-  .hero-count{display:inline-flex;align-items:baseline;gap:4px;line-height:1;white-space:nowrap;}
-  .hero-count .num{font-size:21px;font-weight:900;letter-spacing:-0.02em;color:#0F766E;line-height:1;font-variant-numeric:tabular-nums;}
-  .hero-count .unit{font-size:12px;font-weight:800;color:#0B5F58;}
+  .hero-count{display:inline-flex;align-items:baseline;gap:3px;padding-left:10px;border-left:1px solid rgba(255,255,255,.22);line-height:1;white-space:nowrap;font-size:12px;font-weight:600;color:#C7EDE8;letter-spacing:-.005em;}
+  .hero-count .num{font-size:12.5px;font-weight:800;color:#FFFFFF;font-variant-numeric:tabular-nums;}
   .hero-count .u-short{display:none;}
-  .hero-slim .hero-soon{display:inline-flex;align-items:center;gap:3px;margin:0;padding:3px 9px;border-radius:999px;background:#E6FAF7;border:1px solid #B7E8E1;color:#0B5F58;font-size:11px;font-weight:800;letter-spacing:.01em;line-height:1.3;white-space:nowrap;}
-  .hero-slim .hero-soon.hero-daily{background:#CCFBF1;border-color:#99F6E4;color:#0B4F47;}
+  .hero-updated{flex:none;font-size:12px;font-weight:600;color:#C7EDE8;letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .hero-updated .upd-short{display:none;}
+  .hero-h1{position:relative;margin:8px 0 3px;font-size:22px;font-weight:800;letter-spacing:-0.03em;line-height:1.3;color:#FFFFFF;word-break:keep-all;overflow-wrap:anywhere;}
+  .hero-sub{position:relative;margin:0;font-size:13px;font-weight:500;color:#D5F2EE;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;}
   @media (max-width:520px){
-    .hero{padding:10px 12px;border-radius:18px;}
-    .hero-brand{flex-direction:row;align-items:baseline;flex-wrap:wrap;column-gap:6px;row-gap:2px;}
-    .hero-brand .tag{font-size:11px;}
-    .hero-nav{gap:4px;}
-    .hero-nav a,.hero-nav button{min-height:32px;padding:0 8px;font-size:12px;}
-    .hero-nav .hero-upd-badge{min-height:32px;padding:0 8px;font-size:11px;}
-    .hero-nav .hero-upd-badge .upd-long{display:none;}
-    .hero-nav .hero-upd-badge .upd-short{display:inline;}
-    .hero-badges{margin:7px 0 5px;}
-    .hero-badge{font-size:11px;padding:3px 9px;}
-    .hero-h1{font-size:14px;line-height:1.35;margin-bottom:2px;}
-    .hero-sub{font-size:12px;line-height:1.45;}
-    .hero-slim{margin-top:7px;padding:5px 6px;gap:4px;border-radius:12px;}
-    .hero-count .num{font-size:19px;}
-    .hero-count .unit{font-size:11px;}
+    .hero{padding:12px 15px 13px;border-radius:16px;}
+    .hero-brand{gap:8px;}
+    .hero-brand .logo{font-size:20px;}
+    .hero-count{padding-left:8px;font-size:11px;}
+    .hero-count .num{font-size:11.5px;}
     .hero-count .u-full{display:none;}
     .hero-count .u-short{display:inline;}
-    .hero-slim .hero-soon{font-size:10.5px;padding:2px 6px;letter-spacing:-0.01em;}
+    .hero-updated{font-size:11px;}
+    .hero-updated .upd-long{display:none;}
+    .hero-updated .upd-short{display:inline;}
+    .hero-h1{margin:7px 0 2px;font-size:17px;line-height:1.32;}
+    .hero-sub{font-size:12px;line-height:1.45;}
   }
   @media (max-width:380px){
-    .hero-nav{gap:3px;}
-    .hero-nav a,.hero-nav button{padding:0 7px;font-size:11.5px;}
-    .hero-nav a.guide-top-btn{padding:0 12px;}
-    .hero-nav .hero-upd-badge{padding:0 6px;font-size:10.5px;}
-    .hero-slim{padding:5px 5px;gap:3px;}
-    .hero-count .num{font-size:18px;}
-    .hero-count .unit{font-size:10.5px;}
-    .hero-slim .hero-soon{font-size:10px;padding:2px 5px;}
+    .hero{padding:11px 13px 12px;}
+    .hero-brand .logo{font-size:18px;}
+    .hero-h1{font-size:16px;}
+    .hero-sub{font-size:11.5px;}
+  }
+
+  /* ===== v52 PC로 보기 전환 줄 — SEO-INDEX(1,031 링크)보다 위 · 모바일·미니앱에서 노출 · 데스크톱 일반 화면에서는 숨김 ===== */
+  .view-mode-row{position:relative;display:flex;justify-content:flex-end;margin:0 2px 8px;}
+  .view-mode-link{display:inline-flex;align-items:center;gap:3px;padding:3px 2px;font-size:12px;font-weight:700;letter-spacing:-.01em;color:#0B6E66;text-decoration:none;line-height:1.3;}
+  .view-mode-link:hover{text-decoration:underline;color:#084F49;}
+  .view-mode-row .vm-mobile{display:none;}
+  html.force-pc .view-mode-row .vm-pc{display:none;}
+  html.force-pc .view-mode-row .vm-mobile{display:inline-flex;}
+  @media (min-width:900px){
+    .view-mode-row{display:none;}
+  }
+  html.force-pc .view-mode-row{display:flex;}
+  @media (prefers-color-scheme: dark){
+    .view-mode-link{color:#5EEAD4;}
+    .view-mode-link:hover{color:#99F6E4;}
   }
 
   .search-wrap{margin-bottom:0;}
@@ -436,21 +433,6 @@
     color:var(--muted);font-size:14px;line-height:1.6;
   }
 
-  /* 상단 쿠팡 배너 바로 위 슬림 가이드 버튼 */
-  /* v22: 큰 가이드 버튼(📚 무료 체험·특강 신청 가이드 8편 보기) — 파스텔 피치·코랄 강조 + 글씨 1.2배·버튼 확대(모바일에서도 한 줄 유지) */
-  .guide-slim-btn{
-    display:flex;align-items:center;justify-content:center;gap:4px;
-    min-height:56px;margin:0 0 10px;padding:12px 18px;border-radius:16px;
-    background:#FFF0EB;border:1.5px solid #FFCAB8;
-    color:#C2410C;text-decoration:none;font-size:clamp(16.5px, 4.6vw, 19.5px);font-weight:800;letter-spacing:-.01em;
-    white-space:nowrap;
-    box-shadow:0 2px 8px rgba(255,107,74,.12);transition:border-color .15s ease,background .15s ease,color .15s ease;
-  }
-  .guide-slim-btn:hover{border-color:#FFB199;background:#FFE3D9;color:#9A3412;}
-  @media (prefers-color-scheme: dark){
-    .guide-slim-btn{background:#3B231D;border-color:#7A4335;color:#FF9A7F;box-shadow:none;}
-    .guide-slim-btn:hover{background:#4A2C24;border-color:#9A5543;color:#FFB199;}
-  }
   .footer{
     margin-top:18px;padding:14px 10px 0;border-top:1px solid var(--line);
     font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6;
@@ -1112,31 +1094,22 @@
     <div class="hero-top">
       <div class="hero-brand">
         <span class="logo"><span class="lg-k">K</span>클래스<span class="lg-o">올</span></span>
-        <span class="tag">공공수업·체험 통합 안내</span>
+        <span class="hero-count"><strong class="num" id="cnt-all">959</strong><span class="unit"><span class="u-full">개 체험·특강</span><span class="u-short">개 강좌</span></span></span>
       </div>
-      <nav class="hero-nav" id="hero-nav" aria-label="상단 미니 내비게이션">
-        <button type="button" data-tab="list" class="active">강좌 보기</button>
-        <button type="button" data-tab="map">지도</button>
-        <a class="guide-top-btn" href="/guide/">가이드</a>
-        <a href="/about/">소개</a>
-        <span class="hero-upd-badge"><span class="upd-num" id="hero-updated">12.26</span><span class="upd-long"> 업데이트</span><span class="upd-short"> 갱신</span><span hidden id="hero-updated-time">오전 7시 기준</span></span>
-      </nav>
+      <span class="hero-updated"><span id="hero-updated">12.26</span><span class="upd-long"> 업데이트</span><span class="upd-short"> 갱신</span><span hidden id="hero-updated-time">오전 7시 기준</span></span>
     </div>
-    <div class="hero-badges">
-      <span class="hero-badge b1">✨ 전국 공공 체험 큐레이션</span>
-    </div>
-    <h1 class="hero-h1">전국 무료 체험·겨울방학 특강·원데이 클래스 한눈에</h1>
-    <p class="hero-sub">도서관·박물관·청년센터에서 접수 중인 프로그램을 지역·대상·수강료로 빠르게 찾아보세요.</p>
-    <div class="hero-slim" aria-label="요약 통계">
-      <span class="hero-count"><strong class="num" id="cnt-all">959</strong><span class="unit"><span class="u-full">개 체험·특강</span><span class="u-short">개 강좌</span></span></span>
-      <span class="hero-soon">📱 어플/앱 출시 예정</span>
-      <span class="hero-soon hero-daily">🔄 매일매일 업데이트 중</span>
-    </div>
+    <h1 class="hero-h1">전국 무료 체험·겨울방학 특강 한눈에</h1>
+    <p class="hero-sub">주민센터 등 각 지역의 무/유료 체험프로그램을 빠르게 찾아보세요</p>
   </header>
+
+  <!-- v52: PC로 보기/모바일로 보기 — 미니앱·모바일에서 외부 웹 PC 화면으로 이동 (정적 링크 · SEO-INDEX 1,031 링크보다 위) -->
+  <div class="view-mode-row" id="view-mode-row">
+    <a class="view-mode-link vm-pc" id="open-web-pc-link" href="https://kclassall.com/?view=pc" target="_blank" rel="noopener" aria-label="PC 화면으로 보기 (새 창)">PC로 보기 ↗</a>
+    <a class="view-mode-link vm-mobile" id="open-mobile-link" href="https://kclassall.com/?view=mobile">모바일로 보기</a>
+  </div>
 
   <!-- ================= 목록 탭 ================= -->
   <section class="view" id="view-list">
-    <a class="guide-slim-btn" href="/guide/">📚 무료 체험·특강 신청 가이드 8편 보기</a>
 
     <div class="filters">
       <!-- v41: 지역 줄(#reg-row)이 맨 윗줄 · 🎒 방학특강 전용 단독 토글 줄은 검색창 바로 위로 이동 -->
@@ -4557,6 +4530,22 @@ $$("#hero-nav [data-tab]").forEach((b) => b.addEventListener("click", () => {
   switchTab(b.dataset.tab);
   try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch(e){}
 }));
+
+/* v52: PC로 보기 모드에서 '모바일로 보기' — localStorage 해제 후 같은 탭에서 모바일 레이아웃으로 복귀 */
+(function(){
+  const mob = document.getElementById("open-mobile-link");
+  if (!mob) return;
+  mob.addEventListener("click", function (e) {
+    if (!document.documentElement.classList.contains("force-pc")) return;
+    e.preventDefault();
+    try { localStorage.removeItem("kca_view_mode"); } catch (err) {}
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set("view", "mobile");
+      location.href = u.toString();
+    } catch (err) { location.href = "https://kclassall.com/?view=mobile"; }
+  });
+})();
 
 const qEl = $("#q");
 qEl.value = state.q || "";
