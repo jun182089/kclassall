@@ -1,14 +1,14 @@
 /*!
- * K클래스올 강좌 상세 페이지 공통 배너 (v34 · 2026-12-23 / v50 GA4 클릭 추적 · 2026-12-26)
+ * K클래스올 강좌 상세 페이지 공통 배너 (v34 · 2026-12-23 / v50 GA4 클릭 추적 · 2026-12-26 / v51 전환 동선 · 2026-12-26)
  * ------------------------------------------------------------------
  * - 981개 강좌 상세 페이지의 <div id="class-ad-slot" data-closed="..."> 한 곳에
  *   메인과 같은 11종 제휴 배너를 한 번에 1개씩 순환 표시한다.
  * - 배너 목록·링크·이미지·수수료 고지 문구는 이 파일 하나로만 관리한다.
  *   (개별 HTML에는 마커와 이 스크립트 로드만 있음 → 이 파일만 고치면 전체 반영)
- * - 페이지를 열 때마다 랜덤 시작 → 10초마다 자동 전환(호버·비활성 탭 정지)
- *   + 좌우 화살표(‹ ›)·좌우 스와이프(40px) 수동 넘김.
+ * - 페이지를 열 때마다 10초마다 자동 전환(호버·비활성 탭 정지) + 좌우 화살표(‹ ›)·좌우 스와이프(40px) 수동 넘김.
  * - 쿠팡 배너(vendor === "coupang") 바로 아래에 쿠팡 파트너스 수수료 문구를 표시.
- */
+ * - v51: ① 활성 페이지 '신청하기' 바로 아래에 쿠팡 슬림 카드 1칸(#detail-apply-ad · ad_slot detail_after_apply)
+ *        ② 회전 배너 시작을 무작위 대신 쿠팡 일반 링크(seq 5/7) 중 위 카드와 다른 링크로 시작. */
 (function () {
   "use strict";
 
@@ -86,7 +86,8 @@
     }
     kcaV50Track("affiliate_click", {
       affiliate_network: net,
-      ad_slot: a.closest("#class-ad-slot") ? "detail_banner" : "detail_other",
+      /* v51: 신청 버튼 바로 아래 슬림 카드(#detail-apply-ad)는 detail_after_apply 로 구분 */
+      ad_slot: a.closest("#class-ad-slot") ? "detail_banner" : (a.closest("#detail-apply-ad") ? "detail_after_apply" : "detail_other"),
       ad_label: al.slice(0, 80),
       link_url: href,
       page_path: pagePath
@@ -113,6 +114,73 @@
   ];
 
   var slot = document.getElementById("class-ad-slot");
+
+  /* ===== v51(2026-12-26): '신청하기' 바로 아래 쿠팡 슬림 카드 1칸 (ad_slot: detail_after_apply) =====
+     - v50 실측: 신청하기 버튼(모바일 y≈936)보다 478px 아래에야 배너가 있었다 → 버튼 바로 아래로 끌어올린다.
+     - 링크 2종(겨울방학 보드게임 jLIhZ6lcrY · 초등 새학기 문구 세트 jLIh0b61lc)을 페이지 ID(경로) 해시로 반반 노출.
+     - 활성(접수 중·접수예정·마감 임박) 페이지만. 마감 페이지의 비활성 버튼 아래에는 넣지 않는다(기존 하단 배너 유지).
+     - target=_blank rel="noopener noreferrer sponsored" + 쿠팡 파트너스 수수료 고지 한 줄. */
+  var DETAIL_CARD_ADS = [
+    { seq: 5, href: "https://link.coupang.com/a/jLIhZ6lcrY", badge: "쿠팡", title: "🧩 겨울방학 실내놀이 · 보드게임", sub: "아이와 집에서 즐기는 흔한남매 방탈출 보드게임 보기", cta: "보러 가기 →", note: COUPANG_NOTE },
+    { seq: 7, href: "https://link.coupang.com/a/jLIh0b61lc", badge: "쿠팡", title: "🎒 초등 새학기 · 입학 준비물 세트", sub: "스테들러 학용품 문구 세트 한 번에 준비하기", cta: "보러 가기 →", note: COUPANG_NOTE }
+  ];
+  var kcaV51DetailCard = null; // 카드를 넣었으면 그 광고 객체(회전 배너 시작 링크를 다르게 고르는 데 쓴다)
+  var DAA_CSS = [
+    "#detail-apply-ad{margin:12px 0 2px;min-width:0;font-family:\"Pretendard\",-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",\"Segoe UI\",sans-serif;line-height:1.5;}",
+    "#detail-apply-ad *{box-sizing:border-box;}",
+    "#detail-apply-ad .daa-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px 12px 8px;background:var(--surface,#FFFFFF);border:1px solid #DCEDEA;border-radius:14px;box-shadow:0 2px 8px rgba(17,24,39,.05);}",
+    "#detail-apply-ad .daa-label{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.08em;line-height:1.5;color:#64748B;background:#F1F5F5;border:1px solid #DCE7E5;white-space:nowrap;}",
+    "#detail-apply-ad .daa-html{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0;min-height:64px;padding:10px 12px;line-height:1.4;text-decoration:none;border-radius:10px;color:#1F2937;background:linear-gradient(120deg,#FFF5F5 0%,#FFFDF9 52%,#EEF7F2 100%);border:1px solid #F2D8D5;box-shadow:0 1px 4px rgba(17,24,39,.06);}",
+    "#detail-apply-ad .daa-txt{display:flex;flex-direction:column;justify-content:center;gap:4px;flex:1 1 auto;min-width:0;line-height:1.4;}",
+    "#detail-apply-ad .daa-heading{display:flex;align-items:flex-start;gap:6px;min-width:0;}",
+    "#detail-apply-ad .daa-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#C81E1E;color:#FFFFFF;border:1px solid #B91C1C;font-size:11.5px;font-weight:800;line-height:1.35;padding:2px 6px;border-radius:5px;letter-spacing:-0.01em;white-space:nowrap;}",
+    "#detail-apply-ad .daa-html strong{display:block;flex:1 1 auto;min-width:0;margin:0;font-size:14.5px;font-weight:800;line-height:1.38;white-space:normal;word-break:keep-all;color:#B42318;letter-spacing:-0.02em;}",
+    "#detail-apply-ad .daa-sub{display:block;margin:0;font-size:12px;font-weight:500;line-height:1.4;white-space:normal;word-break:keep-all;color:#475569;}",
+    "#detail-apply-ad .daa-go{flex:0 0 auto;white-space:nowrap;background:#2E7D5B;color:#fff;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;line-height:1.2;}",
+    "#detail-apply-ad .daa-note{margin:0;text-align:center;font-size:10px;line-height:1.4;color:#9CA3AF;word-break:keep-all;overflow-wrap:anywhere;}",
+    "@media (max-width:400px){#detail-apply-ad .daa-html{padding:9px 10px;gap:8px;}#detail-apply-ad .daa-html strong{font-size:13.5px;}#detail-apply-ad .daa-sub{font-size:11.5px;}#detail-apply-ad .daa-go{padding:6px 10px;font-size:12px;}}",
+    "@media (prefers-color-scheme: dark){#detail-apply-ad .daa-card{background:#182226;border-color:#2A3A3D;box-shadow:none;}#detail-apply-ad .daa-label{background:#243337;border-color:#324A4D;color:#9AA3AF;}}"
+  ].join("\n");
+
+  function kcaV51PickDetailAd() {
+    var path = location.pathname || "";
+    var h = 0;
+    for (var i = 0; i < path.length; i++) h = (h * 31 + path.charCodeAt(i)) % 100003;
+    return (h % 2 === 0) ? DETAIL_CARD_ADS[0] : DETAIL_CARD_ADS[1];
+  }
+
+  function kcaV51MountDetailCard() {
+    var applyBtn = document.querySelector(".actions a.apply-btn"); // 마감 페이지는 <button disabled> 라 null → 넣지 않음
+    if (!applyBtn || document.getElementById("detail-apply-ad")) return;
+    var ad = kcaV51PickDetailAd();
+    kcaV51DetailCard = ad;
+    if (!document.getElementById("detail-apply-ad-css")) {
+      var st = document.createElement("style");
+      st.id = "detail-apply-ad-css";
+      st.textContent = DAA_CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var wrap = document.createElement("div");
+    wrap.id = "detail-apply-ad";
+    wrap.setAttribute("aria-label", "추천 광고");
+    wrap.setAttribute("data-vendor", "coupang");
+    wrap.setAttribute("data-seq", String(ad.seq));
+    wrap.innerHTML = '<div class="daa-card">' +
+      '<span class="daa-label">광고</span>' +
+      '<a class="daa-html" href="' + esc(ad.href) + '" target="_blank" rel="noopener noreferrer sponsored" aria-label="' + esc(ad.badge + " " + ad.title) + '">' +
+        '<span class="daa-txt"><span class="daa-heading"><span class="daa-badge">' + esc(ad.badge) + '</span><strong>' + esc(ad.title) + '</strong></span>' +
+        '<span class="daa-sub">' + esc(ad.sub) + '</span></span>' +
+        '<span class="daa-go">' + esc(ad.cta) + '</span>' +
+      '</a>' +
+      '<p class="daa-note">' + esc(ad.note) + '</p>' +
+      '</div>';
+    /* 신청하기 버튼 바로 아래(버튼 안내문 다음, 링크 복사 버튼 앞)에 끼워 넣는다 */
+    var after = applyBtn.nextElementSibling;
+    if (after && after.classList && after.classList.contains("note")) after.insertAdjacentElement("afterend", wrap);
+    else applyBtn.insertAdjacentElement("afterend", wrap);
+  }
+  kcaV51MountDetailCard();
+
   if (!slot) return;
 
   /* ===== 스타일 주입 (#class-ad-slot 범위로 한정) ===== */
@@ -195,7 +263,10 @@
   }
 
   var n = CLASS_ADS.length;
-  var cur = Math.floor(Math.random() * n);
+  /* v51: 회전 배너 시작 — 무작위 1/11(iframe 포함) 대신 쿠팡 일반 링크(seq 5 또는 7)로 시작.
+     위쪽 '신청하기 바로 아래' 카드(#detail-apply-ad)와는 다른 링크로 시작해 두 링크가 겹치지 않게 한다.
+     카드가 없는 마감 페이지에서는 seq 5(겨울방학 보드게임 jLIhZ6lcrY). */
+  var cur = kcaV51DetailCard ? (kcaV51DetailCard.seq === 5 ? 7 : 5) : 5;
   var swapping = false;
   var timer = null;
   var hover = false;
