@@ -1,11 +1,11 @@
 {
  "accessTimes": [
   {
-   "count": 231,
+   "count": 230,
    "label": "오전 10시"
   },
   {
-   "count": 134,
+   "count": 102,
    "label": "오전 9시"
   },
   {
@@ -25,7 +25,7 @@
    "label": "오후 1시"
   },
   {
-   "count": 14,
+   "count": 13,
    "label": "오후 3시"
   },
   {
@@ -45,13 +45,13 @@
    "label": "오전 8시"
   }
  ],
- "active": 959,
- "catAdult": 394,
- "catKid": 565,
- "catYouth": 19,
- "closed": 72,
- "closingFree": 5,
- "data_date": "2026-12-26",
+ "active": 906,
+ "catAdult": 353,
+ "catKid": 553,
+ "catYouth": 18,
+ "closed": 125,
+ "closingFree": 4,
+ "data_date": "2026-12-27",
  "districtCounts": {
   "강원|삼척시": 2,
   "강원|속초시": 6,
@@ -70,7 +70,7 @@
   "경남|사천시": 1,
   "경남|양산시": 18,
   "경남|진주시": 1,
-  "경남|창원시 성산구": 136,
+  "경남|창원시 성산구": 120,
   "경남|창원시 의창구": 22,
   "경북|경산시": 5,
   "경북|경주시": 1,
@@ -100,8 +100,8 @@
   "부산|동구": 3,
   "부산|동래구": 8,
   "부산|부산진구": 29,
-  "부산|북구": 24,
-  "부산|사상구": 43,
+  "부산|북구": 23,
+  "부산|사상구": 14,
   "부산|사하구": 1,
   "부산|서구": 13,
   "부산|수영구": 8,
@@ -112,7 +112,7 @@
   "서울|강남구": 1,
   "서울|강동구": 6,
   "서울|강서구": 5,
-  "서울|관악구": 3,
+  "서울|관악구": 2,
   "서울|광진구": 3,
   "서울|구로구": 4,
   "서울|노원구": 11,
@@ -132,7 +132,7 @@
   "세종|새롬동": 1,
   "울산|남구": 5,
   "울산|북구": 5,
-  "울산|울주군": 21,
+  "울산|울주군": 17,
   "인천|검단구": 4,
   "인천|계양구": 10,
   "인천|남동구": 7,
@@ -145,48 +145,47 @@
   "전북|남원시": 3,
   "전북|익산시": 6,
   "전북|전주시": 2,
-  "제주|서귀포시": 9,
+  "제주|서귀포시": 8,
   "제주|제주시": 6,
   "충남|공주시": 3,
-  "충남|논산시": 1,
   "충남|아산시": 1,
   "충남|천안시": 7,
   "충북|증평군": 1,
   "충북|청주시": 8
  },
- "firstCome": 632,
- "free": 637,
+ "firstCome": 600,
+ "free": 632,
  "freeAmountChecked": 178,
  "freeAmountMax": 80000,
  "freeAmountMin": 1000,
- "freeOnly": 449,
+ "freeOnly": 444,
  "freeWithMaterial": 184,
  "generated_by": "work/kclassall-reserve/sync_stats.py",
  "guideCount": 8,
- "korean_date": "2026년 12월 26일",
+ "korean_date": "2026년 12월 27일",
  "lottery": 6,
- "paid": 322,
+ "paid": 274,
  "regionCounts": {
   "강원": 9,
   "경기": 138,
-  "경남": 185,
+  "경남": 169,
   "경북": 10,
   "광주": 45,
   "대구": 69,
   "대전": 35,
-  "부산": 198,
-  "서울": 137,
+  "부산": 168,
+  "서울": 136,
   "세종": 3,
-  "울산": 31,
+  "울산": 27,
   "인천": 42,
   "전남": 10,
   "전북": 11,
-  "제주": 15,
-  "충남": 12,
+  "제주": 14,
+  "충남": 11,
   "충북": 9
  },
- "resident": 56,
- "short_date_ko": "12월 26일",
+ "resident": 51,
+ "short_date_ko": "12월 27일",
  "sourceCounts": {
   "official": 105,
   "public_data": 271,
@@ -222,26 +221,26 @@
   }
  ],
  "status": {
-  "closed": 72,
-  "open": 748,
-  "soon": 211
+  "closed": 125,
+  "open": 697,
+  "soon": 209
  },
- "titleWinterVacation": 156,
+ "titleWinterVacation": 155,
  "topRegions": [
   {
-   "count": 198,
-   "region": "부산"
+   "count": 169,
+   "region": "경남"
   },
   {
-   "count": 185,
-   "region": "경남"
+   "count": 168,
+   "region": "부산"
   },
   {
    "count": 138,
    "region": "경기"
   },
   {
-   "count": 137,
+   "count": 136,
    "region": "서울"
   },
   {
@@ -261,15 +260,15 @@
    "region": "대전"
   },
   {
-   "count": 31,
+   "count": 27,
    "region": "울산"
   },
   {
-   "count": 15,
+   "count": 14,
    "region": "제주"
   },
   {
-   "count": 12,
+   "count": 11,
    "region": "충남"
   },
   {
@@ -299,17 +298,17 @@
  ],
  "total": 1031,
  "upcomingFree": 163,
- "updated_at": "2026-12-26T07:30:00+09:00",
- "updated_dot": "12.26",
+ "updated_at": "2026-12-27T07:30:00+09:00",
+ "updated_dot": "12.27",
  "updated_time_ko": "오전 7시",
- "vacation": 301,
+ "vacation": 300,
  "vacationAll": 316,
  "version": "v39",
  "view": {
-  "closed": 72,
-  "closing": 7,
-  "open": 755,
+  "closed": 125,
+  "closing": 5,
+  "open": 704,
   "upcoming": 197
  },
- "waiting": 283
+ "waiting": 280
 }
