@@ -10,7 +10,7 @@ window.__KCA_DATA_META__ = {
   "soon": 209,
   "upcoming": 197,
   "closing": 5,
-  "guideCount": 8,
+  "guideCount": 9,
   "sources": {
     "official": 105,
     "public_data": 271,
