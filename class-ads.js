@@ -1,8 +1,8 @@
 /*!
- * K클래스올 강좌 상세 페이지 공통 배너 (v34 · 2026-12-23 / v50 GA4 클릭 추적 · 2026-12-26 / v51 전환 동선 · 2026-12-26)
+ * K클래스올 강좌 상세 페이지 공통 배너 (v34 · 2026-12-23 / v50 GA4 클릭 추적 · 2026-12-26 / v51 전환 동선 · 2026-12-26 / v68 쿠팡 iframe 제거)
  * ------------------------------------------------------------------
  * - 981개 강좌 상세 페이지의 <div id="class-ad-slot" data-closed="..."> 한 곳에
- *   메인과 같은 11종 제휴 배너를 한 번에 1개씩 순환 표시한다.
+ *   메인과 같은 10종 제휴 배너를 한 번에 1개씩 순환 표시한다.
  * - 배너 목록·링크·이미지·수수료 고지 문구는 이 파일 하나로만 관리한다.
  *   (개별 HTML에는 마커와 이 스크립트 로드만 있음 → 이 파일만 고치면 전체 반영)
  * - 페이지를 열 때마다 10초마다 자동 전환(호버·비활성 탭 정지) + 좌우 화살표(‹ ›)·좌우 스와이프(40px) 수동 넘김.
@@ -14,7 +14,7 @@
 
   /* ===== v50(2026-12-26): GA4 클릭 이벤트 — 제휴 배너 affiliate_click · 기관 신청 apply_click =====
      - /class/{id}/ 1,031장이 모두 이 파일을 로드하므로, 개별 HTML을 고치지 않고 이 한 곳에서 추적한다.
-     - 쿠팡 직영 캐러셀(1071774·1071773)은 타 도메인 iframe이라 내부 클릭을 잡을 수 없다(가짜 이벤트 없음).
+     - v68: 쿠팡도 iframe 위젯 대신 직접 <a> 링크 카드로 바뀌어 모든 배너 클릭을 이 위임 이벤트가 잡는다(측정 불가 iframe 없음).
      - 링크 이동을 막지 않는다(preventDefault 없음) · transport_type: 'beacon' · gtag 없으면 조용히 통과. */
   function kcaV50Network(href) {
     try {
@@ -97,20 +97,19 @@
   var COUPANG_NOTE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
   var ROTATE_MS = 10000;
 
-  /* ===== 메인 index.html FEED_ADS 11종과 동일한 배너 목록 =====
+  /* ===== 메인 index.html FEED_ADS 10종과 동일한 배너 목록 (v68: 쿠팡 캐러셀 iframe 항목 제거) =====
      바꾸려면 이 배열만 수정하세요. (vendor: 업체 키 · note: 필수 고지 문구) */
   var CLASS_ADS = [
     { vendor: "myrealtrip", href: "https://click.linkprice.com/click.php?m=myrealtrip&a=A100712796&l=jGwo&u_id=", img: "https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png", alt: "마이리얼트립 제휴 배너" },
     { vendor: "toss", type: "og", href: "https://toss.shopping/_m/t4b7XmBw", img: "/banners/toss_deals_800x150.png", alt: "토스쇼핑 선착순 특가", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
     { vendor: "babybjorn", href: "https://click.linkprice.com/click.php?m=babybjorn&a=A100712796&l=65zU&u_id=", img: "https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png", alt: "Babybjorn 제휴 배너" },
     { vendor: "toss", type: "og", href: "https://toss.shopping/_m/9lywZMru", img: "/banners/toss_home_800x150.png", alt: "토스쇼핑", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
-    { vendor: "klook", href: "https://click.linkprice.com/click.php?m=klook&a=A100712796&l=0015&u_id=", img: "http://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg", alt: "클룩 제휴 배너" },
+    { vendor: "klook", href: "https://click.linkprice.com/click.php?m=klook&a=A100712796&l=0015&u_id=", img: "https://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg", alt: "클룩 제휴 배너" },
     { vendor: "coupang", type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jLIhZ6lcrY", title: "🧩 겨울방학 실내놀이 · 보드게임", sub: "아이와 집에서 즐기는 흔한남매 방탈출 보드게임 보기", cta: "보러 가기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
     { vendor: "toss", type: "og", href: "https://toss.shopping/_m/Zp30TBcy", img: "/banners/toss_fresh_800x150.png", alt: "토스쇼핑 오아시스", w: 800, h: 150, note: "✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
     { vendor: "coupang", type: "holiday", badge: "쿠팡", href: "https://link.coupang.com/a/jLIh0b61lc", title: "🎒 초등 새학기 · 입학 준비물 세트", sub: "스테들러 학용품 문구 세트 한 번에 준비하기", cta: "보러 가기 →", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
     { vendor: "ypbooks", href: "https://click.linkprice.com/click.php?m=ypbooks&a=A100712796&l=ripq&u_id=", img: "https://img.linkprice.com/files/glink/ypbooks/20250206/67a43806d24d0_728x90.png", alt: "인터넷영풍문고 제휴 배너" },
-    { vendor: "ali", type: "og", href: "https://appu.kr/?i=12545775", img: "/banners/ali_800x150.png", alt: "알리익스프레스", w: 800, h: 150, note: "이 포스팅은 알리익스프레스 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
-    { vendor: "coupang", type: "coupang_carousel", src: "https://ads-partners.coupang.com/widgets.html?id=1071774&template=carousel&trackingCode=AF8219068&subId=kclassall&width=680&height=140&tsource=", note: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." }
+    { vendor: "ali", type: "og", href: "https://appu.kr/?i=12545775", img: "/banners/ali_800x150.png", alt: "알리익스프레스", w: 800, h: 150, note: "이 포스팅은 알리익스프레스 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." }
   ];
 
   var slot = document.getElementById("class-ad-slot");
@@ -208,9 +207,6 @@
     "#class-ad-slot .cad-og img{display:block;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:800/150;object-fit:cover;border-radius:10px;}",
     "#class-ad-slot .cad-note{margin:4px 0 0;text-align:center;font-size:10.5px;line-height:1.4;color:#9CA3AF;word-break:keep-all;overflow-wrap:anywhere;}",
     "#class-ad-slot .cad-og + .cad-note{margin:6px 0 0;font-size:10px;}",
-    "#class-ad-slot .cad-carousel{width:100%;max-width:680px;margin:0 auto;}",
-    "#class-ad-slot .cad-carousel iframe{display:block;width:100%;max-width:680px;height:140px;border:0;border-radius:10px;margin:0 auto;background:transparent;overflow:hidden;}",
-    "#class-ad-slot .cad-carousel .cad-note{margin:6px 0 0;}",
     "#class-ad-slot .cad-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:7;width:28px;height:28px;padding:0;margin:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.9);border:1px solid #E2E8F0;color:#334155;font-size:19px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(17,24,39,.10);-webkit-user-select:none;user-select:none;}",
     "#class-ad-slot .cad-nav:hover{background:#FFFFFF;border-color:#94A3B8;color:#1E293B;}",
     "#class-ad-slot .cad-nav:active{transform:translateY(-50%) scale(0.94);}",
@@ -241,16 +237,11 @@
   function bannerHtml(ad) {
     var note = noteOf(ad);
     var noteHtml = note ? '<p class="cad-note">' + esc(note) + "</p>" : "";
-    if (ad.type === "coupang_carousel") {
-      return '<div class="cad-carousel" aria-label="쿠팡 파트너스 추천 상품">' +
-        '<iframe src="' + esc(ad.src) + '" width="680" height="140" loading="lazy" referrerpolicy="unsafe-url" scrolling="no" title="쿠팡 파트너스 추천 상품"></iframe>' +
-        noteHtml + "</div>";
-    }
     if (ad.type === "holiday") {
       var badge = ad.badge ? '<span class="cad-badge">' + esc(ad.badge) + "</span>" : "";
       var sub = ad.sub ? '<span class="cad-sub">' + esc(ad.sub) + "</span>" : "";
       var aria = (ad.badge ? ad.badge + " " : "") + ad.title;
-      return '<a class="cad-html" href="' + esc(ad.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(aria) + '">' +
+      return '<a class="cad-html" href="' + esc(ad.href) + '" target="_blank" rel="noopener noreferrer sponsored" aria-label="' + esc(aria) + '">' +
         '<div class="cad-txt"><div class="cad-heading">' + badge + "<strong>" + esc(ad.title) + "</strong></div>" + sub + "</div>" +
         '<span class="cad-go">' + esc(ad.cta) + "</span></a>" + noteHtml;
     }
@@ -263,7 +254,7 @@
   }
 
   var n = CLASS_ADS.length;
-  /* v51: 회전 배너 시작 — 무작위 1/11(iframe 포함) 대신 쿠팡 일반 링크(seq 5 또는 7)로 시작.
+  /* v51: 회전 배너 시작 — 무작위 대신 쿠팡 일반 링크(seq 5 또는 7)로 시작(v68: 10종, idx 5/7은 그대로 쿠팡 겨울방학·새학기).
      위쪽 '신청하기 바로 아래' 카드(#detail-apply-ad)와는 다른 링크로 시작해 두 링크가 겹치지 않게 한다.
      카드가 없는 마감 페이지에서는 seq 5(겨울방학 보드게임 jLIhZ6lcrY). */
   var cur = kcaV51DetailCard ? (kcaV51DetailCard.seq === 5 ? 7 : 5) : 5;
