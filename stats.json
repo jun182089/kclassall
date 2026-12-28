@@ -1,11 +1,11 @@
 {
  "accessTimes": [
   {
-   "count": 468,
+   "count": 489,
    "label": "오전 10시"
   },
   {
-   "count": 146,
+   "count": 171,
    "label": "오전 9시"
   },
   {
@@ -49,14 +49,15 @@
    "label": "오후 12시"
   }
  ],
- "active": 1222,
- "catAdult": 411,
- "catKid": 811,
- "catYouth": 18,
+ "active": 1268,
+ "catAdult": 437,
+ "catKid": 831,
+ "catYouth": 24,
  "closed": 158,
  "closingFree": 17,
  "data_date": "2026-12-28",
  "districtCounts": {
+  "강원|강릉시": 9,
   "강원|삼척시": 2,
   "강원|속초시": 6,
   "강원|양양군": 1,
@@ -166,25 +167,26 @@
   "제주|서귀포시": 8,
   "제주|제주시": 6,
   "충남|공주시": 3,
+  "충남|당진시": 37,
   "충남|아산시": 1,
   "충남|천안시": 7,
   "충북|증평군": 1,
   "충북|청주시": 40
  },
- "firstCome": 577,
- "free": 941,
- "freeAmountChecked": 312,
+ "firstCome": 598,
+ "free": 977,
+ "freeAmountChecked": 331,
  "freeAmountMax": 3500035,
  "freeAmountMin": 1000,
- "freeOnly": 615,
- "freeWithMaterial": 322,
+ "freeOnly": 631,
+ "freeWithMaterial": 341,
  "generated_by": "work/kclassall-reserve/sync_stats.py",
  "guideCount": 10,
  "korean_date": "2026년 12월 28일",
- "lottery": 6,
- "paid": 281,
+ "lottery": 9,
+ "paid": 291,
  "regionCounts": {
-  "강원": 34,
+  "강원": 43,
   "경기": 321,
   "경남": 172,
   "경북": 38,
@@ -199,15 +201,15 @@
   "전남": 10,
   "전북": 11,
   "제주": 14,
-  "충남": 11,
+  "충남": 48,
   "충북": 41
  },
- "resident": 44,
+ "resident": 45,
  "short_date_ko": "12월 28일",
  "sourceCounts": {
   "official": 105,
   "public_data": 271,
-  "reserve_portal": 887,
+  "reserve_portal": 933,
   "교육청 도서관 통합예약": 65,
   "평생교육진흥원": 52
  },
@@ -223,7 +225,7 @@
    "label": "공공데이터"
   },
   {
-   "count": 887,
+   "count": 933,
    "key": "reserve_portal",
    "label": "지자체·교육청 통합예약"
   },
@@ -240,8 +242,8 @@
  ],
  "status": {
   "closed": 158,
-  "open": 802,
-  "soon": 420
+  "open": 839,
+  "soon": 429
  },
  "titleWinterVacation": 259,
  "topRegions": [
@@ -270,8 +272,16 @@
    "region": "대구"
   },
   {
+   "count": 48,
+   "region": "충남"
+  },
+  {
    "count": 45,
    "region": "광주"
+  },
+  {
+   "count": 43,
+   "region": "강원"
   },
   {
    "count": 42,
@@ -286,20 +296,12 @@
    "region": "경북"
   },
   {
-   "count": 34,
-   "region": "강원"
-  },
-  {
    "count": 29,
    "region": "대전"
   },
   {
    "count": 14,
    "region": "제주"
-  },
-  {
-   "count": 11,
-   "region": "충남"
   },
   {
    "count": 11,
@@ -314,19 +316,19 @@
    "region": "세종"
   }
  ],
- "total": 1380,
- "upcomingFree": 298,
- "updated_at": "2026-12-28T11:52:00+09:00",
+ "total": 1426,
+ "upcomingFree": 300,
+ "updated_at": "2026-12-28T13:25:00+09:00",
  "updated_dot": "12.28",
- "updated_time_ko": "오전 11시",
+ "updated_time_ko": "오후 1시",
  "vacation": 415,
  "vacationAll": 442,
  "version": "v39",
  "view": {
   "closed": 158,
   "closing": 25,
-  "open": 864,
-  "upcoming": 333
+  "open": 901,
+  "upcoming": 342
  },
- "waiting": 605
+ "waiting": 638
 }

@@ -2,21 +2,21 @@
    data-1~14.js와 guide/ 폴더에서 자동 계산해 기록합니다. 직접 고치지 말고 sync_stats.py를 실행하세요. */
 window.__KCA_DATA_META__ = {
   "data_date": "2026-12-28",
-  "updated_at": "2026-12-28T11:52:00+09:00",
-  "total": 1380,
-  "active": 1222,
+  "updated_at": "2026-12-28T13:25:00+09:00",
+  "total": 1426,
+  "active": 1268,
   "closed": 158,
-  "open": 802,
-  "soon": 420,
-  "upcoming": 333,
+  "open": 839,
+  "soon": 429,
+  "upcoming": 342,
   "closing": 25,
   "guideCount": 10,
   "sources": {
     "official": 105,
     "public_data": 271,
-    "reserve_portal": 887,
+    "reserve_portal": 933,
     "평생교육진흥원": 52,
     "교육청 도서관 통합예약": 65
   },
-  "updatedLabel": "12.28 오전 11시 기준"
+  "updatedLabel": "12.28 오후 1시 기준"
 };
