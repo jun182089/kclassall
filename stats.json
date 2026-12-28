@@ -1,11 +1,11 @@
 {
  "accessTimes": [
   {
-   "count": 467,
+   "count": 468,
    "label": "오전 10시"
   },
   {
-   "count": 130,
+   "count": 146,
    "label": "오전 9시"
   },
   {
@@ -49,9 +49,9 @@
    "label": "오후 12시"
   }
  ],
- "active": 1205,
- "catAdult": 409,
- "catKid": 796,
+ "active": 1222,
+ "catAdult": 411,
+ "catKid": 811,
  "catYouth": 18,
  "closed": 158,
  "closingFree": 17,
@@ -73,6 +73,7 @@
   "경기|안양시": 14,
   "경기|여주시": 2,
   "경기|용인시": 81,
+  "경기|의왕시": 14,
   "경기|의정부시": 2,
   "경기|이천시": 52,
   "경기|파주시": 13,
@@ -84,6 +85,7 @@
   "경남|진주시": 1,
   "경남|창원시 성산구": 120,
   "경남|창원시 의창구": 22,
+  "경남|통영시": 3,
   "경북|경산시": 5,
   "경북|경주시": 4,
   "경북|구미시": 25,
@@ -170,12 +172,12 @@
   "충북|청주시": 40
  },
  "firstCome": 577,
- "free": 924,
- "freeAmountChecked": 304,
+ "free": 941,
+ "freeAmountChecked": 312,
  "freeAmountMax": 3500035,
  "freeAmountMin": 1000,
- "freeOnly": 606,
- "freeWithMaterial": 314,
+ "freeOnly": 615,
+ "freeWithMaterial": 322,
  "generated_by": "work/kclassall-reserve/sync_stats.py",
  "guideCount": 10,
  "korean_date": "2026년 12월 28일",
@@ -183,8 +185,8 @@
  "paid": 281,
  "regionCounts": {
   "강원": 34,
-  "경기": 307,
-  "경남": 169,
+  "경기": 321,
+  "경남": 172,
   "경북": 38,
   "광주": 45,
   "대구": 65,
@@ -205,7 +207,7 @@
  "sourceCounts": {
   "official": 105,
   "public_data": 271,
-  "reserve_portal": 870,
+  "reserve_portal": 887,
   "교육청 도서관 통합예약": 65,
   "평생교육진흥원": 52
  },
@@ -221,7 +223,7 @@
    "label": "공공데이터"
   },
   {
-   "count": 870,
+   "count": 887,
    "key": "reserve_portal",
    "label": "지자체·교육청 통합예약"
   },
@@ -238,17 +240,17 @@
  ],
  "status": {
   "closed": 158,
-  "open": 797,
-  "soon": 408
+  "open": 802,
+  "soon": 420
  },
- "titleWinterVacation": 252,
+ "titleWinterVacation": 259,
  "topRegions": [
   {
-   "count": 307,
+   "count": 321,
    "region": "경기"
   },
   {
-   "count": 169,
+   "count": 172,
    "region": "경남"
   },
   {
@@ -312,19 +314,19 @@
    "region": "세종"
   }
  ],
- "total": 1363,
- "upcomingFree": 286,
- "updated_at": "2026-12-28T07:30:00+09:00",
+ "total": 1380,
+ "upcomingFree": 298,
+ "updated_at": "2026-12-28T11:52:00+09:00",
  "updated_dot": "12.28",
- "updated_time_ko": "오전 7시",
- "vacation": 408,
- "vacationAll": 435,
+ "updated_time_ko": "오전 11시",
+ "vacation": 415,
+ "vacationAll": 442,
  "version": "v39",
  "view": {
   "closed": 158,
   "closing": 25,
-  "open": 859,
-  "upcoming": 321
+  "open": 864,
+  "upcoming": 333
  },
- "waiting": 590
+ "waiting": 605
 }
