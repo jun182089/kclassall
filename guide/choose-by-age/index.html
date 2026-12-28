@@ -76,7 +76,7 @@
   .article strong{font-weight:800;}
   .article a{color:#008B7B;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
   .article a:hover{color:#00A896;}
-  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 6px !important;line-height:1.75;}
+  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 18px !important;line-height:1.75;}
   .checklist{list-style:none;padding:0 !important;margin:12px 0 14px !important;display:flex;flex-direction:column;gap:7px;}
   .checklist li{position:relative;background:#F4FBFA;border:1px solid #CDEDE8;border-radius:10px;padding:9px 12px 9px 34px;font-size:13.5px;line-height:1.6;margin:0;}
   .checklist li::before{content:"\2713";position:absolute;left:12px;top:9px;color:var(--accent);font-weight:900;}
@@ -106,6 +106,19 @@
   .foot-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;font-weight:700;}
   .foot-links a{color:#008B7B;text-decoration:none;}
   .foot-links a:hover{text-decoration:underline;}
+  /* v64+ 가이드 읽기 양식 */
+  .article{text-align:left;word-break:keep-all;overflow-wrap:anywhere;}
+  .article p{margin:0 0 14px;line-height:1.85;}
+  .article h2{margin:30px 0 12px;padding:0 0 8px 12px;border-left:5px solid var(--accent);border-bottom:1px solid var(--line);line-height:1.4;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{margin:20px 0 8px;padding:0;}
+  .article blockquote{margin:14px 0 18px;padding:14px 16px;background:var(--accent-soft, #EEF4FF);border-left:5px solid var(--accent, #2563EB);border-radius:0 12px 12px 0;font-size:14.5px;font-weight:700;line-height:1.7;color:var(--text);}
+  .article blockquote p{margin:0;}
+  .article blockquote strong{font-weight:800;}
+  .article ul,.article ol{margin:0 0 16px;padding-left:22px;}
+  .article li{margin:6px 0;line-height:1.75;}
+  .article hr{border:0;border-top:1px dashed var(--line);margin:26px 0;}
+  .article .lead{margin-bottom:18px;line-height:1.8;}
 </style>
 </head>
 <body>
@@ -132,6 +145,9 @@
 <p class="lead">K클래스올 접수 중 강좌 1,377건 가운데 어린이·가족 대상은 919건, 성인 대상은 458건(그중 청년 24건)이에요. 강좌 제목에는 ‘초등 1~3학년’, ‘예비 초등 1학년’, ‘유아·초등 가족’처럼 대상이 드러나 있는 경우가 많아요. 아이 나이에 맞춰 강좌를 고르는 기준을 정리해 드릴게요.</p>
 
 <h2>1. 유아·예비 초등 (6~7세)</h2>
+<blockquote>
+  <p>이 나이대는 아이만 참여하는지, 보호자가 함께 들어가는지가 기관마다 달라요. 상세 안내의 ‘대상’ 줄과 기관 공식 페이지의 참여 안내를 꼭 확인해 주세요.</p>
+</blockquote>
 <ul>
   <li><strong>화명도서관(부산 북구)</strong> — ‘처음 만나는 학교, 처음 쓰는 일기(예비 초등 1학년)’ · 2027년 1월 5일·26일 · 재료비 10,000원 · 마감 임박</li>
   <li><strong>만덕도서관(부산 북구)</strong> — ‘문해력 탄탄! 그림책 한글놀이(유아·2027년 초등 입학예정자)’ · 무료 · 재료비 10,000원</li>
@@ -142,6 +158,9 @@
 <p>이 나이대는 아이만 참여하는지, 보호자가 함께 들어가는지가 기관마다 달라요. 상세 안내의 ‘대상’ 줄과 기관 공식 페이지의 참여 안내를 꼭 확인해 주세요.</p>
 
 <h2>2. 초등 저학년 (1~3학년)</h2>
+<blockquote>
+  <p>초등 1~3학년 대상 강좌는 무료인 곳도 있고 재료비가 붙는 곳도 있어요. 카드의 ‘비용:’ 줄을 함께 확인해 주세요.</p>
+</blockquote>
 <ul>
   <li><strong>화명도서관(부산 북구)</strong> — ‘부캉이와 떠나는 부산 바다 대탐험(초등 1~3학년)’ · 재료비 20,000원 · 마감 임박</li>
   <li><strong>솔밭작은도서관(부산 북구)</strong> — ‘생각이 자라는 AI 창작교실(초등 1~3학년)’ · 무료 · 1월 5일~14일</li>
@@ -151,6 +170,9 @@
 </ul>
 
 <h2>3. 초등 고학년 (4~6학년) · 중학생</h2>
+<blockquote>
+  <p>초등 고학년·중학생 강좌도 무료인 곳과 재료비·교재비가 붙는 곳이 함께 있어요. 카드의 ‘비용:’ 줄을 함께 봐 주세요.</p>
+</blockquote>
 <ul>
   <li><strong>진주시립도서관(경남 진주시)</strong> — ‘겨울 독서교실(초등 3~4학년)’ · 재료비 15,000원 · 2자리 남음</li>
   <li><strong>양양교육도서관(강원 양양군)</strong> — ‘전쟁으로 보는 세계사(초등 4~중학생)’ · 무료</li>
@@ -162,6 +184,9 @@
 </ul>
 
 <h2>4. 성인·청년, 가족이 함께 듣는 강좌</h2>
+<blockquote>
+  <p>형제자매 나이가 다르면 ‘유아·초등 가족’, ‘초등 가족’처럼 가족 단위로 모집하는 강좌가 효율적이에요.</p>
+</blockquote>
 <ul>
   <li><strong>청년아지트 나와유(충남 아산시)</strong> — ‘글라스아트 액막이 도어벨 만들기(성인)’ · 15,000원 · 마감 임박</li>
   <li><strong>서울청년센터 관악 신림동쓰리룸(서울 관악구)</strong> — ‘라탄화병 만들기(청년)’ · 12월 26일 · 수강료 상세 확인 · 마감 임박</li>
@@ -172,6 +197,9 @@
 <p>형제자매 나이가 다르면 ‘유아·초등 가족’, ‘초등 가족’처럼 가족 단위로 모집하는 강좌가 효율적이에요. 불암산나비정원(서울 노원구)의 ‘(토) 네이쳐 LAB - 겨울잠을 자는 동물들’은 유아~초등 저학년 대상으로 10,000원이에요.</p>
 
 <h2>5. 나이별 체크리스트</h2>
+<blockquote>
+  <p>제목 괄호의 학년·나이 표기와 상세 안내의 ‘대상’ 줄을 확인하고, 보호자 동반 여부와 참가 인원도 봐 주세요.</p>
+</blockquote>
 <ul class="checklist">
   <li>제목 괄호의 학년·나이 표기 확인하기 (예: 만 19세 이상, 초등 4~중학생)</li>
   <li>상세 안내의 ‘대상’ 줄 확인하기 — 세부 대상이 없으면 ‘기관 공식 페이지 확인’으로 표시돼요</li>
@@ -183,6 +211,9 @@
 <p class="note">※ 소개한 강좌와 인원은 2026년 12월 28일 기준이며, 접수 상황에 따라 달라질 수 있습니다.</p>
 
 <h2>6. 자주 묻는 질문</h2>
+<blockquote>
+  <p>카드 제목 괄호의 학년 표기와 상세 안내 ‘대상’ 줄을 함께 보면 아이 학년을 정확히 알 수 있어요.</p>
+</blockquote>
 <h3>Q. 아이 학년만 정확히 알고 싶어요.</h3>
 <p>카드 제목 괄호의 학년 표기와 상세 안내 ‘대상’ 줄을 함께 봐 주세요. 제목에 학년이 없는 강좌는 상세 안내의 ‘대상’에 ‘초등 1~2학년’, ‘청년/직장인, 성인’처럼 적혀 있어요.</p>
 <h3>Q. 어린이 강좌만 먼저 보고 싶어요.</h3>

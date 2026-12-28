@@ -76,7 +76,7 @@
   .article strong{font-weight:800;}
   .article a{color:#008B7B;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
   .article a:hover{color:#00A896;}
-  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 6px !important;line-height:1.75;}
+  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 18px !important;line-height:1.75;}
   .checklist{list-style:none;padding:0 !important;margin:12px 0 14px !important;display:flex;flex-direction:column;gap:7px;}
   .checklist li{position:relative;background:#F4FBFA;border:1px solid #CDEDE8;border-radius:10px;padding:9px 12px 9px 34px;font-size:13.5px;line-height:1.6;margin:0;}
   .checklist li::before{content:"\2713";position:absolute;left:12px;top:9px;color:var(--accent);font-weight:900;}
@@ -116,6 +116,19 @@
   .infotable tr:last-child td{border-bottom:0;}
   .infotable td strong{color:#1F2937;}
   @media (max-width:520px){ .infotable{font-size:12.5px;} }
+  /* v64+ 가이드 읽기 양식 */
+  .article{text-align:left;word-break:keep-all;overflow-wrap:anywhere;}
+  .article p{margin:0 0 14px;line-height:1.85;}
+  .article h2{margin:30px 0 12px;padding:0 0 8px 12px;border-left:5px solid var(--accent);border-bottom:1px solid var(--line);line-height:1.4;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{margin:20px 0 8px;padding:0;}
+  .article blockquote{margin:14px 0 18px;padding:14px 16px;background:var(--accent-soft, #EEF4FF);border-left:5px solid var(--accent, #2563EB);border-radius:0 12px 12px 0;font-size:14.5px;font-weight:700;line-height:1.7;color:var(--text);}
+  .article blockquote p{margin:0;}
+  .article blockquote strong{font-weight:800;}
+  .article ul,.article ol{margin:0 0 16px;padding-left:22px;}
+  .article li{margin:6px 0;line-height:1.75;}
+  .article hr{border:0;border-top:1px dashed var(--line);margin:26px 0;}
+  .article .lead{margin-bottom:18px;line-height:1.8;}
 </style>
 </head>
 <body>
@@ -143,6 +156,9 @@
 
 <h2>1. 내 강좌는 선착순일까, 추첨일까</h2>
 <p>접수 방법은 카드의 <strong>접수기간·접수방법</strong> 줄과 기관 공고의 <strong>선정방법</strong>에 적혀 있어요. 서울시 공공서비스예약은 “이용자 선정방법(선착순/추첨/심사) 결정은 담당기관에서 정하는 사항”이라고 안내해요.</p>
+<blockquote>
+  <p>접수 방법은 카드의 ‘접수기간·접수방법’ 줄과 기관 공고의 ‘선정방법’에 적혀 있어요. 선착순은 시작 시각이 곧 성공률이고, 추첨은 기간 안에만 신청하면 순서가 상관없어요.</p>
+</blockquote>
 <div class="table-scroll">
 <table class="infotable">
   <thead><tr><th>방식</th><th>정해지는 때</th><th>공략 포인트</th></tr></thead>
@@ -153,9 +169,13 @@
   </tbody>
 </table>
 </div>
-<p>추첨제는 빨리 신청할수록 유리할까요? 아닙니다. 김포시 평생학습관은 “전 강좌 추첨제”, 안양시 만안평생학습센터는 “컴퓨터 추첨”이에요. 추첨 강좌는 마감 전에 신청을 마치는 것이 핵심이에요.</p>
+<p>추첨제는 빨리 신청할수록 유리할까요? 아닙니다.</p>
+<p>김포시 평생학습관은 “전 강좌 추첨제”, 안양시 만안평생학습센터는 “컴퓨터 추첨”이에요. 추첨 강좌는 마감 전에 신청을 마치는 것이 핵심이에요.</p>
 
 <h2>2. 접수 시작 5분 전, 이것만은 미리 준비해요</h2>
+<blockquote>
+  <p>접수 시작 5분 전에는 회원가입·로그인, 수강생 정보, 결제 수단·증빙서류, 남은 자리를 미리 확인해 두세요.</p>
+</blockquote>
 <ul class="checklist">
   <li><strong>회원가입·로그인</strong> — 서울시 공공서비스예약은 통합회원 가입과 휴대폰 본인확인이 필요하고, 양주시 평생학습포털은 “회원가입 및 로그인 필수”예요.</li>
   <li><strong>수강생 정보</strong> — 어린이 강좌는 아이 이름·생년월일·아이디로 신청해요. 고양시도서관은 “어린이 아이디로 신청”, 화서다산도서관은 “아이디 1개당 1명만 신청”이에요.</li>
@@ -166,6 +186,9 @@
 <div class="tipbox"><strong>접수 시작 시각은 오전 10시가 가장 많아요.</strong> 시작 시각이 안내된 강좌는 오전 10시 513건, 오전 9시 229건, 오후 2시 46건 순이었어요. 오전 9시·10시 강좌는 전날 로그인과 알람을 미리 맞춰 두세요.</div>
 
 <h2>3. 걸리기 쉬운 중복 신청 제한</h2>
+<blockquote>
+  <p>1인 신청 강좌 수, 같은 과목 중복, 지망 순위, 타인 명의, 취소·노쇼 제한까지 기관마다 기준이 달라요.</p>
+</blockquote>
 <ul>
   <li><strong>1인 신청 강좌 수</strong> — 화성시 동탄4동·대전 서구 1인 2강좌, 김포시·양주시 1인 3강좌, 인천 여성복지관 분기별 3과목이에요.</li>
   <li><strong>같은 과목 중복 불가</strong> — 안양시 평생학습원은 주·야간, 입문·초·중급처럼 같은 과목은 중복 신청할 수 없어요.</li>
@@ -176,6 +199,9 @@
 
 <h2>4. 대기 접수는 이렇게 확정으로 바뀌어요</h2>
 <p>정원이 찬 강좌는 ‘대기 접수’ 상태가 돼요. 접수 중 1,377건 가운데 698건의 안내문에 ‘대기’가 적혀 있고, 카드에도 ‘잔여석·대기 접수’ 배지가 붙어요.</p>
+<blockquote>
+  <p>접수 중 1,377건 가운데 698건의 안내문에 ‘대기’가 적혀 있고, 취소가 나면 순번대로 승인 안내가 와요. 기한 안에 결제해야 확정돼요.</p>
+</blockquote>
 <ol>
   <li><strong>대기 접수도 순서대로</strong> — 성산스포츠센터는 “예약대기 1~5번까지 접수하고 순번에 따라 자동 문자 안내”를 해요.</li>
   <li><strong>취소가 나면 승인 안내</strong> — 앞선 신청자가 취소하거나 미결제로 밀리면 순번대로 문자·카카오톡 안내가 와요.</li>
@@ -191,6 +217,9 @@
 </div>
 
 <h2>5. 신청 당일 성공률을 높이는 순서</h2>
+<blockquote>
+  <p>전날 준비를 끝내고, 시작 10분 전~시작 시각에 로그인해 새로고침 뒤 바로 신청하고, 신청 직후 예약확인목록에서 [예약완료]를 확인해요.</p>
+</blockquote>
 <ol>
   <li><strong>전날</strong> — 회원가입·본인인증·수강생 정보·결제 수단·증빙서류를 끝내요.</li>
   <li><strong>시작 10분 전~시작 시각</strong> — 로그인하고 상세 화면을 열어 두고, 새로고침 뒤 바로 신청해요.</li>
@@ -200,6 +229,9 @@
 </ol>
 
 <h2>6. 신청 전 체크리스트</h2>
+<blockquote>
+  <p>선정방법과 1인 신청 제한을 확인하고, 접수 시작 시각에 알람을 맞춰 [예약완료] 상태와 결제 기한까지 챙겨요.</p>
+</blockquote>
 <ul class="checklist">
   <li>내 강좌의 선정방법(선착순·추첨·순위)을 공고에서 확인했어요</li>
   <li>1인 신청 강좌 수와 중복 제한을 확인했어요</li>
@@ -209,8 +241,12 @@
 <p class="note">※ 접수 방식·결제 기한·제한은 기관마다 달라요. 2026년 12월 24일까지 확인한 공공예약 포털과 기관 공고 기준이며, 신청 전 기관 공식 공고문을 꼭 확인해 주세요.</p>
 
 <h2>7. 자주 묻는 질문</h2>
+<blockquote>
+  <p>추첨제는 빨리 신청할수록 유리하지 않아요. 기간 안에 신청하면 같은 조건으로 컴퓨터 추첨을 해요.</p>
+</blockquote>
 <h3>Q. 추첨제 강좌는 빨리 신청하면 유리한가요?</h3>
-<p>아니요. 기간 안에 신청하면 같은 조건으로 컴퓨터 추첨을 해요. 김포시 평생학습관은 전 강좌 추첨제예요. 다만 마감 전에 접수 완료를 확인해 주세요.</p>
+<p>아니요. 기간 안에 신청하면 같은 조건으로 컴퓨터 추첨을 해요.</p>
+<p>김포시 평생학습관은 전 강좌 추첨제예요. 다만 마감 전에 접수 완료를 확인해 주세요.</p>
 <h3>Q. 정원이 찬 강좌는 방법이 없나요?</h3>
 <p>대기 접수가 열려 있는 기관이 있어요. 카드에 ‘대기 접수’가 표시되면 대기자로 등록해 두고, 승인 문자를 받으면 기한 안에 결제해요. 대기 인원이 다 차면 등록할 수 없어요.</p>
 <h3>Q. 신청만 해 두고 결제를 늦으면 어떻게 되나요?</h3>

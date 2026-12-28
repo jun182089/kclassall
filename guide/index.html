@@ -76,7 +76,7 @@
   .article strong{font-weight:800;}
   .article a{color:#008B7B;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
   .article a:hover{color:#00A896;}
-  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 6px !important;line-height:1.75;}
+  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 18px !important;line-height:1.75;}
   .checklist{list-style:none;padding:0 !important;margin:12px 0 14px !important;display:flex;flex-direction:column;gap:7px;}
   .checklist li{position:relative;background:#F4FBFA;border:1px solid #CDEDE8;border-radius:10px;padding:9px 12px 9px 34px;font-size:13.5px;line-height:1.6;margin:0;}
   .checklist li::before{content:"\2713";position:absolute;left:12px;top:9px;color:var(--accent);font-weight:900;}
@@ -106,6 +106,19 @@
   .foot-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;font-weight:700;}
   .foot-links a{color:#008B7B;text-decoration:none;}
   .foot-links a:hover{text-decoration:underline;}
+  /* v64+ 가이드 읽기 양식 */
+  .article{text-align:left;word-break:keep-all;overflow-wrap:anywhere;}
+  .article p{margin:0 0 14px;line-height:1.85;}
+  .article h2{margin:30px 0 12px;padding:0 0 8px 12px;border-left:5px solid var(--accent);border-bottom:1px solid var(--line);line-height:1.4;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{margin:20px 0 8px;padding:0;}
+  .article blockquote{margin:14px 0 18px;padding:14px 16px;background:var(--accent-soft, #EEF4FF);border-left:5px solid var(--accent, #2563EB);border-radius:0 12px 12px 0;font-size:14.5px;font-weight:700;line-height:1.7;color:var(--text);}
+  .article blockquote p{margin:0;}
+  .article blockquote strong{font-weight:800;}
+  .article ul,.article ol{margin:0 0 16px;padding-left:22px;}
+  .article li{margin:6px 0;line-height:1.75;}
+  .article hr{border:0;border-top:1px dashed var(--line);margin:26px 0;}
+  .article .lead{margin-bottom:18px;line-height:1.8;}
 </style>
 </head>
 <body>

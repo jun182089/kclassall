@@ -76,7 +76,7 @@
   .article strong{font-weight:800;}
   .article a{color:#008B7B;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
   .article a:hover{color:#00A896;}
-  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 6px !important;line-height:1.75;}
+  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 18px !important;line-height:1.75;}
   .checklist{list-style:none;padding:0 !important;margin:12px 0 14px !important;display:flex;flex-direction:column;gap:7px;}
   .checklist li{position:relative;background:#F4FBFA;border:1px solid #CDEDE8;border-radius:10px;padding:9px 12px 9px 34px;font-size:13.5px;line-height:1.6;margin:0;}
   .checklist li::before{content:"\2713";position:absolute;left:12px;top:9px;color:var(--accent);font-weight:900;}
@@ -106,6 +106,19 @@
   .foot-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;font-weight:700;}
   .foot-links a{color:#008B7B;text-decoration:none;}
   .foot-links a:hover{text-decoration:underline;}
+  /* v64+ 가이드 읽기 양식 */
+  .article{text-align:left;word-break:keep-all;overflow-wrap:anywhere;}
+  .article p{margin:0 0 14px;line-height:1.85;}
+  .article h2{margin:30px 0 12px;padding:0 0 8px 12px;border-left:5px solid var(--accent);border-bottom:1px solid var(--line);line-height:1.4;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{margin:20px 0 8px;padding:0;}
+  .article blockquote{margin:14px 0 18px;padding:14px 16px;background:var(--accent-soft, #EEF4FF);border-left:5px solid var(--accent, #2563EB);border-radius:0 12px 12px 0;font-size:14.5px;font-weight:700;line-height:1.7;color:var(--text);}
+  .article blockquote p{margin:0;}
+  .article blockquote strong{font-weight:800;}
+  .article ul,.article ol{margin:0 0 16px;padding-left:22px;}
+  .article li{margin:6px 0;line-height:1.75;}
+  .article hr{border:0;border-top:1px dashed var(--line);margin:26px 0;}
+  .article .lead{margin-bottom:18px;line-height:1.8;}
 </style>
 </head>
 <body>
@@ -133,16 +146,26 @@
 
 <h2>1. 지역 칩을 여러 개 골라 볼 수 있어요</h2>
 <p>목록 위 지역 필터에서 시·도 칩을 누르면 그 아래에 구·군 칩이 나타나요. 예를 들어 부산을 누르면 사상구 14건, 북구 23건, 부산진구 29건, 남구 17건, 서구 13건처럼 구·군별 건수가 함께 표시돼요.</p>
-<p>시·도 칩은 <strong>여러 개를 동시에 선택</strong>할 수 있어요. 경남과 부산을 함께 누르면 두 지역 강좌가 같이 보이고, 선택한 칩을 <strong>다시 누르면 그 지역만 해제</strong>돼요. 구·군 칩도 마찬가지로 여러 개를 고르고 다시 눌러 해제할 수 있어요. 시·도 구성을 바꾸면 구·군 선택은 초기화되고, <strong>전체 지역</strong> 칩을 누르면 한 번에 되돌아가요.</p>
+<blockquote>
+  <p>시·도 칩과 구·군 칩은 여러 개를 동시에 선택할 수 있고, 선택한 칩을 다시 누르면 그 지역만 해제돼요.</p>
+</blockquote>
+<p>시·도 칩은 <strong>여러 개를 동시에 선택</strong>할 수 있어요. 경남과 부산을 함께 누르면 두 지역 강좌가 같이 보이고, 선택한 칩을 <strong>다시 누르면 그 지역만 해제</strong>돼요.</p>
+<p>구·군 칩도 마찬가지로 여러 개를 고르고 다시 눌러 해제할 수 있어요. 시·도 구성을 바꾸면 구·군 선택은 초기화되고, <strong>전체 지역</strong> 칩을 누르면 한 번에 되돌아가요.</p>
 
 <h2>2. 구·군별 페이지와 주요 지역</h2>
 <p>강좌가 많은 지역은 텍스트 목록으로 된 별도 페이지도 있어요. 경기는 용인시 81건·성남시 23건, 서울은 서초구 61건, 경남은 창원시 성산구 120건·양산시 18건·창원시 의창구 22건, 부산은 사상구 14건·북구 23건·부산진구 29건·연제구 18건·남구 17건, 울산은 울주군 16건, 대구는 수성구 16건, 광주는 광산구 26건처럼 건수가 많은 구·군을 정리해 두었어요.</p>
+<blockquote>
+  <p>강좌가 많은 지역은 텍스트 목록으로 된 별도 페이지도 있어요. 경기는 용인시 81건, 서울은 서초구 61건, 경남은 창원시 성산구 120건처럼 정리해 두었어요.</p>
+</blockquote>
 <ul>
   <li>시·도 전체: <a href="/busan/">부산</a> · <a href="/gyeongnam/">경남</a> · <a href="/seoul/">서울</a> · <a href="/daegu/">대구</a> · <a href="/gyeonggi/">경기</a> · <a href="/ulsan/">울산</a> · <a href="/sejong/">세종</a> · <a href="/jeonbuk/">전북</a> · <a href="/jeonnam/">전남</a> · <a href="/chungbuk/">충북</a> 등 17개 시·도</li>
   <li>구·군: <a href="/gyeonggi/yongin/">경기 용인시</a> · <a href="/seoul/seocho/">서울 서초구</a> · <a href="/busan/sasang/">부산 사상구</a> · <a href="/busan/bukgu/">부산 북구</a> · <a href="/busan/busanjin/">부산 부산진구</a> · <a href="/busan/namgu/">부산 남구</a> · <a href="/gyeongnam/changwon-seongsan/">경남 창원시 성산구</a> · <a href="/gyeongnam/yangsan/">경남 양산시</a> · <a href="/gyeonggi/seongnam/">경기 성남시</a> · <a href="/ulsan/ulju/">울산 울주군</a> · <a href="/daegu/suseong/">대구 수성구</a> · <a href="/gwangju/gwangsan/">광주 광산구</a></li>
 </ul>
 
 <h2>3. 부산이라면 이 강좌들부터 살펴보세요</h2>
+<blockquote>
+  <p>부산은 화명도서관·부산도서관·부산수학문화관·부산교육역사관 같은 곳에서 무료·재료비 강좌를 접수 중이에요.</p>
+</blockquote>
 <div class="examplebox">
   <ul>
     <li><strong>화명도서관(북구)</strong> — ‘부캉이와 떠나는 부산 바다 대탐험(초등 1~3학년)’ 재료비 20,000원 · ‘처음 만나는 학교, 처음 쓰는 일기(예비 초등 1학년)’ 재료비 10,000원</li>
@@ -159,6 +182,9 @@
 <p>부산 전체 강좌는 <a href="/busan/">부산 페이지</a>에서, 구·군별 강좌는 <a href="/busan/sasang/">부산 사상구</a>·<a href="/busan/bukgu/">부산 북구</a>·<a href="/busan/busanjin/">부산 부산진구</a>·<a href="/busan/namgu/">부산 남구</a> 페이지에서 텍스트 목록으로도 확인할 수 있어요.</p>
 
 <h2>4. 검색창과 지도를 함께 쓰면 더 빨라요</h2>
+<blockquote>
+  <p>검색창에 지역명·기관명·체험명을 입력하고, 지도 탭의 ‘내 주변 보기’로 현재 위치 근처 기관을 찾을 수 있어요.</p>
+</blockquote>
 <ul>
   <li><strong>검색창</strong>에 ‘부산’, ‘도서관’, ‘박물관’, ‘라탄’처럼 지역명·기관명·체험명을 입력하면 제목·기관·지역·요약·안내를 한 번에 검색해요.</li>
   <li>수강료 필터에서 <strong>🆓 무료</strong>를 함께 누르면 무료 강좌 1,036건만 남아요. 그중 341건은 재료비·교재비가 별도로 적혀 있으니 카드의 ‘비용:’ 줄을 꼭 확인해 주세요.</li>
@@ -166,6 +192,9 @@
 </ul>
 
 <h2>5. 동네 강좌 찾을 때 체크리스트</h2>
+<blockquote>
+  <p>기관명과 주소, 운영기간, 재료비를 확인하고 마음에 드는 강좌는 캘린더 저장·☆ 찜으로 남겨 두세요.</p>
+</blockquote>
 <ul class="checklist">
   <li>상세 안내의 ‘장소’ 줄에서 기관명과 주소 확인하기</li>
   <li>평일 낮 수업인지 저녁·주말 수업인지 운영기간 확인하기</li>
@@ -177,6 +206,9 @@
 
 <h2>6. 필터를 바꾸다가 새로고침했을 때</h2>
 <p>화면을 새로고침하면 선택했던 지역·대상·수강료 필터는 ‘전체 지역·전체·전체’로 초기화돼요. 다만 <strong>☆ 찜과 ✓ 신청완료</strong>는 그대로 남아 있어서 ⭐ 찜·신청 탭에서 다시 확인할 수 있어요.</p>
+<blockquote>
+  <p>화면을 새로고침하면 필터는 ‘전체 지역·전체·전체’로 초기화되지만, ☆ 찜과 ✓ 신청완료는 그대로 남아 있어요.</p>
+</blockquote>
 <p class="note">※ 지역별 건수와 강좌 정보는 2026년 12월 28일 기준입니다.</p>
 
 <div class="cta-row">

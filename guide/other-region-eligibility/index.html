@@ -76,7 +76,7 @@
   .article strong{font-weight:800;}
   .article a{color:#008B7B;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
   .article a:hover{color:#00A896;}
-  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 6px !important;line-height:1.75;}
+  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 18px !important;line-height:1.75;}
   .checklist{list-style:none;padding:0 !important;margin:12px 0 14px !important;display:flex;flex-direction:column;gap:7px;}
   .checklist li{position:relative;background:#F4FBFA;border:1px solid #CDEDE8;border-radius:10px;padding:9px 12px 9px 34px;font-size:13.5px;line-height:1.6;margin:0;}
   .checklist li::before{content:"\2713";position:absolute;left:12px;top:9px;color:var(--accent);font-weight:900;}
@@ -116,6 +116,19 @@
   .infotable tr:last-child td{border-bottom:0;}
   .infotable td strong{color:#1F2937;}
   @media (max-width:520px){ .infotable{font-size:12.5px;} }
+  /* v64+ 가이드 읽기 양식 */
+  .article{text-align:left;word-break:keep-all;overflow-wrap:anywhere;}
+  .article p{margin:0 0 14px;line-height:1.85;}
+  .article h2{margin:30px 0 12px;padding:0 0 8px 12px;border-left:5px solid var(--accent);border-bottom:1px solid var(--line);line-height:1.4;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{margin:20px 0 8px;padding:0;}
+  .article blockquote{margin:14px 0 18px;padding:14px 16px;background:var(--accent-soft, #EEF4FF);border-left:5px solid var(--accent, #2563EB);border-radius:0 12px 12px 0;font-size:14.5px;font-weight:700;line-height:1.7;color:var(--text);}
+  .article blockquote p{margin:0;}
+  .article blockquote strong{font-weight:800;}
+  .article ul,.article ol{margin:0 0 16px;padding-left:22px;}
+  .article li{margin:6px 0;line-height:1.75;}
+  .article hr{border:0;border-top:1px dashed var(--line);margin:26px 0;}
+  .article .lead{margin-bottom:18px;line-height:1.8;}
 </style>
 </head>
 <body>
@@ -143,6 +156,9 @@
 
 <h2>1. 카드에서 먼저 볼 두 줄</h2>
 <p>카드의 <strong>대상</strong> 줄과 <strong>접수기간·접수방법</strong> 줄이에요. 예를 들어 경기 성남시 도서관 강좌에는 “성남시 거주자 우선”, 부산 금정구평생학습관 강좌에는 “금정구민 우선접수 12월 21일~22일, 일반접수 12월 23일~27일”이 적혀 있어요.</p>
+<blockquote>
+  <p>카드의 ‘대상’ 줄과 ‘접수기간·접수방법’ 줄에서 지역 이름과 우선접수 날짜를 먼저 확인해요.</p>
+</blockquote>
 <ul>
   <li><strong>대상 줄</strong> — ‘양산시민(주민)’, ‘성남시 거주자 우선’, ‘부산광역시 거주 만 18세 이상’처럼 지역 이름이 들어간 문구를 봐요.</li>
   <li><strong>접수기간·접수방법 줄</strong> — 우선접수 → 일반접수 → 추가모집 순서와 날짜를 확인해요.</li>
@@ -150,6 +166,9 @@
 </ul>
 
 <h2>2. 거주지 조건은 보통 세 갈래예요</h2>
+<blockquote>
+  <p>거주지 조건은 관내 우선접수, 관외 가능, 정원 미달 시 추가모집 세 갈래예요.</p>
+</blockquote>
 <div class="table-scroll">
 <table class="infotable">
   <thead><tr><th>구분</th><th>뜻</th><th>실제 공고 예</th></tr></thead>
@@ -165,6 +184,9 @@
 <p>반대로 부산 남구 대동골문화센터는 “기존 수강생 우선접수(12월 8일~11일)” 뒤에 신규 접수(12월 15일부터)를 받아요. 지역 조건이 아니라 기존 수강생 조건이니 ‘우선접수’라는 말만 보고 넘겨짚지 않아야 해요.</p>
 
 <h2>3. 타 지역 주민이 노릴 수 있는 기회는 이럴 때</h2>
+<blockquote>
+  <p>우선접수 뒤 남은 자리, 정원 미달 강좌의 추가모집, 전 지역 접수 시간, 지역 제한이 없는 곳을 노려 볼 수 있어요.</p>
+</blockquote>
 <ol>
   <li><strong>우선접수 뒤 남은 자리</strong> — 양주시 평생학습관은 1차(양주시민·관내 직장인) 뒤 2차로 “타 지역 거주자 및 1차 미접수자”를 받아요.</li>
   <li><strong>정원 미달 강좌의 추가모집</strong> — 안양시 만안평생학습센터, 남양주시 다산서당(추가모집 중 관외 거주자 접수)처럼 정원이 덜 찬 과목만 타 지역 주민을 받는 곳이 많아요.</li>
@@ -174,6 +196,9 @@
 <div class="tipbox"><strong>타 지역 주민은 수강료가 더 비싼 곳도 있어요.</strong> 남양주시 오남체육문화센터는 남양주시민이 아니면 수영 1차 추첨에 참여할 수 없고, 2차 선착순 접수 기간에 신청하면 수강료를 200%로 부과한다고 안내해요.</div>
 
 <h2>4. ‘관내 거주’ 대신 인정받으려면: 신분증·증빙서류</h2>
+<blockquote>
+  <p>주민등록등본, 재직증명서·사업자등록증, 재학증명서, 신분증, 도서관 회원증 가운데 기관이 요구하는 증빙을 준비해요.</p>
+</blockquote>
 <ul>
   <li><strong>주민등록등본</strong> — 오남체육문화센터는 신규회원 등록 시 “최근 3개월 이내 발급한 주민등록등본”을 지참하라고 안내해요.</li>
   <li><strong>재직증명서·사업자등록증</strong> — 양주시는 관내 소재 직장인 수강 신청 시 재직증명서 제출이 필수이고, 남양주시 다산서당도 “재직증명서 및 사업자등록증 등 증빙서류를 미리 준비”하라고 안내해요.</li>
@@ -184,6 +209,9 @@
 <p>증빙서류는 접수할 때 첨부하는 곳도 있고, 당첨 뒤 기한 안에 내는 곳도 있어요. 안양시 만안평생학습센터는 “당첨 문자를 받은 분에 한해 재직증명서 또는 사원증을 제출”하도록 안내해요. 기한을 넘기면 선정이 취소될 수 있으니 제출 방법까지 확인해 주세요.</p>
 
 <h2>5. K클래스올에서 다른 지역 강좌 찾는 순서</h2>
+<blockquote>
+  <p>지역 칩을 여러 개 선택해 넓히고, 카드의 ‘대상’과 ‘접수기간·접수방법’ 줄에서 지역 조건을 확인해요.</p>
+</blockquote>
 <ol>
   <li>지역 칩을 여러 개 선택해 인접 시·도까지 넓혀요. 구·군 칩도 함께 고를 수 있어요.</li>
   <li>카드의 ‘대상’과 ‘접수기간·접수방법’ 줄에서 지역 이름과 우선접수를 확인해요.</li>
@@ -193,6 +221,9 @@
 </ol>
 
 <h2>6. 다른 지역 강좌 체크리스트</h2>
+<blockquote>
+  <p>카드 ‘대상’ 줄의 지역 이름과 우선접수·일반접수·추가모집 날짜, 관외 거주자 신청 가능 여부를 확인해요.</p>
+</blockquote>
 <ul class="checklist">
   <li>카드 ‘대상’ 줄에 지역 이름이 있는지 확인했어요</li>
   <li>우선접수·일반접수·추가모집 날짜를 확인했어요</li>
@@ -202,10 +233,14 @@
 <p class="note">※ 거주지 조건·증빙·수강료는 기관 공고마다 달라요. 2026년 12월 24일까지 확인한 기관 공고와 K클래스올 안내문 기준이며, 신청 전 기관 공고 원문을 꼭 확인해 주세요.</p>
 
 <h2>7. 자주 묻는 질문</h2>
+<blockquote>
+  <p>이웃 시·도 강좌도 우선접수 뒤 일반접수·추가모집에서 남은 자리를 받는 곳이 많아요.</p>
+</blockquote>
 <h3>Q. 이웃 시·도 강좌는 아예 신청할 수 없나요?</h3>
 <p>그렇지 않아요. 우선접수 뒤 일반접수·추가모집에서 남은 자리를 받는 곳이 많아요. 양주시는 2차에 타 지역 거주자를, 안양시는 정원 미달 과목에 한해 타시군 거주자를 받아요.</p>
 <h3>Q. 직장이 있는 지역 강좌는 신청할 수 있나요?</h3>
-<p>기관마다 달라요. 양주시는 관내 소재 직장인을 1차 우선접수 대상으로 두고 재직증명서를 받아요. 반대로 경남 사천시평생학습관은 “관내 소재 직장인은 후순위”라고 안내해요. 공고의 ‘교육대상’을 확인해 주세요.</p>
+<p>기관마다 달라요. 양주시는 관내 소재 직장인을 1차 우선접수 대상으로 두고 재직증명서를 받아요.</p>
+<p>반대로 경남 사천시평생학습관은 “관내 소재 직장인은 후순위”라고 안내해요. 공고의 ‘교육대상’을 확인해 주세요.</p>
 <h3>Q. 거주지 조건이 맞지 않으면 접수가 취소되나요?</h3>
 <p>해운대구 평생학습관은 구민 확인을 위해 첫날 신분증을 지참하게 하고, 타구민은 정원 미달 강좌에 한해 참여하게 해요. 정독도서관 독서교실처럼 “서울특별시 외 지역 소재 학교 재학생은 신청 불가”라고 못 박은 곳도 있으니 자격과 증빙을 먼저 확인해 주세요.</p>
 <h3>Q. 전국 어디서나 들을 수 있는 강좌도 있나요?</h3>

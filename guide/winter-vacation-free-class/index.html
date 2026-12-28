@@ -76,7 +76,7 @@
   .article strong{font-weight:800;}
   .article a{color:#008B7B;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
   .article a:hover{color:#00A896;}
-  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 6px !important;line-height:1.75;}
+  .lead{font-size:15px;color:var(--text);background:linear-gradient(135deg,#F4FBFA,#ECF8F6);border:1px solid #CDEDE8;border-radius:14px;padding:14px 15px;margin:0 0 18px !important;line-height:1.75;}
   .checklist{list-style:none;padding:0 !important;margin:12px 0 14px !important;display:flex;flex-direction:column;gap:7px;}
   .checklist li{position:relative;background:#F4FBFA;border:1px solid #CDEDE8;border-radius:10px;padding:9px 12px 9px 34px;font-size:13.5px;line-height:1.6;margin:0;}
   .checklist li::before{content:"\2713";position:absolute;left:12px;top:9px;color:var(--accent);font-weight:900;}
@@ -106,6 +106,19 @@
   .foot-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;font-weight:700;}
   .foot-links a{color:#008B7B;text-decoration:none;}
   .foot-links a:hover{text-decoration:underline;}
+  /* v64+ 가이드 읽기 양식 */
+  .article{text-align:left;word-break:keep-all;overflow-wrap:anywhere;}
+  .article p{margin:0 0 14px;line-height:1.85;}
+  .article h2{margin:30px 0 12px;padding:0 0 8px 12px;border-left:5px solid var(--accent);border-bottom:1px solid var(--line);line-height:1.4;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{margin:20px 0 8px;padding:0;}
+  .article blockquote{margin:14px 0 18px;padding:14px 16px;background:var(--accent-soft, #EEF4FF);border-left:5px solid var(--accent, #2563EB);border-radius:0 12px 12px 0;font-size:14.5px;font-weight:700;line-height:1.7;color:var(--text);}
+  .article blockquote p{margin:0;}
+  .article blockquote strong{font-weight:800;}
+  .article ul,.article ol{margin:0 0 16px;padding-left:22px;}
+  .article li{margin:6px 0;line-height:1.75;}
+  .article hr{border:0;border-top:1px dashed var(--line);margin:26px 0;}
+  .article .lead{margin-bottom:18px;line-height:1.8;}
 </style>
 </head>
 <body>
@@ -133,11 +146,18 @@
 
 <h2>1. 🎒 방학특강만 보기로 방학 강좌만 먼저 모아요</h2>
 <p>메인 화면 목록 탭 필터의 맨 윗줄에 <strong>🎒 방학특강만 보기</strong> 토글이 있어요. 누르면 제목·요약·안내·대상에 ‘방학·겨울방학·방학특강’ 같은 말이 있는 강좌만 남아요. 현재 <strong>490건</strong>이 해당되고, 토글 옆에 건수가 함께 표시돼요.</p>
-<p>이 토글은 다른 필터와 <strong>함께 적용</strong>돼요. 예를 들어 🎒 방학특강만 보기를 켠 상태에서 카테고리 <strong>👨‍👩‍👧 어린이·가족</strong>과 수강료 <strong>🆓 무료</strong>를 누르면, 방학특강이면서 어린이·가족 대상인 무료 강좌만 남아요. 지역 칩이나 검색어를 넣어도 마찬가지예요. 다시 누르면 토글이 꺼지고 원래 목록으로 돌아와요.</p>
+<blockquote>
+  <p><strong>🎒 방학특강만 보기</strong>를 켜면 방학 키워드가 있는 강좌만 남고, 다른 필터와 함께 적용돼요.</p>
+</blockquote>
+<p>이 토글은 다른 필터와 <strong>함께 적용</strong>돼요. 예를 들어 🎒 방학특강만 보기를 켠 상태에서 카테고리 <strong>👨‍👩‍👧 어린이·가족</strong>과 수강료 <strong>🆓 무료</strong>를 누르면, 방학특강이면서 어린이·가족 대상인 무료 강좌만 남아요.</p>
+<p>지역 칩이나 검색어를 넣어도 마찬가지예요. 다시 누르면 토글이 꺼지고 원래 목록으로 돌아와요.</p>
 <p>우리 동네 강좌만 보고 싶다면 지역 칩에서 시·도를 고르고, 그 아래에 나타나는 구·군 칩까지 눌러 좁히면 돼요. 부산을 누르면 사상구 14건, 북구 23건, 부산진구 29건처럼 구·군별 건수가 함께 표시돼요.</p>
 
 <h2>2. 무료인지, 재료비가 따로인지부터 확인해요</h2>
 <p>‘무료’ 필터 결과라고 해서 모두 0원은 아니에요. 12월 28일 기준 무료로 분류된 접수 중 강좌 1,036건 가운데 341건은 ‘재료비 15,000원’처럼 재료비·교재비가 따로 적혀 있고, 금액까지 표시된 강좌만 331건이에요. 카드의 ‘비용:’ 줄과 배지에 실제 부담액이 적혀 있으니 신청 전에 한 번 더 봐 주세요.</p>
+<blockquote>
+  <p>‘무료’ 배지라도 재료비·교재비가 따로 적힌 강좌가 1,036건 가운데 341건이에요. 카드의 ‘비용:’ 줄과 배지를 먼저 봐 주세요.</p>
+</blockquote>
 <div class="examplebox">
   <strong>겨울방학 무료 특강 사례</strong>
   <ul>
@@ -154,10 +174,16 @@
 
 <h2>3. 카드 ‘상세 안내’와 ‘상세 페이지’에서 확인해요</h2>
 <p>카드 제목이나 <strong>상세 안내 ▾</strong>를 누르면 카드 안에서 운영기간·대상·장소·참가비·재료비·접수기간·접수방법·문의 항목이 펼쳐져요. 데이터에 없는 항목은 추측하지 않고 ‘기관 공식 페이지 확인’이라고 표시해요.</p>
+<blockquote>
+  <p>카드의 상세 안내에서 운영기간·대상·장소·참가비·재료비·접수기간·접수방법·문의를 한 번에 확인해요.</p>
+</blockquote>
 <p>더 자세히 볼 때는 상세 안내 맨 아래 <strong>상세 페이지 →</strong>를 누르세요. <strong>강좌별 상세 페이지</strong>에서 긴 안내 글을 문단 단위로 읽기 쉽게 정리해 두었어요. 페이지 맨 아래 <strong>공식 사이트에서 신청하기 ↗</strong> 버튼으로 기관 신청 페이지가 새 창으로 열리고, 마감된 강좌는 버튼이 비활성화돼요.</p>
 <p>2027년 1월에 수업이 시작되는 특강도 접수는 12월 중에 열리는 경우가 많아요. 예를 들어 국립대구박물관 ‘2027 겨울방학 달구벌 역사·공예 가족 체험(초등·무료)’은 12월 24일과 1월 2일에 진행해요. 접수 기간과 방법은 상세 안내의 ‘접수기간·접수방법’ 줄에서 확인할 수 있어요.</p>
 
 <h2>4. 신청 전 5가지 체크리스트</h2>
+<blockquote>
+  <p>대상 학년, 회차 참석, 재료비, 기관 계정, 접수 시작일을 미리 확인하고 ☆ 찜과 캘린더 저장을 해 두세요.</p>
+</blockquote>
 <ul class="checklist">
   <li>제목에 적힌 대상 학년이 아이와 맞는지 (예비 초등 1학년 / 초등 1~3학년 / 4~6학년 등)</li>
   <li>운영기간 중 매 회차에 참석할 수 있는지 (여러 날 진행되는 특강이 많아요)</li>
@@ -168,10 +194,16 @@
 
 <h2>5. 무료 특강은 접수 시작일이 승부처예요</h2>
 <p>무료 특강은 인기가 몰려 접수 첫날 정원이 차는 경우가 많아요. 12월 28일 기준 마감 임박 강좌는 27건이고 그중 17건이 무료 강좌예요. 예를 들어 진주시립도서관 ‘겨울 독서교실(초등 3~4학년)’은 15명 중 13명이 신청해 2자리만 남았고, 화명도서관 ‘부캉이와 떠나는 부산 바다 대탐험(초등 1~3학년)’은 12명 중 11명이 신청해 1자리가 남았어요.</p>
+<blockquote>
+  <p>무료 특강은 접수 첫날 정원이 차는 경우가 많아요. 마감 임박 27건 가운데 17건이 무료 강좌예요.</p>
+</blockquote>
 <p>캘린더 탭은 기본으로 <strong>‘접수 중 전체 일정 보기’</strong>가 켜져 있어서 접수 시작일·마감일과 수업일을 달력에서 한눈에 볼 수 있어요. 날짜를 누르면 그날 행사와 📌 접수 일정을 함께 보여 주니, 접수 시작일을 놓치지 않게 미리 챙겨 두세요.</p>
 <p class="note">※ 본문에 소개한 강좌와 잔여 인원은 2026년 12월 28일 K클래스올 데이터 기준이며, 이후 접수 상황에 따라 달라질 수 있습니다.</p>
 
 <h2>6. 자주 묻는 질문</h2>
+<blockquote>
+  <p><strong>🎒 방학특강만 보기</strong>를 켜고 <strong>🆓 무료</strong>·<strong>👨‍👩‍👧 어린이·가족</strong>을 함께 누르면 조건에 맞는 강좌만 남아요.</p>
+</blockquote>
 <h3>Q. 방학 특강만 보고 싶어요.</h3>
 <p>목록 탭 필터 맨 위의 <strong>🎒 방학특강만 보기</strong>를 켜면 돼요. 여기에 <strong>🆓 무료</strong>와 <strong>👨‍👩‍👧 어린이·가족</strong>을 함께 누르면 조건에 맞는 강좌만 남아요.</p>
 <h3>Q. 화면을 새로고침하면 찜한 강좌도 사라지나요?</h3>

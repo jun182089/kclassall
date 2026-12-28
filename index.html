@@ -1019,6 +1019,27 @@
     .contact-card .cc-btn.ghost{background:#3A201A;border-color:#7A4335;color:#FF9A7F;}
     .contact-card .cc-btn.ghost:hover{background:#4A2A22;}
   }
+  /* ===== v65: ⭐ 찜·신청 탭 가이드 목록 ===== */
+  .saved-guides{margin:18px 0 6px;padding:16px 16px 12px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 6px 18px rgba(15,23,42,.06);}
+  .saved-guides .sg-head{margin:0 0 10px;}
+  .saved-guides .sg-title{margin:0;font-size:16px;font-weight:800;letter-spacing:-0.02em;color:var(--text);}
+  .saved-guides .sg-sub{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all;}
+  .saved-guides .sg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  .saved-guides .sg-list li{margin:0;}
+  .saved-guides .sg-link{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);text-decoration:none;font-size:13.5px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}
+  .saved-guides .sg-link:hover{border-color:var(--accent);background:var(--accent-soft);}
+  .saved-guides .sg-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 6px;border-radius:999px;background:var(--coral-soft);color:var(--coral);font-size:11px;font-weight:800;letter-spacing:.02em;}
+  .saved-guides .sg-name{flex:1 1 auto;min-width:0;}
+  .saved-guides .sg-go{flex:0 0 auto;color:var(--accent);font-size:12px;font-weight:800;white-space:nowrap;}
+  .saved-guides .sg-more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;padding:0 14px;border:1px solid var(--line);border-radius:12px;color:var(--accent);font-size:12.5px;font-weight:800;text-decoration:none;background:var(--surface);}
+  .saved-guides .sg-more:hover{border-color:var(--accent);background:var(--accent-soft);}
+  @media (prefers-color-scheme: dark){
+    .saved-guides{background:linear-gradient(180deg,#111C2E 0%,#0B1220 100%);border-color:#243247;box-shadow:none;}
+    .saved-guides .sg-link{background:#16243B;border-color:#243247;}
+    .saved-guides .sg-link:hover{background:#1B2A41;border-color:var(--accent);}
+    .saved-guides .sg-num{background:#3A201A;color:#FF9A7F;}
+    .saved-guides .sg-more{background:#111C2E;border-color:#243247;}
+  }
   .cal-toggle-sub{font-weight:600;font-size:11.5px;color:var(--muted);}
   .cal-cell.has-reg{box-shadow:inset 0 0 0 1.5px #22C55E;}
   .cal-dot.reg{background:#16A34A;border-radius:2px;}
@@ -1292,6 +1313,29 @@
       <button type="button" class="chip" data-saved="done">✓ 신청완료 <span id="saved-tab-done">0</span></button>
     </div>
     <div class="grid" id="saved-list"></div>
+
+    <!-- v65: 찜·신청 탭 가이드 목록 — build_seo.py가 guide/index.html의 가이드 카드에서 이 블록을 자동 갱신한다 -->
+    <section class="saved-guides" id="saved-guides" aria-labelledby="saved-guides-title">
+      <div class="sg-head">
+        <h3 class="sg-title" id="saved-guides-title">📚 가이드</h3>
+        <p class="sg-sub">강좌를 찾고 신청할 때 도움이 되는 K클래스올 가이드예요. 제목을 누르면 새 창에서 열려요.</p>
+      </div>
+      <ul class="sg-list">
+<!-- GUIDE_LIST_START -->
+        <li><a class="sg-link" href="https://kclassall.com/guide/winter-vacation-free-class/" target="_blank" rel="noopener"><span class="sg-num">01</span><span class="sg-name">겨울방학 무료특강 신청하는 법</span><span class="sg-go" aria-hidden="true">↗</span></a></li>
+        <li><a class="sg-link" href="https://kclassall.com/guide/material-fee-check/" target="_blank" rel="noopener"><span class="sg-num">02</span><span class="sg-name">재료비 따로 드는 강좌 확인하는 법</span><span class="sg-go" aria-hidden="true">↗</span></a></li>
+        <li><a class="sg-link" href="https://kclassall.com/guide/closing-soon-class/" target="_blank" rel="noopener"><span class="sg-num">03</span><span class="sg-name">마감 임박 강좌 놓치지 않는 법</span><span class="sg-go" aria-hidden="true">↗</span></a></li>
+        <li><a class="sg-link" href="https://kclassall.com/guide/find-local-free-class/" target="_blank" rel="noopener"><span class="sg-num">04</span><span class="sg-name">우리 동네 무료 체험 찾는 법</span><span class="sg-go" aria-hidden="true">↗</span></a></li>
+        <li><a class="sg-link" href="https://kclassall.com/guide/choose-by-age/" target="_blank" rel="noopener"><span class="sg-num">05</span><span class="sg-name">아이 나이별 강좌 고르는 법</span><span class="sg-go" aria-hidden="true">↗</span></a></li>
+        <li><a class="sg-link" href="https://kclassall.com/guide/first-come-vs-lottery/" target="_blank" rel="noopener"><span class="sg-num">06</span><span class="sg-name">선착순 vs 추첨제, 신청 성공률 높이는 타이밍과 체크리스트</span><span class="sg-go" aria-hidden="true">↗</span></a></li>
+        <li><a class="sg-link" href="https://kclassall.com/guide/other-region-eligibility/" target="_blank" rel="noopener"><span class="sg-num">07</span><span class="sg-name">우리 동네가 아닌 다른 지역 강좌, 거주지 조건 확인하는 법</span><span class="sg-go" aria-hidden="true">↗</span></a></li>
+        <li><a class="sg-link" href="https://kclassall.com/guide/lifelong-education-voucher/" target="_blank" rel="noopener"><span class="sg-num">08</span><span class="sg-name">평생교육이용권(바우처)으로 무료·할인 강좌 듣는 법</span><span class="sg-go" aria-hidden="true">↗</span></a></li>
+        <li><a class="sg-link" href="https://kclassall.com/guide/child-allowance-2027-classes/" target="_blank" rel="noopener"><span class="sg-num">09</span><span class="sg-name">2027년 아동수당 만 10세 확대 총정리, 초등·어린이 무료 체험과 방학 특강 고르는 법</span><span class="sg-go" aria-hidden="true">↗</span></a></li>
+        <li><a class="sg-link" href="https://kclassall.com/guide/culture-nuri-youth-pass-2027/" target="_blank" rel="noopener"><span class="sg-num">10</span><span class="sg-name">2027년 문화누리카드·청년문화예술패스 총정리, 전시·공연·원데이 클래스 알뜰하게 즐기는 법</span><span class="sg-go" aria-hidden="true">↗</span></a></li>
+        <!-- GUIDE_LIST_END -->
+      </ul>
+      <a class="sg-more" href="https://kclassall.com/guide/" target="_blank" rel="noopener">가이드 전체 보기 ↗</a>
+    </section>
 
     <!-- v27: ⭐ 찜·신청 탭 하단 문의·오류 제보 카드 -->
     <section class="contact-card" id="contact-card" aria-labelledby="contact-card-title">
