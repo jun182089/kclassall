@@ -1,7 +1,7 @@
 {
  "accessTimes": [
   {
-   "count": 485,
+   "count": 486,
    "label": "오전 10시"
   },
   {
@@ -49,9 +49,9 @@
    "label": "오후 12시"
   }
  ],
- "active": 1325,
+ "active": 1326,
  "catAdult": 446,
- "catKid": 879,
+ "catKid": 880,
  "catYouth": 21,
  "closed": 210,
  "closingFree": 47,
@@ -114,7 +114,7 @@
   "부산|강서구": 1,
   "부산|금정구": 1,
   "부산|기장군": 1,
-  "부산|남구": 17,
+  "부산|남구": 18,
   "부산|동구": 3,
   "부산|동래구": 6,
   "부산|부산진구": 20,
@@ -180,12 +180,12 @@
   "충북|증평군": 1,
   "충북|청주시": 40
  },
- "firstCome": 604,
- "free": 993,
+ "firstCome": 605,
+ "free": 994,
  "freeAmountChecked": 307,
  "freeAmountMax": 3500035,
  "freeAmountMin": 1000,
- "freeOnly": 671,
+ "freeOnly": 672,
  "freeWithMaterial": 317,
  "generated_by": "work/kclassall-reserve/sync_stats.py",
  "guideCount": 13,
@@ -200,7 +200,7 @@
   "광주": 45,
   "대구": 59,
   "대전": 29,
-  "부산": 139,
+  "부산": 140,
   "서울": 173,
   "세종": 3,
   "울산": 77,
@@ -214,7 +214,7 @@
  "resident": 49,
  "short_date_ko": "12월 29일",
  "sourceCounts": {
-  "official": 105,
+  "official": 106,
   "public_data": 271,
   "reserve_portal": 1042,
   "교육청 도서관 통합예약": 65,
@@ -222,7 +222,7 @@
  },
  "sources": [
   {
-   "count": 105,
+   "count": 106,
    "key": "official",
    "label": "운영 기관 공식 공고"
   },
@@ -250,7 +250,7 @@
  "status": {
   "closed": 210,
   "open": 855,
-  "soon": 470
+  "soon": 471
  },
  "titleWinterVacation": 282,
  "topRegions": [
@@ -267,7 +267,7 @@
    "region": "경남"
   },
   {
-   "count": 139,
+   "count": 140,
    "region": "부산"
   },
   {
@@ -323,19 +323,19 @@
    "region": "세종"
   }
  ],
- "total": 1535,
- "upcomingFree": 192,
- "updated_at": "2026-12-29T07:30:00+09:00",
+ "total": 1536,
+ "upcomingFree": 193,
+ "updated_at": "2026-12-29T08:25:00+09:00",
  "updated_dot": "12.29",
- "updated_time_ko": "오전 7시",
- "vacation": 438,
- "vacationAll": 490,
+ "updated_time_ko": "오전 8시",
+ "vacation": 439,
+ "vacationAll": 491,
  "version": "v39",
  "view": {
   "closed": 210,
   "closing": 63,
   "open": 1018,
-  "upcoming": 244
+  "upcoming": 245
  },
- "waiting": 669
+ "waiting": 670
 }
