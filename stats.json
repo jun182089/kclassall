@@ -1,11 +1,11 @@
 {
  "accessTimes": [
   {
-   "count": 513,
+   "count": 510,
    "label": "오전 10시"
   },
   {
-   "count": 227,
+   "count": 222,
    "label": "오전 9시"
   },
   {
@@ -25,7 +25,7 @@
    "label": "오후 1시"
   },
   {
-   "count": 13,
+   "count": 14,
    "label": "오후 3시"
   },
   {
@@ -47,14 +47,18 @@
   {
    "count": 1,
    "label": "오후 12시"
+  },
+  {
+   "count": 1,
+   "label": "오후 9시"
   }
  ],
- "active": 1377,
+ "active": 1373,
  "catAdult": 446,
- "catKid": 931,
+ "catKid": 927,
  "catYouth": 21,
- "closed": 210,
- "closingFree": 49,
+ "closed": 219,
+ "closingFree": 48,
  "data_date": "2026-12-29",
  "districtCounts": {
   "강원|강릉시": 9,
@@ -64,9 +68,10 @@
   "강원|원주시": 18,
   "강원|춘천시": 7,
   "경기|고양시": 3,
-  "경기|과천시": 3,
+  "경기|과천시": 4,
   "경기|광명시": 2,
   "경기|구리시": 45,
+  "경기|군포시": 1,
   "경기|김포시": 5,
   "경기|남양주시": 30,
   "경기|동두천시": 17,
@@ -76,7 +81,7 @@
   "경기|안양시": 12,
   "경기|여주시": 2,
   "경기|용인시": 81,
-  "경기|의왕시": 14,
+  "경기|의왕시": 8,
   "경기|의정부시": 2,
   "경기|이천시": 44,
   "경기|파주시": 13,
@@ -183,21 +188,21 @@
   "충북|증평군": 1,
   "충북|청주시": 40
  },
- "firstCome": 646,
- "free": 1018,
- "freeAmountChecked": 307,
+ "firstCome": 647,
+ "free": 1013,
+ "freeAmountChecked": 304,
  "freeAmountMax": 3500035,
  "freeAmountMin": 1000,
- "freeOnly": 696,
- "freeWithMaterial": 317,
+ "freeOnly": 693,
+ "freeWithMaterial": 314,
  "generated_by": "work/kclassall-reserve/sync_stats.py",
  "guideCount": 14,
  "korean_date": "2026년 12월 29일",
  "lottery": 7,
- "paid": 347,
+ "paid": 348,
  "regionCounts": {
   "강원": 43,
-  "경기": 374,
+  "경기": 370,
   "경남": 171,
   "경북": 39,
   "광주": 47,
@@ -214,18 +219,18 @@
   "충남": 46,
   "충북": 41
  },
- "resident": 50,
+ "resident": 51,
  "short_date_ko": "12월 29일",
  "sourceCounts": {
-  "official": 146,
+  "official": 149,
   "public_data": 271,
-  "reserve_portal": 1053,
+  "reserve_portal": 1055,
   "교육청 도서관 통합예약": 65,
   "평생교육진흥원": 52
  },
  "sources": [
   {
-   "count": 146,
+   "count": 149,
    "key": "official",
    "label": "운영 기관 공식 공고"
   },
@@ -235,7 +240,7 @@
    "label": "공공데이터"
   },
   {
-   "count": 1053,
+   "count": 1055,
    "key": "reserve_portal",
    "label": "지자체·교육청 통합예약"
   },
@@ -251,14 +256,14 @@
   }
  ],
  "status": {
-  "closed": 210,
-  "open": 891,
-  "soon": 486
+  "closed": 219,
+  "open": 897,
+  "soon": 476
  },
- "titleWinterVacation": 314,
+ "titleWinterVacation": 308,
  "topRegions": [
   {
-   "count": 374,
+   "count": 370,
    "region": "경기"
   },
   {
@@ -326,19 +331,19 @@
    "region": "세종"
   }
  ],
- "total": 1587,
+ "total": 1592,
  "upcomingFree": 196,
- "updated_at": "2026-12-29T10:35:00+09:00",
+ "updated_at": "2026-12-29T11:30:00+09:00",
  "updated_dot": "12.29",
- "updated_time_ko": "오전 10시",
- "vacation": 476,
- "vacationAll": 528,
+ "updated_time_ko": "오전 11시",
+ "vacation": 470,
+ "vacationAll": 529,
  "version": "v39",
  "view": {
-  "closed": 210,
-  "closing": 66,
-  "open": 1058,
-  "upcoming": 253
+  "closed": 219,
+  "closing": 65,
+  "open": 1054,
+  "upcoming": 254
  },
- "waiting": 683
+ "waiting": 674
 }

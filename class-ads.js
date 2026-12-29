@@ -12,6 +12,11 @@
 (function () {
   "use strict";
 
+  /* ===== v77(2026-12-29): 제휴·홍보 배너 일괄 스위치 =====
+     affiliate-flag.js의 window.__KCA_AFFILIATE_ENABLED__ 가 true가 아니면(현재 false) 아무것도 그리지 않는다.
+     배너·픽셀·수수료 고지·"신청하기" 아래 쿠팡 카드 모두 이 한 줄로 꺼진다. 다시 켜려면 affiliate-flag.js만 true로. */
+  if (window.__KCA_AFFILIATE_ENABLED__ !== true) return;
+
   /* ===== v50(2026-12-26): GA4 클릭 이벤트 — 제휴 배너 affiliate_click · 기관 신청 apply_click =====
      - /class/{id}/ 1,031장이 모두 이 파일을 로드하므로, 개별 HTML을 고치지 않고 이 한 곳에서 추적한다.
      - v68: 쿠팡도 iframe 위젯 대신 직접 <a> 링크 카드로 바뀌어 모든 배너 클릭을 이 위임 이벤트가 잡는다(측정 불가 iframe 없음).

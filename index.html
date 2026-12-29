@@ -47,6 +47,8 @@
 <meta name="naver-site-verification" content="1e4adf79b95f50f8ef44c791ce8312651a868087" />
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#0F172A" />
+<!-- v77: 제휴·홍보 배너 일괄 스위치 — affiliate-flag.js 한 파일만 false/true로 바꾸면 전체 켜짐·꺼짐 -->
+<script src="affiliate-flag.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BTGXXQRV7X"></script>
 <script>
@@ -1090,6 +1092,13 @@
     display:inline-flex;align-items:center;justify-content:center;padding:0;z-index:2;
   }
   .map-ad-close:hover{background:var(--bg);color:var(--text);}
+  /* v77: 제휴·홍보 배너 일괄 OFF — affiliate-flag.js가 html.kca-aff-off를 붙이면 광고는 화면에서 숨긴다(삭제 아님) */
+  html.kca-aff-off #side-affiliate,
+  html.kca-aff-off #bottom-affiliate-slot,
+  html.kca-aff-off #list .feed-ad,
+  html.kca-aff-off #map-ad-banner,
+  html.kca-aff-off #vac-rec,
+  html.kca-aff-off #aff-disclosure{display:none !important;}
 </style>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
@@ -1137,19 +1146,19 @@
     <span class="sa-disc">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
   </a>
   <a class="sa-card" data-vendor="myrealtrip" href="https://click.linkprice.com/click.php?m=myrealtrip&amp;a=A100712796&amp;l=jGwo&amp;u_id=" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png" alt="마이리얼트립 제휴 배너" width="728" height="90" loading="lazy" />
+    <img data-aff-src="https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png" alt="마이리얼트립 제휴 배너" width="728" height="90" loading="lazy" />
     <span class="sa-name">🧳 마이리얼트립</span>
     <span class="sa-desc">겨울방학 가족 여행·액티비티 찾아보기</span>
     <span class="sa-go">알아보기 →</span>
   </a>
-  <img data-track-for="myrealtrip" src="https://track.linkprice.com/lpshow.php?m_id=myrealtrip&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=jGwo&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+  <img data-track-for="myrealtrip" data-aff-src="https://track.linkprice.com/lpshow.php?m_id=myrealtrip&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=jGwo&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
   <a class="sa-card" data-vendor="klook" href="https://click.linkprice.com/click.php?m=klook&amp;a=A100712796&amp;l=0015&amp;u_id=" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg" alt="클룩 제휴 배너" width="468" height="60" loading="lazy" />
+    <img data-aff-src="https://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg" alt="클룩 제휴 배너" width="468" height="60" loading="lazy" />
     <span class="sa-name">🎟️ 클룩</span>
     <span class="sa-desc">투어·입장권·액티비티 예약</span>
     <span class="sa-go">알아보기 →</span>
   </a>
-  <img data-track-for="klook" src="https://track.linkprice.com/lpshow.php?m_id=klook&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=0015&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+  <img data-track-for="klook" data-aff-src="https://track.linkprice.com/lpshow.php?m_id=klook&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=0015&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
   <div class="sa-note">이 영역은 제휴마케팅 광고입니다.</div>
 </aside>
 
@@ -1158,9 +1167,9 @@
     <div class="hero-top">
       <div class="hero-brand">
         <span class="logo"><span class="lg-k">K</span>클래스<span class="lg-o">올</span></span>
-        <span class="hero-count"><strong class="num" id="cnt-all">1,377</strong><span class="unit"><span class="u-full">개 체험·특강</span><span class="u-short">개 강좌</span></span></span>
+        <span class="hero-count"><strong class="num" id="cnt-all">1,373</strong><span class="unit"><span class="u-full">개 체험·특강</span><span class="u-short">개 강좌</span></span></span>
       </div>
-      <span class="hero-updated"><span id="hero-updated">12.29</span><span class="upd-long"> 업데이트</span><span class="upd-short"> 갱신</span><span hidden id="hero-updated-time">오전 10시 기준</span></span>
+      <span class="hero-updated"><span id="hero-updated">12.29</span><span class="upd-long"> 업데이트</span><span class="upd-short"> 갱신</span><span hidden id="hero-updated-time">오전 11시 기준</span></span>
     </div>
     <h1 class="hero-h1">전국 무료 체험·겨울방학 특강 한눈에</h1>
     <p class="hero-sub">주민센터 등 각 지역의 무/유료 체험프로그램을 빠르게 찾아보세요</p>
@@ -1212,7 +1221,7 @@
 
     <!-- v43: 목록 정렬 바 — 결과 개수 + 정렬 칩 3개 (기본 마감 임박순 · 접수 시작순 · 최신 등록순) -->
     <div class="list-bar" id="list-bar" aria-label="강좌 목록 정렬">
-      <span class="list-count" aria-live="polite">총 <strong id="list-count">1,377</strong>개 강좌</span>
+      <span class="list-count" aria-live="polite">총 <strong id="list-count">1,373</strong>개 강좌</span>
       <div class="sort-chips" id="sort-chips" role="group" aria-label="정렬 기준">
         <button type="button" class="sort-chip active" data-sort="deadline" aria-pressed="true">마감 임박순</button>
         <button type="button" class="sort-chip" data-sort="start" aria-pressed="false">접수 시작순</button>
@@ -1230,21 +1239,21 @@
         <!-- v33: data-vendor — 중간 배너와 같은 업체(제휴사)가 동시에 나오지 않도록 대조하는 키 -->
         <div class="ba-card" data-vendor="myrealtrip">
           <a class="ba-link" href="https://click.linkprice.com/click.php?m=myrealtrip&amp;a=A100712796&amp;l=jGwo&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="마이리얼트립 제휴 배너">
-            <img src="https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png" alt="마이리얼트립 제휴 배너" width="728" height="90" loading="lazy" />
+            <img data-aff-src="https://img.linkprice.com/files/glink/myrealtrip/20260108/695f049fedd94_728x90.png" alt="마이리얼트립 제휴 배너" width="728" height="90" loading="lazy" />
           </a>
-          <img src="https://track.linkprice.com/lpshow.php?m_id=myrealtrip&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=jGwo&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+          <img data-aff-src="https://track.linkprice.com/lpshow.php?m_id=myrealtrip&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=jGwo&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
         </div>
         <div class="ba-card" data-vendor="babybjorn">
           <a class="ba-link" href="https://click.linkprice.com/click.php?m=babybjorn&amp;a=A100712796&amp;l=65zU&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="Babybjorn 제휴 배너">
-            <img src="https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png" alt="Babybjorn 제휴 배너" width="728" height="90" loading="lazy" />
+            <img data-aff-src="https://img.linkprice.com/files/glink/babybjorn/20220922/lY5rG4dezsjfC_Babybjorn/babybjorn linkprice 728 90.png" alt="Babybjorn 제휴 배너" width="728" height="90" loading="lazy" />
           </a>
-          <img src="https://track.linkprice.com/lpshow.php?m_id=babybjorn&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=65zU&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+          <img data-aff-src="https://track.linkprice.com/lpshow.php?m_id=babybjorn&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=65zU&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
         </div>
         <div class="ba-card klook" data-vendor="klook">
           <a class="ba-link" href="https://click.linkprice.com/click.php?m=klook&amp;a=A100712796&amp;l=0015&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="클룩 제휴 배너">
-            <img src="https://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg" alt="클룩 제휴 배너" width="468" height="60" loading="lazy" />
+            <img data-aff-src="https://img.linkprice.com/files/glink/klook/20181011/5bbee16abf19a_468_60.jpg" alt="클룩 제휴 배너" width="468" height="60" loading="lazy" />
           </a>
-          <img src="https://track.linkprice.com/lpshow.php?m_id=klook&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=0015&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+          <img data-aff-src="https://track.linkprice.com/lpshow.php?m_id=klook&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=0015&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
         </div>
         <div class="ba-card ba-card-toss" data-vendor="toss">
           <a class="ba-link" href="https://toss.shopping/_m/9lywZMru" target="_blank" rel="noopener noreferrer sponsored" aria-label="토스쇼핑 — 특가부터 새벽배송까지">
@@ -1270,9 +1279,9 @@
         </div>
         <div class="ba-card" data-vendor="ypbooks">
           <a class="ba-link" href="https://click.linkprice.com/click.php?m=ypbooks&amp;a=A100712796&amp;l=ripq&amp;u_id=" target="_blank" rel="noopener noreferrer" aria-label="인터넷영풍문고 제휴 배너">
-            <img src="https://img.linkprice.com/files/glink/ypbooks/20250206/67a43806d24d0_728x90.png" alt="인터넷영풍문고 제휴 배너" width="728" height="90" loading="lazy" />
+            <img data-aff-src="https://img.linkprice.com/files/glink/ypbooks/20250206/67a43806d24d0_728x90.png" alt="인터넷영풍문고 제휴 배너" width="728" height="90" loading="lazy" />
           </a>
-          <img src="https://track.linkprice.com/lpshow.php?m_id=ypbooks&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=ripq&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
+          <img data-aff-src="https://track.linkprice.com/lpshow.php?m_id=ypbooks&amp;a_id=A100712796&amp;p_id=0000&amp;l_id=ripq&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" border="0" style="display:none" alt="" />
         </div>
         <div class="ba-card ba-card-ali" data-vendor="ali">
           <a class="ba-link" href="https://appu.kr/?i=12545775" target="_blank" rel="noopener noreferrer sponsored" aria-label="알리익스프레스">
@@ -1390,13 +1399,13 @@
   <summary>전체 지역·강좌 목록 보기</summary>
   <section class="seo-index" id="seo-index" aria-label="지역별 강좌 바로가기와 강좌 목록">
     <h2>지역별 무료·원데이 강좌 바로가기</h2>
-    <p class="seo-lead">시·도와 구·군 페이지에서 접수 중인 무료 체험·겨울방학 특강·원데이 클래스를 텍스트 목록으로 바로 확인하실 수 있어요. (기준일 2026-12-29 · 전국 17개 시·도 총 1,587건 · 접수 중 1,377건 · 마감 210건)</p>
+    <p class="seo-lead">시·도와 구·군 페이지에서 접수 중인 무료 체험·겨울방학 특강·원데이 클래스를 텍스트 목록으로 바로 확인하실 수 있어요. (기준일 2026-12-29 · 전국 17개 시·도 총 1,592건 · 접수 중 1,373건 · 마감 219건)</p>
     <h3 class="seo-sub">시·도별 페이지 (17개 시·도)</h3>
-    <div class="seo-links"><a class="seo-link" href="seoul/">서울 <span>185</span></a><a class="seo-link" href="busan/">부산 <span>158</span></a><a class="seo-link" href="daegu/">대구 <span>61</span></a><a class="seo-link" href="incheon/">인천 <span>38</span></a><a class="seo-link" href="gwangju/">광주 <span>47</span></a><a class="seo-link" href="daejeon/">대전 <span>33</span></a><a class="seo-link" href="ulsan/">울산 <span>80</span></a><a class="seo-link" href="sejong/">세종 <span>3</span></a><a class="seo-link" href="gyeonggi/">경기 <span>374</span></a><a class="seo-link" href="gangwon/">강원 <span>43</span></a><a class="seo-link" href="chungbuk/">충북 <span>41</span></a><a class="seo-link" href="chungnam/">충남 <span>46</span></a><a class="seo-link" href="jeonbuk/">전북 <span>21</span></a><a class="seo-link" href="jeonnam/">전남 <span>23</span></a><a class="seo-link" href="gyeongbuk/">경북 <span>39</span></a><a class="seo-link" href="gyeongnam/">경남 <span>171</span></a><a class="seo-link" href="jeju/">제주 <span>14</span></a></div>
+    <div class="seo-links"><a class="seo-link" href="seoul/">서울 <span>185</span></a><a class="seo-link" href="busan/">부산 <span>158</span></a><a class="seo-link" href="daegu/">대구 <span>61</span></a><a class="seo-link" href="incheon/">인천 <span>38</span></a><a class="seo-link" href="gwangju/">광주 <span>47</span></a><a class="seo-link" href="daejeon/">대전 <span>33</span></a><a class="seo-link" href="ulsan/">울산 <span>80</span></a><a class="seo-link" href="sejong/">세종 <span>3</span></a><a class="seo-link" href="gyeonggi/">경기 <span>370</span></a><a class="seo-link" href="gangwon/">강원 <span>43</span></a><a class="seo-link" href="chungbuk/">충북 <span>41</span></a><a class="seo-link" href="chungnam/">충남 <span>46</span></a><a class="seo-link" href="jeonbuk/">전북 <span>21</span></a><a class="seo-link" href="jeonnam/">전남 <span>23</span></a><a class="seo-link" href="gyeongbuk/">경북 <span>39</span></a><a class="seo-link" href="gyeongnam/">경남 <span>171</span></a><a class="seo-link" href="jeju/">제주 <span>14</span></a></div>
     <h3 class="seo-sub">구·군별 페이지 (46곳)</h3>
-    <div class="seo-links"><a class="seo-link" href="gyeongnam/changwon-seongsan/">경남 창원시 성산구 <span>118</span></a><a class="seo-link" href="gyeonggi/yongin/">경기 용인시 <span>81</span></a><a class="seo-link" href="seoul/seocho/">서울 서초구 <span>61</span></a><a class="seo-link" href="gyeonggi/dc247739d/">경기 화성시 <span>57</span></a><a class="seo-link" href="gyeonggi/guri/">경기 구리시 <span>45</span></a><a class="seo-link" href="gyeonggi/icheon/">경기 이천시 <span>44</span></a><a class="seo-link" href="chungbuk/cheongju/">충북 청주시 <span>40</span></a><a class="seo-link" href="busan/bukgu/">부산 북구 <span>36</span></a><a class="seo-link" href="chungnam/dangjin/">충남 당진시 <span>32</span></a><a class="seo-link" href="gyeonggi/d274fd99b/">경기 남양주시 <span>30</span></a><a class="seo-link" href="ulsan/donggu/">울산 동구 <span>30</span></a><a class="seo-link" href="gwangju/gwangsan/">광주 광산구 <span>26</span></a><a class="seo-link" href="gyeongbuk/gumi/">경북 구미시 <span>25</span></a><a class="seo-link" href="gyeonggi/seongnam/">경기 성남시 <span>23</span></a><a class="seo-link" href="ulsan/junggu/">울산 중구 <span>23</span></a><a class="seo-link" href="gyeongnam/changwon-uichang/">경남 창원시 의창구 <span>22</span></a><a class="seo-link" href="busan/busanjin/">부산 부산진구 <span>20</span></a><a class="seo-link" href="busan/namgu/">부산 남구 <span>19</span></a><a class="seo-link" href="gangwon/wonju/">강원 원주시 <span>18</span></a><a class="seo-link" href="gyeongnam/yangsan/">경남 양산시 <span>18</span></a><a class="seo-link" href="busan/dda3303db/">부산 연제구 <span>18</span></a><a class="seo-link" href="gyeonggi/dongcheon/">경기 동두천시 <span>17</span></a><a class="seo-link" href="daegu/suseong/">대구 수성구 <span>15</span></a><a class="seo-link" href="ulsan/ulju/">울산 울주군 <span>15</span></a><a class="seo-link" href="gyeonggi/uiwang/">경기 의왕시 <span>14</span></a><a class="seo-link" href="gyeonggi/paju/">경기 파주시 <span>13</span></a><a class="seo-link" href="seoul/gangbuk/">서울 강북구 <span>13</span></a><a class="seo-link" href="seoul/nowon/">서울 노원구 <span>13</span></a><a class="seo-link" href="seoul/jongno/">서울 종로구 <span>13</span></a><a class="seo-link" href="gyeonggi/anyang/">경기 안양시 <span>12</span></a><a class="seo-link" href="seoul/yangcheon/">서울 양천구 <span>12</span></a><a class="seo-link" href="jeonnam/gwangyang/">전남 광양시 <span>12</span></a><a class="seo-link" href="busan/sasang/">부산 사상구 <span>11</span></a><a class="seo-link" href="seoul/dongjak/">서울 동작구 <span>10</span></a><a class="seo-link" href="gangwon/gangneung/">강원 강릉시 <span>9</span></a><a class="seo-link" href="busan/seogu/">부산 서구 <span>9</span></a><a class="seo-link" href="jeonbuk/jeongeup/">전북 정읍시 <span>9</span></a><a class="seo-link" href="seoul/songpa/">서울 송파구 <span>8</span></a><a class="seo-link" href="gangwon/chuncheon/">강원 춘천시 <span>7</span></a><a class="seo-link" href="gyeongnam/geochang/">경남 거창군 <span>7</span></a><a class="seo-link" href="seoul/geumcheon/">서울 금천구 <span>7</span></a><a class="seo-link" href="gyeongbuk/gyeongju/">경북 경주시 <span>5</span></a><a class="seo-link" href="gyeonggi/pocheon/">경기 포천시 <span>3</span></a><a class="seo-link" href="gyeongnam/tongyeong/">경남 통영시 <span>3</span></a><a class="seo-link" href="seoul/jungnang/">서울 중랑구 <span>1</span></a><a class="seo-link" href="chungnam/seosan/">충남 서산시 <span>0</span></a></div>
+    <div class="seo-links"><a class="seo-link" href="gyeongnam/changwon-seongsan/">경남 창원시 성산구 <span>118</span></a><a class="seo-link" href="gyeonggi/yongin/">경기 용인시 <span>81</span></a><a class="seo-link" href="seoul/seocho/">서울 서초구 <span>61</span></a><a class="seo-link" href="gyeonggi/dc247739d/">경기 화성시 <span>57</span></a><a class="seo-link" href="gyeonggi/guri/">경기 구리시 <span>45</span></a><a class="seo-link" href="gyeonggi/icheon/">경기 이천시 <span>44</span></a><a class="seo-link" href="chungbuk/cheongju/">충북 청주시 <span>40</span></a><a class="seo-link" href="busan/bukgu/">부산 북구 <span>36</span></a><a class="seo-link" href="chungnam/dangjin/">충남 당진시 <span>32</span></a><a class="seo-link" href="gyeonggi/d274fd99b/">경기 남양주시 <span>30</span></a><a class="seo-link" href="ulsan/donggu/">울산 동구 <span>30</span></a><a class="seo-link" href="gwangju/gwangsan/">광주 광산구 <span>26</span></a><a class="seo-link" href="gyeongbuk/gumi/">경북 구미시 <span>25</span></a><a class="seo-link" href="gyeonggi/seongnam/">경기 성남시 <span>23</span></a><a class="seo-link" href="ulsan/junggu/">울산 중구 <span>23</span></a><a class="seo-link" href="gyeongnam/changwon-uichang/">경남 창원시 의창구 <span>22</span></a><a class="seo-link" href="busan/busanjin/">부산 부산진구 <span>20</span></a><a class="seo-link" href="busan/namgu/">부산 남구 <span>19</span></a><a class="seo-link" href="gangwon/wonju/">강원 원주시 <span>18</span></a><a class="seo-link" href="gyeongnam/yangsan/">경남 양산시 <span>18</span></a><a class="seo-link" href="busan/dda3303db/">부산 연제구 <span>18</span></a><a class="seo-link" href="gyeonggi/dongcheon/">경기 동두천시 <span>17</span></a><a class="seo-link" href="daegu/suseong/">대구 수성구 <span>15</span></a><a class="seo-link" href="ulsan/ulju/">울산 울주군 <span>15</span></a><a class="seo-link" href="gyeonggi/paju/">경기 파주시 <span>13</span></a><a class="seo-link" href="seoul/gangbuk/">서울 강북구 <span>13</span></a><a class="seo-link" href="seoul/nowon/">서울 노원구 <span>13</span></a><a class="seo-link" href="seoul/jongno/">서울 종로구 <span>13</span></a><a class="seo-link" href="gyeonggi/anyang/">경기 안양시 <span>12</span></a><a class="seo-link" href="seoul/yangcheon/">서울 양천구 <span>12</span></a><a class="seo-link" href="jeonnam/gwangyang/">전남 광양시 <span>12</span></a><a class="seo-link" href="busan/sasang/">부산 사상구 <span>11</span></a><a class="seo-link" href="seoul/dongjak/">서울 동작구 <span>10</span></a><a class="seo-link" href="gangwon/gangneung/">강원 강릉시 <span>9</span></a><a class="seo-link" href="busan/seogu/">부산 서구 <span>9</span></a><a class="seo-link" href="jeonbuk/jeongeup/">전북 정읍시 <span>9</span></a><a class="seo-link" href="gyeonggi/uiwang/">경기 의왕시 <span>8</span></a><a class="seo-link" href="seoul/songpa/">서울 송파구 <span>8</span></a><a class="seo-link" href="gangwon/chuncheon/">강원 춘천시 <span>7</span></a><a class="seo-link" href="gyeongnam/geochang/">경남 거창군 <span>7</span></a><a class="seo-link" href="seoul/geumcheon/">서울 금천구 <span>7</span></a><a class="seo-link" href="gyeongbuk/gyeongju/">경북 경주시 <span>5</span></a><a class="seo-link" href="gyeonggi/pocheon/">경기 포천시 <span>3</span></a><a class="seo-link" href="gyeongnam/tongyeong/">경남 통영시 <span>3</span></a><a class="seo-link" href="seoul/jungnang/">서울 중랑구 <span>1</span></a><a class="seo-link" href="chungnam/seosan/">충남 서산시 <span>0</span></a></div>
     <details class="seo-details" id="seo-all-courses">
-      <summary>접수 중 강좌 1,377건 텍스트 목록 보기</summary>
+      <summary>접수 중 강좌 1,373건 텍스트 목록 보기</summary>
       <h3 class="seo-region-head">서울 (185건)</h3>
       <ul class="seo-courses">
         <li><a href="/class/1221_a2/">(원데이클래스)오늘의 집으로 내방 꾸미기(성인)</a> · 송파 청년아티스트센터 · 서울 송파구 · <span class="seo-date">2026-12-23 ~ 2026-12-29 (2일)</span> · 무료 · 마감 임박</li>
@@ -2026,7 +2035,7 @@
         <li><a href="/class/nb1_078/">2027년 시립도서관 겨울독서교실</a> · 세종시립도서관 · 세종 고운동 · <span class="seo-date">접수 2026-12-22~선착순 마감 · 운영 2027-01-12~2027-01-15</span> · 무료</li>
         <li><a href="/class/nb1_076/">2027년 주니어 리더십 아카데미 5기(겨울방학 1월)</a> · 고운청소년센터 · 세종 고운동 · <span class="seo-date">접수 2026-12-19~2027-01-07 · 운영 2027-01-12~2027-01-22</span> · 무료</li>
       </ul>
-      <h3 class="seo-region-head">경기 (374건)</h3>
+      <h3 class="seo-region-head">경기 (370건)</h3>
       <ul class="seo-courses">
         <li><a href="/class/ic27_3941/">[겨울방학] 음악이 들리는 순간 세상이 즐거워진다</a> · 이천시립서희도서관 · 서희도서관 1층 문화교실 · 경기 이천시 · <span class="seo-date">접수 2026-12-29~2027-01-03 · 운영 2027-01-05~2027-01-26</span> · 무료 · 마감 임박</li>
         <li><a href="/class/ic27_3940/">[겨울방학] 첼로 , 그 소리의 시작(첼로기초레슨)</a> · 이천시립서희도서관 · 서희도서관 1층 문화교실 · 경기 이천시 · <span class="seo-date">접수 2026-12-29~2027-01-03 · 운영 2027-01-05~2027-02-23</span> · 무료 · 마감 임박</li>
@@ -2036,7 +2045,6 @@
         <li><a href="/class/ic27_3938/">[1월 겨울방학] 생활 놀이체육B</a> · 이천시립청미도서관 · 청미도서관 1층 세미나실 · 경기 이천시 · <span class="seo-date">접수 2026-12-28~2027-01-04 · 운영 2027-01-09~2027-01-23</span> · 무료 · 재료비 5,000원 · 마감 임박</li>
         <li><a href="/class/ex2_yi55/">2027년 겨울 동천도서관 고학년 독서교실</a> · 동천도서관 · 동천도서관 다목적실 · 경기 용인시 · <span class="seo-date">접수 2026-12-28~2027-01-04 · 운영 2027-01-11~2027-01-15</span> · 무료 · 마감 임박</li>
         <li><a href="/class/ex2_yi56/">2027년 겨울 동천도서관 저학년 독서교실</a> · 동천도서관 · 다목적실 · 경기 용인시 · <span class="seo-date">접수 2026-12-28~2027-01-04 · 운영 2027-01-11~2027-01-15</span> · 무료 · 재료비 10,000원 · 마감 임박</li>
-        <li><a href="/class/ay27_13863/">[겨울방학 특강] 경제 공작소 (4차시)</a> · 안양시립 큰샘어린이도서관 · 큰샘어린이도서관 큰샘어린이도서관 5층 놀샘별샘 · 경기 안양시 · <span class="seo-date">접수 2026-12-29~2027-01-05 · 운영 2027-01-11~2027-01-14</span> · 무료 · 마감 임박</li>
         <li><a href="/class/ex23_gg05/">[방학특강] 동화나라 요리여행(초등 1~2학년)</a> · 복정도서관 · 복정도서관 문화교실(4층) · 경기 성남시 · <span class="seo-date">접수 2026-12-28~2027-01-03 · 운영 2027-01-11~2027-01-14</span> · 무료 · 재료비 16,000원 · 마감 임박</li>
         <li><a href="/class/hs27_35454/">[정남도서관 겨울독서교실] 겨울방학 아트탐험대</a> · 화성시립 정남도서관 · 문화교실 · 경기 화성시 · <span class="seo-date">접수 2026-12-29~2027-01-04 · 운영 2027-01-11~2027-01-15</span> · 무료 · 재료비 25원 · 마감 임박</li>
         <li><a href="/class/uw27_13341/">(겨울방학) 도서관에서 처음 만나는 초등생활</a> · 포일어울림도서관 · 포일어울림도서관 프로그램실(3층) · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-05 · 운영 2027-01-12~2027-01-20</span> · 무료 · 마감 임박</li>
@@ -2066,6 +2074,7 @@
         <li><a href="/class/gr27_127349/">[동화체험실] 1/7(목요일) 17:00 - 색깔왕국의 생일파티</a> · 갈매도서관 · 4층 실감형 동화체험실 · 경기 구리시 · <span class="seo-date">접수 2026-12-31~2027-01-07 · 운영 2027-01-07~2027-01-07</span> · 무료 · 접수예정</li>
         <li><a href="/class/gr27_127350/">[동화체험실] 1/9(토요일) 14:00 - 세상에서 가장 큰 도서관</a> · 갈매도서관 · 4층 실감형 동화체험실 · 경기 구리시 · <span class="seo-date">접수 2027-01-02~2027-01-09 · 운영 2027-01-09~2027-01-09</span> · 무료 · 접수예정</li>
         <li><a href="/class/pj27_58807/">[유아 영어+미술] Story Time &amp; Crafts(1월)❄️</a> · 파주시 한빛도서관 · 한빛도서관 2층 문화교육실 · 경기 파주시 · <span class="seo-date">접수 2027-01-05~2027-01-08 · 운영 2027-01-09~2027-01-09</span> · 무료 · 접수예정</li>
+        <li><a href="/class/gpyf27_winter/">2027년 겨울방학 문화체육강좌 (71강좌 — 도예·클레이·요리·드럼·수영 등)</a> · 군포시청소년수련관 · 경기 군포시 · <span class="seo-date">접수 2027-01-04~2027-01-09 · 운영 2027-01-11~2027-02-27</span> · 31,250원~130,000원 (강좌별 상이) · 접수예정</li>
         <li><a href="/class/ex2_yi36/">[2027년 수지도서관 메이커스페이스 겨울방학] 쓱쓱 그리고 꾹! 「디지털드로잉 커스텀 티셔츠」</a> · 수지도서관 · 수지도서관 3층 메이커스페이스 · 경기 용인시 · <span class="seo-date">접수 2026-12-30~2027-01-05 · 운영 2027-01-12~2027-01-15</span> · 무료 · 재료비 10,000원 · 접수예정</li>
         <li><a href="/class/gr27_126382/">[독서교실] 2027년 토평도서관 겨울방학 독서교실 : 타입슬립! 조선 왕실 대탐험</a> · 토평도서관 · 토평도서관 3층 문화교실 · 경기 구리시 · <span class="seo-date">접수 2026-12-30~2027-01-11 · 운영 2027-01-12~2027-01-15</span> · 무료 · 재료비 16,000원 · 접수예정</li>
         <li><a href="/class/pj27_58826/">[조리│정보활용교육] SOS! 지구 귀환 프로젝트</a> · 파주시 조리도서관 · 조리도서관 2층 어린이자료실 · 경기 파주시 · <span class="seo-date">접수 2027-01-12~2027-01-24 · 운영 2027-01-12~2027-01-24</span> · 무료 · 접수예정</li>
@@ -2199,6 +2208,7 @@
         <li><a href="/class/gr27_127159/">[동화체험실] 12/31(목요일) 17:00 - 세상에서 가장 큰 도서관</a> · 갈매도서관 · 4층 실감형 동화체험실 · 경기 구리시 · <span class="seo-date">접수 2026-12-24~2026-12-31 · 운영 2026-12-31~2026-12-31</span> · 무료</li>
         <li><a href="/class/ay27_13782/">만안도서관 성인 독서회 &lt;다솔회&gt; 신규회원 모집</a> · 안양시립 만안도서관 · 만안도서관 1층 문화교실2 · 경기 안양시 · <span class="seo-date">접수 2026-12-09~2026-12-31 · 운영 2027-01-01~2027-12-31</span> · 무료</li>
         <li><a href="/class/gr27_127160/">[동화체험실] 1/2(토요일) 14:00 - 4차원 공룡세계 탈출 대작전</a> · 갈매도서관 · 4층 실감형 동화체험실 · 경기 구리시 · <span class="seo-date">접수 2026-12-26~2027-01-02 · 운영 2027-01-02~2027-01-02</span> · 무료</li>
+        <li><a href="/class/scipia27_child/">유아체험관 (미취학 어린이 전용 · 하루 5회차 · 회차당 120명)</a> · 국립과천과학관 · 국립과천과학관 상설전시관 1층 유아체험관 · 경기 과천시 · <span class="seo-date">예약 상시(이용일 3일 전 21:00 오픈) · 운영 2027-01-02~2027-01-31 (월요일·1월 1일 휴관)</span> · 무료 (상설전시관 입장권 별도: 어른 4,000원 · 7세 미만 무료)</li>
         <li><a href="/class/dc27_65360/">(야간) 내 마음에 파스텔</a> · 미래교육진흥원 · 동두천시 평생학습관 3층 돋음터 · 경기 동두천시 · <span class="seo-date">접수 2026-12-21~2026-12-30 · 운영 2027-01-04~2027-04-21</span> · 60,000원 · 재료비 40,000원</li>
         <li><a href="/class/gr27_127341/">[동화체험실] 1/4(월요일) 16:00 - 4차원 공룡세계 탈출 대작전</a> · 갈매도서관 · 4층 실감형 동화체험실 · 경기 구리시 · <span class="seo-date">접수 2026-12-28~2027-01-04 · 운영 2027-01-04~2027-01-04</span> · 무료</li>
         <li><a href="/class/gr27_127342/">[동화체험실] 1/4(월요일) 17:00 - 색깔왕국의 생일파티</a> · 갈매도서관 · 4층 실감형 동화체험실 · 경기 구리시 · <span class="seo-date">접수 2026-12-28~2027-01-04 · 운영 2027-01-04~2027-01-04</span> · 무료</li>
@@ -2213,8 +2223,11 @@
         <li><a href="/class/pj27_58726/">[중앙][어린이 함께 읽기] 어린이독서탐험대 16기 (5~6학년)</a> · 파주시 중앙도서관 · 중앙도서관 4층 402호 · 경기 파주시 · <span class="seo-date">접수 2026-12-14~2026-12-31 · 운영 2027-01-05~2027-02-23</span> · 무료</li>
         <li><a href="/class/ex23_gg01/">[초등1~2] 역사 궁중 음식 열전</a> · 판교대장도서관 · 판교대장도서관 1층 창작실 · 경기 성남시 · <span class="seo-date">접수 2026-12-23~2026-12-31 · 운영 2027-01-05~2027-01-07</span> · 무료 · 재료비 30,000원</li>
         <li><a href="/class/dc27_65359/">감성글씨 캘리그라피(심화)</a> · 미래교육진흥원 · 동두천시 평생학습관 3층 배움터 · 경기 동두천시 · <span class="seo-date">접수 2026-12-21~2026-12-30 · 운영 2027-01-04~2027-04-20</span> · 40,000원 · 재료비 10,000원</li>
+        <li><a href="/class/aysf27_personal/">개인 체험 — 비누 만들기 + 자유체험 (평일 오후 3시~5시)</a> · 경기도 어린이식품안전체험관 안양센터 · 경기 안양시 · <span class="seo-date">예약 상시 · 운영 2027-01-05~2027-01-29 (평일, 토·일·공휴일 휴관)</span> · 무료</li>
         <li><a href="/class/dc27_65413/">서각</a> · 미래교육진흥원 · 동두천시 평생학습관 2층 미래터 · 경기 동두천시 · <span class="seo-date">접수 2026-12-21~2026-12-30 · 운영 2027-01-05~2027-04-20</span> · 40,000원 · 재료비 40,000원</li>
         <li><a href="/class/dc27_65495/">시니어 영어 (심화)</a> · 미래교육진흥원 · 동두천시 평생학습관 3층 배움터 · 경기 동두천시 · <span class="seo-date">접수 2026-12-21~2026-12-30 · 운영 2027-01-05~2027-04-22</span> · 40,000원</li>
+        <li><a href="/class/agm27_tour/">안양그린마루 전시해설 (화~금 하루 4회 · 기관연계 목요일)</a> · 안양그린마루 · 경기 안양시 · <span class="seo-date">예약 상시 · 운영 2027-01-05~2027-01-31 (화~일, 월요일 휴관)</span> · 무료</li>
+        <li><a href="/class/aysc27_safety/">주간 재난안전 체험 (화·목요일 오전 10시·오후 2시 · 7개 시설)</a> · 안양시 재난안전체험관 · 안양시 재난안전체험관 (호계3동 행정복지센터 4층) · 경기 안양시 · <span class="seo-date">예약 상시 · 운영 2027-01-05~2027-01-28 (화·목요일, 민방위 교육 없는 날)</span> · 무료</li>
         <li><a href="/class/dc27_65522/">통기타 (심화)</a> · 미래교육진흥원 · 동두천시 평생학습관 지하 1층 베르디홀 · 경기 동두천시 · <span class="seo-date">접수 2026-12-21~2026-12-30 · 운영 2027-01-05~2027-04-20</span> · 40,000원</li>
         <li><a href="/class/dc27_65524/">피부관리사</a> · 미래교육진흥원 · 동두천시 평생학습관 3층 뷰티홈 · 경기 동두천시 · <span class="seo-date">접수 2026-12-21~2026-12-30 · 운영 2027-01-05~2027-04-22</span> · 60,000원 · 재료비 250,000원 · 교재비 23,000원</li>
         <li><a href="/class/ay27_13862/">[겨울방학 특강] 그림책 &lt;설날 한상&gt; 양주현 작가와의 만남</a> · 안양시립 큰샘어린이도서관 · 큰샘어린이도서관 큰샘어린이도서관 5층 놀샘별샘 · 경기 안양시 · <span class="seo-date">접수 2026-12-22~2027-01-04 · 운영 2027-01-06~2027-01-06</span> · 무료</li>
@@ -2250,7 +2263,6 @@
         <li><a href="/class/hs27_35641/">[중앙이음터도서관]겨울독서교실 B반 &lt;그림책과 함께 떠나는 오감 톡톡 음악여행&gt;</a> · 화성시립 동탄중앙이음터도서관 · 3층 모둠 학습실 · 경기 화성시 · <span class="seo-date">접수 2026-12-22~2027-01-05 · 운영 2027-01-11~2027-01-15</span> · 무료 · 재료비 15,000원</li>
         <li><a href="/class/dc27_3351/">[초등3~6학년] 레고 브릭타운 대탐험</a> · 오르빛도서관 · 경기 동두천시 · <span class="seo-date">접수 2026-12-21~2027-01-04 · 운영 2027-01-11~2027-01-14</span> · 무료</li>
         <li><a href="/class/uw27_13357/">(유아 21~22년생) 창의융합 그림책 놀이</a> · 백운호수도서관 · 백운호수도서관 강의실1 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-12~2027-01-21</span> · 무료 · 재료비 12,000원</li>
-        <li><a href="/class/uw27_13358/">(초등 1~2) 오감 톡톡 그림책 요리 놀이터</a> · 백운호수도서관 · 백운호수도서관 강의실1 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-12~2027-01-15</span> · 무료 · 재료비 24,000원</li>
         <li><a href="/class/nb1_003/">2027년 생각이 크는 겨울 독서교실</a> · 경기도교육청평생학습관 · 경기 수원시 · <span class="seo-date">접수 2026-12-23~2027-01-05 · 운영 2027-01-12~2027-01-15</span> · 무료</li>
         <li><a href="/class/ex2_yi03/">2027년 양지해밀도서관 고학년 겨울방학특강- AI 상상력 창작소 &lt;상상은 내가, 표현은 AI와 함께)</a> · 양지해밀도서관 · 양지해밀도서관 2층 컴퓨터실 · 경기 용인시 · <span class="seo-date">접수 2026-12-28~2027-01-14 · 운영 2027-01-12~2027-01-15</span> · 무료</li>
         <li><a href="/class/gr27_126473/">2027년 인창도서관 겨울방학 독서교실: 동구릉 탐험대, 조선을 만나다</a> · 인창도서관 · 인창도서관 독서문화교실1(대강당 건물) · 경기 구리시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-12~2027-01-15</span> · 무료 · 재료비 20,000원</li>
@@ -2263,8 +2275,6 @@
         <li><a href="/class/ex23_gg02/">[초등1~3] 꼬마 건축가의 랜드마크 탐험</a> · 판교대장도서관 · 판교대장도서관 1층 창작실 · 경기 성남시 · <span class="seo-date">접수 2026-12-23~2027-01-08 · 운영 2027-01-12~2027-01-14</span> · 무료 · 재료비 15,000원</li>
         <li><a href="/class/nb1_012/">슬기로운 지구 생활</a> · 경기도교육청중앙도서관 · 경기 수원시 · <span class="seo-date">접수 2026-12-16~2026-12-30 · 운영 2027-01-12~2027-01-15</span> · 무료</li>
         <li><a href="/class/uw27_13292/">책 읽는 꼬마 미술관</a> · 글로벌도서관 · 글로벌도서관 프로그램실(3층) · 경기 의왕시 · <span class="seo-date">접수 2026-12-14~2027-01-04 · 운영 2027-01-12~2027-02-02</span> · 무료 · 재료비 20,000원</li>
-        <li><a href="/class/uw27_13345/">(겨울방학 초등1~2) 호호하하 신나는 그림책 겨울 놀이</a> · 내손도서관 · 내손도서관 4층 시청각실 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-13~2027-02-03</span> · 무료 · 재료비 10,000원</li>
-        <li><a href="/class/uw27_13347/">(겨울방학 초등3~6) AI를 넘어서는 초등 인문학 교실</a> · 내손도서관 · 내손도서관 4층 시청각실 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-13~2027-02-03</span> · 무료</li>
         <li><a href="/class/pj27_58766/">2027년 문산도서관 어린이 독서동아리 “독토리” 1기</a> · 파주시 문산도서관 · 문산도서관 1층 탐사2 · 경기 파주시 · <span class="seo-date">접수 2026-12-21~2027-01-11 · 운영 2027-01-13~2027-02-17</span> · 무료</li>
         <li><a href="/class/ic27_3928/">[IT과학 겨울방학] 호기심 톡톡 과학연구소 A</a> · 이천시립서희도서관 · 서희도서관 맘대로 A+놀이터 교육실 · 경기 이천시 · <span class="seo-date">접수 2026-12-29~2027-01-10 · 운영 2027-01-13~2027-01-20</span> · 무료</li>
         <li><a href="/class/ic27_3932/">[겨울방학] Fun Story English A</a> · 이천시립서희도서관 · 서희도서관 1층 문화교실 · 경기 이천시 · <span class="seo-date">접수 2026-12-29~2027-01-10 · 운영 2027-01-13~2027-01-28</span> · 무료</li>
@@ -2273,15 +2283,12 @@
         <li><a href="/class/hs27_35767/">[양감작은도서관 겨울방학프로그램] 그래비트랙스 챌린지</a> · 화성시립 양감작은도서관 · 양감작은도서관 · 경기 화성시 · <span class="seo-date">접수 2026-12-21~2027-01-08 · 운영 2027-01-13~2027-02-10</span> · 무료 · 재료비 10,000원</li>
         <li><a href="/class/le1_g10/">[언제든 시민기획] 여행을 사지 말고, 설계하라_나만의 자유여행 만들기 2.0</a> · 수원시 평생학습관 · 수원시 평생학습관 2관 1층 106호 · 경기 수원시 · <span class="seo-date">접수 2026-12-17~2027-01-11 · 운영 2027-01-13~2027-02-10</span> · 무료</li>
         <li><a href="/class/ny27_79333/">[지역작가와 만나다]생각하는 인간을 길러내는 독서의 쓸모 / 인송</a> · 정약용도서관 · 경기 남양주시 · <span class="seo-date">접수 2026-12-21~2027-01-12 · 운영 2027-01-13~2027-01-13</span> · 무료</li>
-        <li><a href="/class/uw27_13346/">(겨울방학 초등3~5) 역사를 움직인 조선의 보통 사람들</a> · 내손도서관 · 내손도서관 4층 시청각실 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-14~2027-02-04</span> · 무료 · 재료비 5,000원</li>
         <li><a href="/class/ic27_3930/">[IT과학 겨울방학] AI와 함께 만드는 나만의 게임세상!</a> · 이천시립서희도서관 · 서희도서관 맘대로 A+놀이터 교육실 · 경기 이천시 · <span class="seo-date">접수 2026-12-29~2027-01-10 · 운영 2027-01-14~2027-01-28</span> · 무료</li>
-        <li><a href="/class/ay27_13864/">[겨울방학 특강] 신기한 과학 실험실(자연과학 특강)_3차시</a> · 안양시립 큰샘어린이도서관 · 큰샘어린이도서관 큰샘어린이도서관 4층 배움샘 · 경기 안양시 · <span class="seo-date">접수 2026-12-29~2027-01-07 · 운영 2027-01-14~2027-01-28</span> · 무료</li>
         <li><a href="/class/ex2_gy03/">(2027년 기준 2~3학년) 2027 초등 겨울방학 독서교실</a> · 신원도서관 · 신원도서관 3층 교양교실 · 경기 고양시 · <span class="seo-date">접수 2026-12-23~2027-01-07 · 운영 2027-01-15~2027-01-15</span> · 무료 · 재료비 3,000원</li>
         <li><a href="/class/pj27_58786/">[겨울방학특별강좌X메이커워크숍] 메이플스토리월드 크리에이터 스쿨 (메이커 과정)</a> · 파주시 중앙도서관 · 중앙도서관 5층 스토리앤 창작테이블 · 경기 파주시 · <span class="seo-date">접수 2026-12-22~2027-01-07 · 운영 2027-01-15~2027-02-12</span> · 무료</li>
         <li><a href="/class/le1_g13/">[짜맞춤] 짜맞춤을 활용한 트레이 만들기</a> · 수원시 평생학습관 · 수원시 평생학습관 1관 109호 거북이공방 · 경기 수원시 · <span class="seo-date">접수 2026-12-17~2027-01-11 · 운영 2027-01-15~2027-02-19</span> · 수강료 20,000원 · 재료비 10,000원</li>
         <li><a href="/class/ic27_3977/">[1월 겨울방학특강](예비초) 우리들은 1학년</a> · 이천시립효양도서관 · 효양도서관 1층 독서토론실 · 경기 이천시 · <span class="seo-date">접수 2026-12-28~2027-01-06 · 운영 2027-01-16~2027-02-13</span> · 무료 · 재료비 12,000원</li>
         <li><a href="/class/ic27_3990/">[나혼자도레벨업] 요리수업 2회차 - 미니케이크&amp;과일파이</a> · 이천시립서희도서관 · 서희도서관 쿠킹스튜디오 · 경기 이천시 · <span class="seo-date">접수 2026-12-28~2027-01-08 · 운영 2027-01-16~2027-01-16</span> · 무료</li>
-        <li><a href="/class/uw27_13348/">(겨울방학 초등5~6) 공부 레벨업! 자기주도학습 코칭</a> · 내손도서관 · 내손도서관 4층 시청각실 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-18~2027-01-19</span> · 무료</li>
         <li><a href="/class/ex2_yi76/">2027 겨울 고학년 독서교실 모집 안내 「책으로 상상하고 손으로 짓는 작은 세상」 2027. 1. 18.~ 1. 22.(금), 14시~16시</a> · 흥덕도서관 · 흥덕도서관 2층 시청각실 · 경기 용인시 · <span class="seo-date">접수 2026-12-29~2027-01-06 · 운영 2027-01-18~2027-01-22</span> · 무료 · 재료비 20,000원</li>
         <li><a href="/class/ex2_yi77/">2027 겨울 저학년 독서교실 모집 안내 「나와 친구의 마음을 발견하는 문해력 책놀이」 2027. 1. 18.(월)~ 1. 22.(금), 10~12시</a> · 흥덕도서관 · 흥덕도서관 2층 시청각실 · 경기 용인시 · <span class="seo-date">접수 2026-12-29~2027-01-06 · 운영 2027-01-18~2027-01-22</span> · 무료 · 재료비 5,000원</li>
         <li><a href="/class/ex2_yi70/">2027년 겨울 고학년 독서교실</a> · 모현도서관 · 모현도서관 2층 시청각실 · 경기 용인시 · <span class="seo-date">접수 2026-12-28~2027-01-17 · 운영 2027-01-18~2027-01-22</span> · 무료</li>
@@ -2309,7 +2316,6 @@
         <li><a href="/class/hs27_35583/">[향남복합도서관] 겨울 독서교실 &lt;놀이로 배우는 언플러그드 코딩&gt;</a> · 화성시립 향남복합문화센터도서관 · 프로그램실(2) · 경기 화성시 · <span class="seo-date">접수 2026-12-29~2027-01-10 · 운영 2027-01-18~2027-01-22</span> · 무료 · 재료비 10,000원</li>
         <li><a href="/class/hs27_35562/">[향남복합도서관] 겨울 독서교실 &lt;몽실몽실 양들의 그림책 놀이터&gt;</a> · 화성시립 향남복합문화센터도서관 · 프로그램실(2) · 경기 화성시 · <span class="seo-date">접수 2026-12-29~2027-01-10 · 운영 2027-01-18~2027-01-22</span> · 무료 · 재료비 17,000원</li>
         <li><a href="/class/ay27_13803/">(겨울방학 특강) 보드게임 역사 원정대 -고구려·발해·고려를 가다-</a> · 안양시립 석수도서관 · 석수도서관 1층 어린이 문화교실 · 경기 안양시 · <span class="seo-date">접수 2026-12-29~2027-01-18 · 운영 2027-01-19~2027-01-21</span> · 무료 · 재료비 1원</li>
-        <li><a href="/class/uw27_13359/">(초등 3~4) 나의 질문으로 철학하기 「수학귀신」</a> · 백운호수도서관 · 백운호수도서관 강의실1 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-18 · 운영 2027-01-19~2027-01-29</span> · 무료</li>
         <li><a href="/class/ex2_yi13/">2027년 겨울 남사도서관 고학년 방학특강 : 슬기로운 경제생활 (나도 기업가!)</a> · 남사도서관 · 남사도서관 2층 다목적실 · 경기 용인시 · <span class="seo-date">접수 2026-12-29~2027-01-13 · 운영 2027-01-19~2027-01-22</span> · 무료 · 재료비 15,000원</li>
         <li><a href="/class/ex2_yi14/">2027년 겨울 남사도서관 저학년 방학특강 : 과학으로 놀자! 실험왕 도전</a> · 남사도서관 · 남사도서관 2층 다목적실 · 경기 용인시 · <span class="seo-date">접수 2026-12-29~2027-01-13 · 운영 2027-01-19~2027-01-22</span> · 무료 · 재료비 20,000원</li>
         <li><a href="/class/ex2_yi74/">2027년 영덕도서관 겨울 고학년 방학특강 「경제, 이렇게 재밌어도 돼?」</a> · 영덕도서관 · 영덕도서관 2층 다목적실 · 경기 용인시 · <span class="seo-date">접수 2026-12-29~2027-01-19 · 운영 2027-01-19~2027-01-22</span> · 무료 · 재료비 12,000원</li>
@@ -2355,7 +2361,6 @@
         <li><a href="/class/ex2_yi62/">고학년 독서교실 : 고전 명작 탐험대 출발!</a> · 서농도서관 · 서농도서관 3층 다목적실 · 경기 용인시 · <span class="seo-date">접수 2026-12-28~2027-01-12 · 운영 2027-01-25~2027-01-29</span> · 무료 · 재료비 10,000원</li>
         <li><a href="/class/le1_g12/">매듭인형 만들기(어린이) 원데이 특강</a> · 정자2동 주민자치센터 · 정자2동 행정복지센터 · 경기 수원시 · <span class="seo-date">접수 2026-12-01~2027-01-25 · 운영 2027-01-25</span> · 무료 · 재료비 1,000원</li>
         <li><a href="/class/ex2_yi67/">저학년 독서교실 : 에너지 팡팡! 북스포츠 챌린지</a> · 서농도서관 · 서농도서관 3층 다목적실 · 경기 용인시 · <span class="seo-date">접수 2026-12-28~2027-01-12 · 운영 2027-01-25~2027-01-29</span> · 무료 · 재료비 12,000원</li>
-        <li><a href="/class/ay27_13802/">(겨울방학 특강) 그림책 속으로 떠나는 특별한 여행</a> · 안양시립 석수도서관 · 석수도서관 1층 어린이 문화교실 · 경기 안양시 · <span class="seo-date">접수 2026-12-29~2027-01-25 · 운영 2027-01-26~2027-01-29</span> · 무료</li>
         <li><a href="/class/ex2_yi73/">2027 겨울 고학년 방학특강 모집 안내 「언플러그드 SW플레이랩 놀이로 배우는 코딩 원리」 2027. 1. 26.(화) ~ 1. 29.(금), 14~16시</a> · 흥덕도서관 · 흥덕도서관 2층 시청각실 · 경기 용인시 · <span class="seo-date">접수 2026-12-29~2027-01-17 · 운영 2027-01-26~2027-01-29</span> · 무료</li>
         <li><a href="/class/ex2_yi75/">2027 겨울 저학년 방학특강 모집안내 「반짝이는 겨울방학, 나와 지구를 위한 착한공예 만들기 」 2027. 1. 26.(화) ~ 1. 29.(금), 10~12시</a> · 흥덕도서관 · 흥덕도서관 2층 시청각실 · 경기 용인시 · <span class="seo-date">접수 2026-12-29~2027-01-17 · 운영 2027-01-26~2027-01-29</span> · 무료 · 재료비 20,000원</li>
         <li><a href="/class/nb1_007/">2027년 겨울 독서교실(남학생)</a> · 경기도교육청성남도서관 · 경기 성남시 · <span class="seo-date">접수 2026-12-29~2027-01-08 · 운영 2027-01-26~2027-01-29</span> · 무료</li>
@@ -2827,7 +2832,7 @@
       </ul>
     </details>
     <details class="seo-details" id="seo-closed-courses">
-      <summary>마감된 강좌 210건 보기</summary>
+      <summary>마감된 강좌 219건 보기</summary>
       <ul class="seo-courses">
         <li><a href="/class/nb1_030/">목공체험 프로그램(주말 및 공휴일)</a> · 대구수목원 · 대구 달서구 · <span class="seo-date">접수 2026-01-02~2026-12-27 · 운영 2026-01-02~2026-12-27</span> · 재료비·체험료 별도(품목별 상이)</li>
         <li><a href="/class/pd_134/">요가A</a> · 대원평생학습센터 · 경남 창원시 성산구 · <span class="seo-date">접수 2026-01-01~2026-12-31 · 교육 2026-01-02~2026-12-26</span> · 30,000원</li>
@@ -2984,11 +2989,13 @@
         <li><a href="/class/el1_gd02/">책 속 사계절, AI로 그리는 나만의 독서 달력</a> · 구덕도서관 · 부산 서구 · <span class="seo-date">접수 2026-12-02~2026-12-28 · 운영 2027-01-09~2027-01-30</span> · 무료 · 재료비 10,000원</li>
         <li><a href="/class/el1_sm08/">읽기 근육 훈련소</a> · 시민도서관 · 부산 부산진구 · <span class="seo-date">접수 2026-12-22~2026-12-28 · 운영 2027-01-10~2027-01-31</span> · 무료</li>
         <li><a href="/class/le1_b04/">Hola! 스페인어로 살아보기</a> · 신중년더채움학습관 · 부산 금정구 · <span class="seo-date">접수 2026-12-21~2026-12-27 · 운영 2027-01-11~2027-04-19</span> · 무료 · 교재비 15,000원</li>
+        <li><a href="/class/ay27_13863/">[겨울방학 특강] 경제 공작소 (4차시)</a> · 안양시립 큰샘어린이도서관 · 경기 안양시 · <span class="seo-date">접수 2026-12-29~2027-01-05 · 운영 2027-01-11~2027-01-14</span> · 무료</li>
         <li><a href="/class/ay27_13842/">[겨울방학 특강] 그림책 문해력(예비 초등 1~3학년)</a> · 안양시립 박달도서관 · 경기 안양시 · <span class="seo-date">접수 2026-12-14~2026-12-28 · 운영 2027-01-11~2027-01-14</span> · 무료</li>
         <li><a href="/class/nb2_019/">[겨울방학] 환경 지킴이</a> · 전북특별자치도교육청전주학생교육문화관 · 전북 전주시 · <span class="seo-date">접수 2026-12-21~2026-12-24 · 운영 2027-01-11~2027-01-22</span> · 무료</li>
         <li><a href="/class/le1_b07/">금정의 맛! 우리 동네 특색음식 만들기</a> · 금정구평생학습관 · 부산 금정구 · <span class="seo-date">접수 2026-12-21~2026-12-27 · 운영 2027-01-11~2027-02-15</span> · 무료 · 재료비 50,000원</li>
         <li><a href="/class/sg3_01/">꿈키움 글로벌 영어 겨울방학학교</a> · 부산글로벌빌리지 · 부산 서구 · <span class="seo-date">접수 2026-12-21~2026-12-28 · 운영 2027-01-11~2027-01-15</span> · 무료</li>
         <li><a href="/class/le1_b05/">색소폰, 첫 음을 불다</a> · 신중년더채움학습관 · 부산 금정구 · <span class="seo-date">접수 2026-12-21~2026-12-27 · 운영 2027-01-11~2027-04-19</span> · 무료</li>
+        <li><a href="/class/uw27_13358/">(초등 1~2) 오감 톡톡 그림책 요리 놀이터</a> · 백운호수도서관 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-12~2027-01-15</span> · 무료 · 재료비 24,000원</li>
         <li><a href="/class/ay27_13882/">[1/12] 책 읽어주는 엄마</a> · 안양시립 박달도서관 · 경기 안양시 · <span class="seo-date">접수 2026-12-21~2026-12-28 · 운영 2027-01-12~2027-01-12</span> · 무료</li>
         <li><a href="/class/nb1_070/">[겨울독서교실] 뉴스가 묻고, 책이 답하다</a> · 세종특별자치시교육청 교육문화원 · 세종 조치원읍 · <span class="seo-date">접수 2026-12-18~2026-12-24 · 운영 2027-01-12~2027-01-15</span> · 무료</li>
         <li><a href="/class/nb1_071/">[겨울독서교실] 달라서 더 빛나는 우리</a> · 세종특별자치시교육청 교육문화원 · 세종 조치원읍 · <span class="seo-date">접수 2026-12-18~2026-12-24 · 운영 2027-01-12~2027-01-15</span> · 재료비 10,000원</li>
@@ -3007,13 +3014,18 @@
         <li><a href="/class/ex2_us08/">어린이 과학실험실</a> · 염포양정도서관 · 울산 북구 · <span class="seo-date">접수 2026-12-17~2026-12-24 · 운영 2027-01-12~2027-03-09</span> · 무료 · 재료비 40,000원</li>
         <li><a href="/class/le1_b01/">인지학습교육지도사 2급</a> · 금정구평생학습관 · 부산 금정구 · <span class="seo-date">접수 2026-12-21~2026-12-27 · 운영 2027-01-12~2027-04-06</span> · 무료 · 교재비 15,000원</li>
         <li><a href="/class/le1_b06/">재미있게 배우는 50+부동산 경매 교실</a> · 신중년더채움학습관 · 부산 금정구 · <span class="seo-date">접수 2026-12-21~2026-12-27 · 운영 2027-01-12~2027-04-13</span> · 무료 · 교재비 20,000원</li>
+        <li><a href="/class/uw27_13345/">(겨울방학 초등1~2) 호호하하 신나는 그림책 겨울 놀이</a> · 내손도서관 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-13~2027-02-03</span> · 무료 · 재료비 10,000원</li>
+        <li><a href="/class/uw27_13347/">(겨울방학 초등3~6) AI를 넘어서는 초등 인문학 교실</a> · 내손도서관 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-13~2027-02-03</span> · 무료</li>
         <li><a href="/class/ss27_13459/">[대산]우리집 북큐레이터 되기</a> · 서산시립대산도서관 · 충남 서산시 · <span class="seo-date">접수 2026-12-15~2026-12-27 · 운영 2027-01-13~2027-01-22</span> · 무료</li>
         <li><a href="/class/ex2_us07/">역사 탐험대</a> · 염포양정도서관 · 울산 북구 · <span class="seo-date">접수 2026-12-17~2026-12-24 · 운영 2027-01-13~2027-03-10</span> · 무료 · 재료비 30,000원</li>
+        <li><a href="/class/uw27_13346/">(겨울방학 초등3~5) 역사를 움직인 조선의 보통 사람들</a> · 내손도서관 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-14~2027-02-04</span> · 무료 · 재료비 5,000원</li>
+        <li><a href="/class/ay27_13864/">[겨울방학 특강] 신기한 과학 실험실(자연과학 특강)_3차시</a> · 안양시립 큰샘어린이도서관 · 경기 안양시 · <span class="seo-date">접수 2026-12-29~2027-01-07 · 운영 2027-01-14~2027-01-28</span> · 무료</li>
         <li><a href="/class/le1_b02/">내손으로 피우는 꽃그림(천아트) 자격증반</a> · 금정구평생학습관 · 부산 금정구 · <span class="seo-date">접수 2026-12-21~2026-12-27 · 운영 2027-01-14~2027-04-08</span> · 무료 · 재료비 80,000원</li>
         <li><a href="/class/ex2_us06/">동화야 놀자 (2021~2023년생)</a> · 염포양정도서관 · 울산 북구 · <span class="seo-date">접수 2026-12-17~2026-12-24 · 운영 2027-01-14~2027-03-04</span> · 무료</li>
         <li><a href="/class/le1_b03/">미래를 만드는 환경공예지도사</a> · 금정구평생학습관 · 부산 금정구 · <span class="seo-date">접수 2026-12-21~2026-12-27 · 운영 2027-01-14~2027-04-08</span> · 무료 · 재료비 50,000원</li>
         <li><a href="/class/le1_b08/">숏폼 크리에이터, 금정산 국립공원을 담다</a> · 신중년더채움학습관 · 부산 금정구 · <span class="seo-date">접수 2026-12-21~2026-12-27 · 운영 2027-01-14~2027-04-15</span> · 무료</li>
         <li><a href="/class/ex2_us03/">영어 그림책 놀이터 (유아 6~7세/ 2021~2022년생)</a> · 농소3동도서관 · 울산 북구 · <span class="seo-date">접수 2026-12-16~2026-12-25 · 운영 2027-01-14~2027-03-11</span> · 무료</li>
+        <li><a href="/class/uw27_13348/">(겨울방학 초등5~6) 공부 레벨업! 자기주도학습 코칭</a> · 내손도서관 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-11 · 운영 2027-01-18~2027-01-19</span> · 무료</li>
         <li><a href="/class/ex2_sy09/">[희망교육]겨울방학 어린이 창의과학캠프(초등5~6학년)</a> · 수영구희망교육지원센터 · 부산 수영구 · <span class="seo-date">접수 2026-12-14~2026-12-24 · 운영 2027-01-18~2027-01-22</span> · 무료</li>
         <li><a href="/class/le2_029/">기타</a> · 양산시청 · 경남 양산시 · <span class="seo-date">접수 2026-12-22~2026-12-24 · 운영 2027-01-18~2027-06-30</span> · 90,000원</li>
         <li><a href="/class/le2_033/">사군자</a> · 양산시청 · 경남 양산시 · <span class="seo-date">접수 2026-12-22~2026-12-24 · 운영 2027-01-18~2027-06-30</span> · 90,000원</li>
@@ -3024,6 +3036,7 @@
         <li><a href="/class/le2_030/">풍물</a> · 양산시청 · 경남 양산시 · <span class="seo-date">접수 2026-12-22~2026-12-24 · 운영 2027-01-18~2027-06-30</span> · 90,000원</li>
         <li><a href="/class/le2_028/">하모니카</a> · 양산시청 · 경남 양산시 · <span class="seo-date">접수 2026-12-22~2026-12-24 · 운영 2027-01-18~2027-06-30</span> · 90,000원</li>
         <li><a href="/class/le2_027/">한국무용</a> · 양산시청 · 경남 양산시 · <span class="seo-date">접수 2026-12-22~2026-12-24 · 운영 2027-01-18~2027-06-30</span> · 90,000원</li>
+        <li><a href="/class/uw27_13359/">(초등 3~4) 나의 질문으로 철학하기 「수학귀신」</a> · 백운호수도서관 · 경기 의왕시 · <span class="seo-date">접수 2026-12-29~2027-01-18 · 운영 2027-01-19~2027-01-29</span> · 무료</li>
         <li><a href="/class/ic27_3994/">[겨울방학 프로그램] 이야기 한 스푼, 상상 한 접시 A</a> · 이천시립마장도서관 · 경기 이천시 · <span class="seo-date">접수 2026-12-23~2026-12-28 · 운영 2027-01-19~2027-01-21</span> · 무료 · 재료비 12,000원</li>
         <li><a href="/class/ss27_13457/">[대산]겨울독서교실_걱정에서 설렘으로</a> · 서산시립대산도서관 · 충남 서산시 · <span class="seo-date">접수 2026-12-15~2026-12-27 · 운영 2027-01-19~2027-01-22</span> · 무료</li>
         <li><a href="/class/elib_047/">문해력 레벨업! 보드게임 클래스 - 인문고전편</a> · 대구광역시립 두류도서관 · 대구 달서구 · <span class="seo-date">접수 2026-12-11~2026-12-27 · 운영 2027-01-19~2027-01-22</span> · 무료 · 재료비 12,000원</li>
@@ -3035,6 +3048,7 @@
         <li><a href="/class/ex23_sj02/">[꿈틀배움터] 디지털드로잉(초등4~6학년)</a> · 세종특별자치시교육청 교육문화원 · 세종 조치원읍 · <span class="seo-date">접수 2026-12-18~2026-12-24 · 운영 2027-01-22~2027-02-12</span> · 무료</li>
         <li><a href="/class/ex2_us09/">쑥쑥 문해력 놀이터(2021~2022년생)</a> · 울산북구중앙도서관 · 울산 북구 · <span class="seo-date">접수 2026-12-17~2026-12-28 · 운영 2027-01-22~2027-03-12</span> · 무료 · 재료비 20,000원</li>
         <li><a href="/class/ex23_sj05/">[가족과꿈틀] 오순도순 함께 만드는 피자빵</a> · 세종특별자치시교육청 교육문화원 · 세종 조치원읍 · <span class="seo-date">접수 2026-12-18~2026-12-24 · 운영 2027-01-23~2027-01-23</span> · 재료비 14,000원</li>
+        <li><a href="/class/ay27_13802/">(겨울방학 특강) 그림책 속으로 떠나는 특별한 여행</a> · 안양시립 석수도서관 · 경기 안양시 · <span class="seo-date">접수 2026-12-29~2027-01-25 · 운영 2027-01-26~2027-01-29</span> · 무료</li>
         <li><a href="/class/le1_g01/">[어린이 방학 특강-꼬마거북이] 만년 달력 만들기</a> · 수원시 평생학습관 · 경기 수원시 · <span class="seo-date">접수 2026-12-17~2026-12-23 · 운영 2027-01-28</span> · 무료 · 재료비 30,000원</li>
         <li><a href="/class/nb1_072/">[가족과꿈틀] 포근포근 겨울 감성, 손뜨개 공방</a> · 세종특별자치시교육청 교육문화원 · 세종 조치원읍 · <span class="seo-date">접수 2026-12-18~2026-12-24 · 운영 2027-01-30~2027-01-30</span> · 재료비 25,000원</li>
         <li><a href="/class/ex23_sj06/">[가족과꿈틀] 도란도란 우리 가족 다과상 만들기</a> · 세종특별자치시교육청 교육문화원 · 세종 조치원읍 · <span class="seo-date">접수 2026-12-18~2026-12-24 · 운영 2027-02-20~2027-02-20</span> · 재료비 27,000원</li>
@@ -3046,13 +3060,13 @@
   <!-- SEO-INDEX-END -->
 
   <footer class="footer" id="banner-notice">
-    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 <span class="js-data-date">2026-12-29</span> <span class="js-data-time">오전 10시</span> (공식 공고 146건 + 공공데이터 271건 + 지자체·교육청 통합예약 1,053건 + 평생교육진흥원 52건 + 타 시·도 교육청 통합도서관 65건 · 총 <span class="js-total">1,587</span>건 · 접수 중 <span class="js-active">1,377</span>건 · 마감 <span class="js-closed">210</span>건)<br/>
+    <strong>K클래스올 (kclassall.com)</strong> · 전국 공공 체험·특강 큐레이션 · 기준일 <span class="js-data-date">2026-12-29</span> <span class="js-data-time">오전 11시</span> (공식 공고 149건 + 공공데이터 271건 + 지자체·교육청 통합예약 1,055건 + 평생교육진흥원 52건 + 타 시·도 교육청 통합도서관 65건 · 총 <span class="js-total">1,592</span>건 · 접수 중 <span class="js-active">1,373</span>건 · 마감 <span class="js-closed">219</span>건)<br/>
     정보는 기관 공개 시점 기준이며 정확한 접수 여부는 원본 링크에서 확인해 주세요.<br/>
     모든 접수·일정·정원·수강료는 각 운영 기관 공식 페이지 기준이며, 수시로 변동될 수 있습니다.<br/>
     신청·변경·취소 및 정보 오류에 대한 최종 책임은 각 운영 기관에 있습니다.<br/>
     출처: 각 운영 기관 공식 홈페이지 · 공공데이터포털(전국평생학습강좌표준데이터, 데이터 기준일 2026-05-06~2026-11-11) · 지자체·교육청 통합예약(서울시 공공서비스예약 · 부산광역시 통합예약 · 부산평생학습플랫폼 · 부산 북구 통합예약 · 부산 서구 통합예약 · 부산 해운대구·부산진구 통합예약 · 부산 수영구·연제구·동래구·영도구 통합예약·도서관 수강신청 · 부산 영도구청 행사·교육 공지 · 부산광역시교육청 통합예약포털(구덕·명장·서동·시민·영어·중앙·해운대도서관 등 도서관 12곳) · 인천 다모아 평생교육정보망 · 경기 성남시 평생학습 통합플랫폼 배움숲 · 경기 용인시 도서관 독서교실·방학특강 신청 · 경기 고양시도서관센터 프로그램 신청 · 대전평생학습누림 · 대전 OK예약서비스 · 인천·대구·대전·울산·세종 통합예약(울산모아 등) · 울산 북구 구립도서관 온라인 신청 · 광주 바로예약 · 경기·강원·충북·충남·전북·전남·경북·제주 공공도서관·교육문화관 등 · 광주통합도서관 · 광주 동구도서관 프로그램 신청 · 세종특별자치시교육청 교육문화원, 기준일 <span class="js-data-date">2026-12-29</span>) · 경기 GSEEK 오프라인 강좌 · 전국 평생교육진흥원(대구평생학습플랫폼 · 충남평생교육정보망 · 경남 평생교육정보망 등) · 타 시·도 교육청 통합도서관(서울특별시교육청 평생학습포털 에버러닝 · 경기도교육청 통합도서관 · 인천광역시교육청 통합도서관 · 대구광역시 통합도서관)<br/>
-    “이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”<br/>
-    “이 사이트의 일부 링크는 제휴마케팅이 포함된 광고로 일정액의 커미션을 지급받습니다.”<br/>
+    <span class="aff-disclosure" id="aff-disclosure">“이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”<br/>
+    “이 사이트의 일부 링크는 제휴마케팅이 포함된 광고로 일정액의 커미션을 지급받습니다.”<br/></span>
     <span class="foot-links"><a href="/guide/">가이드</a> · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a></span>
   </footer>
 </div>
@@ -3505,8 +3519,21 @@ function initCounts(){
 
 /* ===== v40: PC 왼쪽 사이드바 — 알리 · 토스(3종 중 1개 랜덤) · 쿠팡(직영 추천 상품 140×140 위젯 1개) · 마이리얼트립 · 클룩 5개만 =====
    각 카드의 링크·이미지·수수료 문구는 HTML에 있는 기존 그대로 두고, 페이지 로드 시 랜덤 선택·정렬만 한다 */
+/* ===== v77: 제휴·홍보 배너 일괄 스위치 — affiliate-flag.js의 window.__KCA_AFFILIATE_ENABLED__ = false 이면 숨김 =====
+   삭제가 아니라 꺼 두기만 한다. 다시 켜려면 affiliate-flag.js 값만 true로 바꾸면 된다. */
+function kcaAffOn(){ return window.__KCA_AFFILIATE_ENABLED__ === true; }
+function kcaAffRestoreImages(){
+  $$("img[data-aff-src]").forEach((im) => { if (!im.getAttribute("src")) im.setAttribute("src", im.getAttribute("data-aff-src")); });
+}
+function kcaDisableAffiliateDom(){
+  if (kcaAffOn()) { kcaAffRestoreImages(); return; }
+  ["#side-affiliate", "#bottom-affiliate-slot", "#map-ad-banner", "#aff-disclosure"].forEach((sel) => $$(sel).forEach((el) => el.remove()));
+  $$("#list .feed-ad, #vac-rec").forEach((el) => el.remove());
+  document.documentElement.classList.add("kca-aff-off");
+}
 const SIDE_BANNER_ORDER = ["ali", "toss", "coupang", "myrealtrip", "klook"];
 function initSideAffiliate(){
+  if (!kcaAffOn()) return;
   const aside = $("#side-affiliate");
   if (!aside) return;
   const cards = $$(".sa-card", aside);
@@ -3668,6 +3695,7 @@ function rotateBottomBanner(){
   startBottomBannerRotation();
 }
 function updateBanner(){
+  if (!kcaAffOn()) return;
   rotateBottomBanner();
 }
 
@@ -4287,7 +4315,7 @@ function restartFeedAdTimer(){
   startFeedAdRotation();
 }
 function startFeedAdRotation(){
-  if (_feedAdTimer) return;
+  if (!kcaAffOn() || _feedAdTimer) return;
   if (!_feedAdPreloaded){
     _feedAdPreloaded = true;
     FEED_ADS.forEach((ad) => { if (ad.img) { const im = new Image(); im.src = ad.img; } });
@@ -4447,6 +4475,7 @@ function vacRecHtml(){
 const BOTTOM_AD_AFTER_CARD = 24; // 1-based — 24번째 강좌 카드 뒤
 let _bottomAffiliateEl = null;
 function mountBottomAffiliate(list){
+  if (!kcaAffOn()) return;
   if (!_bottomAffiliateEl) _bottomAffiliateEl = document.getElementById("bottom-affiliate-slot");
   if (!_bottomAffiliateEl || !list) return;
   const cards = list.querySelectorAll(":scope > .card");
@@ -4464,7 +4493,7 @@ function renderList(){
   if (cntEl) cntEl.textContent = filtered.length.toLocaleString("ko-KR");
   syncSortChips();
   /* v35: 🎒 겨울방학 추천 — '방학특강만 보기' ON일 때만 목록 맨 위에 1개. 이때 중간 배너(12번째 뒤)는 빼고 맨 아래 배너는 그대로 둔다. */
-  const showVacRec = !!state.vacationOnly;
+  const showVacRec = !!state.vacationOnly && kcaAffOn();
   if (!filtered.length) {
     _midAdSeq = -1;
     list.innerHTML = (showVacRec ? vacRecHtml() : "") + '<div class="empty">조건에 맞는 체험이 없어요. 검색어나 필터를 바꿔 보세요.</div>';
@@ -4472,7 +4501,7 @@ function renderList(){
     return;
   }
   /* v35: 중간 배너 — 강좌가 12개 이상일 때 '12번째 강좌 다음'에 딱 1개 (12개 미만이면 생략) · 맨 아래 배너와 같은 업체면 건너뜀 · 🎒 겨울방학 추천 코너가 나오면 생략 */
-  const withMidAd = !showVacRec && filtered.length >= 12;
+  const withMidAd = !showVacRec && filtered.length >= 12 && kcaAffOn();
   let midSeq = -1;
   if (withMidAd) {
     midSeq = nextFeedSeqAvoiding(feedAdStartSeq(0), 1, currentBottomVendor());
@@ -4904,6 +4933,7 @@ function setMapAdPick(idx){
   inner.innerHTML = '<div class="feed-ad"><div class="feed-ad-inner">' + feedAdInnerHtml(idx) + '</div></div>';
 }
 function initMapAdBanner(){
+  if (!kcaAffOn()) return;
   const banner = $("#map-ad-banner");
   if (!banner) return;
   if (mapAdClosed()) { banner.hidden = true; return; }
@@ -5092,7 +5122,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   const net = kcaAffNetwork(href);
-  if (!net) return;
+  if (!net || !kcaAffOn()) return;
   kcaTrackEvent("affiliate_click", {
     affiliate_network: net,
     ad_slot: kcaAdSlotOf(a),
@@ -5283,6 +5313,7 @@ function shareFilterLink(){
 const shareFilterBtn = $("#share-filter-btn");
 if (shareFilterBtn) shareFilterBtn.addEventListener("click", shareFilterLink);
 
+kcaDisableAffiliateDom();
 initSideAffiliate();
 initCounts();
 updateMapChipCounts();
