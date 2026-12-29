@@ -169,6 +169,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kclassall.com/busan/bukgu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kclassall.com/gwangju/gwangsan/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
@@ -182,12 +188,6 @@
   </url>
   <url>
     <loc>https://kclassall.com/gyeonggi/seongnam/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kclassall.com/busan/bukgu/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -211,6 +211,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kclassall.com/busan/namgu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kclassall.com/gangwon/wonju/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
@@ -218,12 +224,6 @@
   </url>
   <url>
     <loc>https://kclassall.com/gyeongnam/yangsan/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kclassall.com/busan/namgu/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -307,6 +307,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kclassall.com/seoul/jongno/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kclassall.com/gangwon/gangneung/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
@@ -325,6 +331,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kclassall.com/seoul/songpa/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kclassall.com/gangwon/chuncheon/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
@@ -338,18 +350,6 @@
   </url>
   <url>
     <loc>https://kclassall.com/seoul/geumcheon/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kclassall.com/seoul/jongno/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kclassall.com/seoul/songpa/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -561,13 +561,13 @@
   </url>
   <url>
     <loc>https://kclassall.com/class/1222_c2/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/1222_a2/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2481,7 +2481,7 @@
   </url>
   <url>
     <loc>https://kclassall.com/class/S261219144652011483/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2829,13 +2829,13 @@
   </url>
   <url>
     <loc>https://kclassall.com/class/nb1_033/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://kclassall.com/class/nb1_034/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3273,7 +3273,7 @@
   </url>
   <url>
     <loc>https://kclassall.com/class/nb2_030/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9699,6 +9699,120 @@
   </url>
   <url>
     <loc>https://kclassall.com/class/bm27_1768765/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/sbm27_23793/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/smh27_220455/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/gpm27_865629/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/bmh27_1768024/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/um27_110/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/by27_2612230001/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/skm27_146/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/bc27_1768768/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/dgym27_1/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/dgym27_2/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/bm27_playpack/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/bam27_0106/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/bam27_0107/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/bam27_0114/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/bam27_0115/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/gj27_1446/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/hb27_23746/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/icm27_3101035/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kclassall.com/class/ik27_479/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>

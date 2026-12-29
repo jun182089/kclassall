@@ -5,7 +5,7 @@
     <link>https://kclassall.com/</link>
     <description>전국 주민센터·도서관·박물관의 무료 체험, 겨울방학 특강, 원데이 클래스를 한눈에 모아 소개합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 29 Dec 2026 08:21:04 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:05:43 +0900</lastBuildDate>
     <atom:link href="https://kclassall.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>겨울방학 무료특강 신청하는 법</title>
@@ -17,21 +17,21 @@
     <item>
       <title>재료비 따로 드는 강좌 확인하는 법</title>
       <link>https://kclassall.com/guide/material-fee-check/</link>
-      <description>수강료 무료인데 재료비가 따로 드는 강좌를 구분하는 법. 무료 강좌 994건 중 317건은 재료비·교재비가 별도예요. 카드 배지와 상세 안내의 참가비·재료비 줄을 보고 실제 부담액을 확인하는 방법을 정리했어요.</description>
+      <description>수강료 무료인데 재료비가 따로 드는 강좌를 구분하는 법. 무료 강좌 1,004건 중 317건은 재료비·교재비가 별도예요. 카드 배지와 상세 안내의 참가비·재료비 줄을 보고 실제 부담액을 확인하는 방법을 정리했어요.</description>
       <guid isPermaLink="true">https://kclassall.com/guide/material-fee-check/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
     </item>
     <item>
       <title>마감 임박 강좌 놓치지 않는 법</title>
       <link>https://kclassall.com/guide/closing-soon-class/</link>
-      <description>마감 임박 강좌 63건을 놓치지 않고 챙기는 방법. 카드 배지, 캘린더 접수 일정, ⭐ 찜·신청 통합 탭, 잔여 자리 확인 체크리스트를 안내합니다.</description>
+      <description>마감 임박 강좌 65건을 놓치지 않고 챙기는 방법. 카드 배지, 캘린더 접수 일정, ⭐ 찜·신청 통합 탭, 잔여 자리 확인 체크리스트를 안내합니다.</description>
       <guid isPermaLink="true">https://kclassall.com/guide/closing-soon-class/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
     </item>
     <item>
       <title>우리 동네 무료 체험 찾는 법</title>
       <link>https://kclassall.com/guide/find-local-free-class/</link>
-      <description>전국 17개 시·도 1,326건 중 우리 동네 무료 체험과 겨울방학 특강을 찾는 방법. 다중 지역·구군 필터, 검색어, 지도 탭 활용법과 부산 사례를 정리했어요.</description>
+      <description>전국 17개 시·도 1,345건 중 우리 동네 무료 체험과 겨울방학 특강을 찾는 방법. 다중 지역·구군 필터, 검색어, 지도 탭 활용법과 부산 사례를 정리했어요.</description>
       <guid isPermaLink="true">https://kclassall.com/guide/find-local-free-class/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
     </item>
@@ -87,7 +87,7 @@
     <item>
       <title>초등·어린이 무료 체험·방학 특강 고르는 법 — 접수 시작일 챙기는 4가지</title>
       <link>https://kclassall.com/guide/kids-free-experience-winter-class/</link>
-      <description>2026년 12월 29일 기준 접수 중 강좌 1,326건 가운데 어린이·가족 대상 880건, 방학 키워드 463건. 초등 저학년 무료 체험·방학 특강을 🎒 방학특강만 보기 필터, 접수 시작일, 캘린더와 ☆ 찜, 재료비·대상 학년 확인 순서로 고르는 4가지와 접수 중인 무료 특강 4곳을 정리했어요.</description>
+      <description>2026년 12월 29일 기준 접수 중 강좌 1,345건 가운데 어린이·가족 대상 899건, 방학 키워드 463건. 초등 저학년 무료 체험·방학 특강을 🎒 방학특강만 보기 필터, 접수 시작일, 캘린더와 ☆ 찜, 재료비·대상 학년 확인 순서로 고르는 4가지와 접수 중인 무료 특강 4곳을 정리했어요.</description>
       <guid isPermaLink="true">https://kclassall.com/guide/kids-free-experience-winter-class/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
     </item>
@@ -96,6 +96,20 @@
       <link>https://kclassall.com/guide/library-free-membership-programs/</link>
       <description>공공도서관 회원증은 신규 발급 무료, 신분증만 챙기면 돼요. 전국 책이음 참여 도서관 3,073곳(2026년 12월 29일 기준)에서 이용증 하나로 책을 빌리고, 도서관 특강·독서 프로그램·문화강좌를 신청하는 순서와 접수 중인 도서관 프로그램 5곳을 정리했어요.</description>
       <guid isPermaLink="true">https://kclassall.com/guide/library-free-membership-programs/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>2027년 우리 가족 박물관 여행(겨울방학) 9~16회차 — 서울 종로구 · 서울역사박물관 · 무료</title>
+      <link>https://kclassall.com/class/smh27_220455/</link>
+      <description>2027년 1월 12일(화)~15일(금) 서울역사박물관에서 초등학생을 동반한 가족을 대상으로 진행하는 겨울방학 가족 교육 9~16회차 모집이에요. 오전은 고학년(4~6학년), 오후는 저학년(1~3학년) 수준에 맞춰 회차마다 15팀씩 운영해요. · 접수 2026-12-29~2027-01-03 · 운영 2027-01-12~2027-01-15</description>
+      <guid isPermaLink="true">https://kclassall.com/class/smh27_220455/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>2027년 따뜻한 뮤캉스 〈열려라 객주-머니! 150년 전 부산의 장사 이야기〉 — 부산 중구 · 부산근현대역사관 · 무료</title>
+      <link>https://kclassall.com/class/bmh27_1768024/</link>
+      <description>2027년 1월 8일(금)~17일(일) 중 금·토·일요일, 부산근현대역사관에서 초등 3~6학년을 대상으로 진행하는 겨울방학 무료 프로그램이에요. 회당 14명씩 보호자 없이 참여하고, 오전 10시 30분~12시 또는 오후 1시 30분~3시로 운영해요. · 접수 2026-12-29~2027-01-05 · 운영 2027-01-08~2027-01-17</description>
+      <guid isPermaLink="true">https://kclassall.com/class/bmh27_1768024/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
     </item>
     <item>
@@ -292,20 +306,6 @@
       <link>https://kclassall.com/class/cc27_12572/</link>
       <description>2027년 1월 12일~2월 23일 매주 화요일 오후 2시~오후 4시, 춘천시립청소년도서관 지하 나르샤실에서 진행하는 바른 자세 워킹(※실내용 개인 운동화 필수!) 강좌예요. 대상은 성인 (중장년·시니어 1962~1987년생)이고, 중장년·시니어를 위한 바른 자세 정렬·워킹 기초·턴·포즈 연습(6회, 휴강 2월 9일). 준비물은 실내용 개인 운동화예요. · 접수 2026-12-29~2027-01-05 · 운영 2027-01-12~2027-02-23</description>
       <guid isPermaLink="true">https://kclassall.com/class/cc27_12572/</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>[겨울방학]그림책으로 여는 마음 미술관 — 경북 경주시 · 경주시립도서관 · 무료 · 재료비 15,000원</title>
-      <link>https://kclassall.com/class/gj27_1090/</link>
-      <description>2027년 1월 6일~1월 27일 오전 10시~낮 12시, 경주시립도서관 1층 문화강좌실에서 진행하는 그림책으로 여는 마음 미술관 강좌예요. 대상은 초등 1~3학년(2026학년도 기준)이고, 수강료는 무료 · 재료비 15,000원예요. · 접수 2026-12-29~2027-01-05 · 운영 2027-01-06~2027-01-27</description>
-      <guid isPermaLink="true">https://kclassall.com/class/gj27_1090/</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>[겨울방학]미래 모빌리티 — 경북 경주시 · 경주시립도서관 · 무료 · 재료비 10,000원</title>
-      <link>https://kclassall.com/class/gj27_1091/</link>
-      <description>2027년 1월 9일~1월 30일 오전 10시~낮 12시, 경주시립도서관 1층 문화강좌실에서 진행하는 미래 모빌리티 강좌예요. 대상은 초등 3~5학년(2026학년도 기준)이고, 수강료는 무료 · 재료비 10,000원예요. · 접수 2026-12-29~2027-01-05 · 운영 2027-01-09~2027-01-30</description>
-      <guid isPermaLink="true">https://kclassall.com/class/gj27_1091/</guid>
       <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
     </item>
   </channel>
