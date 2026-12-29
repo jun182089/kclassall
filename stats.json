@@ -1,7 +1,7 @@
 {
  "accessTimes": [
   {
-   "count": 503,
+   "count": 513,
    "label": "오전 10시"
   },
   {
@@ -49,9 +49,9 @@
    "label": "오후 12시"
   }
  ],
- "active": 1367,
+ "active": 1377,
  "catAdult": 446,
- "catKid": 921,
+ "catKid": 931,
  "catYouth": 21,
  "closed": 210,
  "closingFree": 49,
@@ -116,9 +116,9 @@
   "부산|기장군": 2,
   "부산|남구": 19,
   "부산|동구": 3,
-  "부산|동래구": 7,
+  "부산|동래구": 8,
   "부산|부산진구": 20,
-  "부산|북구": 27,
+  "부산|북구": 36,
   "부산|사상구": 11,
   "부산|사하구": 1,
   "부산|서구": 9,
@@ -183,12 +183,12 @@
   "충북|증평군": 1,
   "충북|청주시": 40
  },
- "firstCome": 636,
- "free": 1008,
+ "firstCome": 646,
+ "free": 1018,
  "freeAmountChecked": 307,
  "freeAmountMax": 3500035,
  "freeAmountMin": 1000,
- "freeOnly": 686,
+ "freeOnly": 696,
  "freeWithMaterial": 317,
  "generated_by": "work/kclassall-reserve/sync_stats.py",
  "guideCount": 14,
@@ -203,7 +203,7 @@
   "광주": 47,
   "대구": 61,
   "대전": 33,
-  "부산": 148,
+  "부산": 158,
   "서울": 185,
   "세종": 3,
   "울산": 80,
@@ -217,15 +217,15 @@
  "resident": 50,
  "short_date_ko": "12월 29일",
  "sourceCounts": {
-  "official": 137,
+  "official": 146,
   "public_data": 271,
-  "reserve_portal": 1052,
+  "reserve_portal": 1053,
   "교육청 도서관 통합예약": 65,
   "평생교육진흥원": 52
  },
  "sources": [
   {
-   "count": 137,
+   "count": 146,
    "key": "official",
    "label": "운영 기관 공식 공고"
   },
@@ -235,7 +235,7 @@
    "label": "공공데이터"
   },
   {
-   "count": 1052,
+   "count": 1053,
    "key": "reserve_portal",
    "label": "지자체·교육청 통합예약"
   },
@@ -252,10 +252,10 @@
  ],
  "status": {
   "closed": 210,
-  "open": 881,
+  "open": 891,
   "soon": 486
  },
- "titleWinterVacation": 306,
+ "titleWinterVacation": 314,
  "topRegions": [
   {
    "count": 374,
@@ -270,7 +270,7 @@
    "region": "경남"
   },
   {
-   "count": 148,
+   "count": 158,
    "region": "부산"
   },
   {
@@ -326,19 +326,19 @@
    "region": "세종"
   }
  ],
- "total": 1577,
+ "total": 1587,
  "upcomingFree": 196,
- "updated_at": "2026-12-29T09:35:00+09:00",
+ "updated_at": "2026-12-29T10:35:00+09:00",
  "updated_dot": "12.29",
- "updated_time_ko": "오전 9시",
- "vacation": 467,
- "vacationAll": 519,
+ "updated_time_ko": "오전 10시",
+ "vacation": 476,
+ "vacationAll": 528,
  "version": "v39",
  "view": {
   "closed": 210,
   "closing": 66,
-  "open": 1048,
+  "open": 1058,
   "upcoming": 253
  },
- "waiting": 676
+ "waiting": 683
 }
