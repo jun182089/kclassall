@@ -127,6 +127,11 @@
   .hero-updated .upd-short{display:none;}
   .hero-h1{position:relative;margin:8px 0 3px;font-size:22px;font-weight:800;letter-spacing:-0.03em;line-height:1.3;color:#FFFFFF;word-break:keep-all;overflow-wrap:anywhere;}
   .hero-sub{position:relative;margin:0;font-size:13px;font-weight:500;color:#CBD5E1;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;}
+  /* v86: hero 상단 작은 바로가기 링크 줄 — 가이드 · 소개 · 문의 (360px에서도 한 줄 고정) */
+  .hero-quick{position:relative;display:flex;align-items:center;gap:6px;margin:5px 0 0;font-size:11.5px;font-weight:600;line-height:1.4;color:#64748B;white-space:nowrap;overflow:hidden;}
+  .hero-quick a{color:#CBD5E1;text-decoration:none;padding:3px 1px;border-bottom:1px solid transparent;}
+  .hero-quick a:hover,.hero-quick a:focus-visible{color:#FFFFFF;border-bottom-color:#60A5FA;}
+  .hero-quick .sep{color:#64748B;font-size:11px;}
   @media (max-width:520px){
     .hero{padding:12px 15px 13px;border-radius:16px;}
     .hero-brand{gap:8px;}
@@ -1171,6 +1176,7 @@
       </div>
       <span class="hero-updated"><span id="hero-updated">12.31</span><span class="upd-long"> 업데이트</span><span class="upd-short"> 갱신</span><span hidden id="hero-updated-time">오전 7시 기준</span></span>
     </div>
+    <nav class="hero-quick" aria-label="안내 페이지 바로가기"><a href="/guide/">가이드</a><span class="sep" aria-hidden="true">·</span><a href="/about/">소개</a><span class="sep" aria-hidden="true">·</span><a href="/contact/">문의</a></nav>
     <h1 class="hero-h1">전국 무료 체험·겨울방학 특강 한눈에</h1>
     <p class="hero-sub">주민센터 등 각 지역의 무/유료 체험프로그램을 빠르게 찾아보세요</p>
   </header>
@@ -3115,8 +3121,6 @@
     모든 접수·일정·정원·수강료는 각 운영 기관 공식 페이지 기준이며, 수시로 변동될 수 있습니다.<br/>
     신청·변경·취소 및 정보 오류에 대한 최종 책임은 각 운영 기관에 있습니다.<br/>
     출처: 각 운영 기관 공식 홈페이지 · 공공데이터포털(전국평생학습강좌표준데이터, 데이터 기준일 2026-05-06~2026-11-11) · 지자체·교육청 통합예약(서울시 공공서비스예약 · 부산광역시 통합예약 · 부산평생학습플랫폼 · 부산 북구 통합예약 · 부산 서구 통합예약 · 부산 해운대구·부산진구 통합예약 · 부산 수영구·연제구·동래구·영도구 통합예약·도서관 수강신청 · 부산 영도구청 행사·교육 공지 · 부산광역시교육청 통합예약포털(구덕·명장·서동·시민·영어·중앙·해운대도서관 등 도서관 12곳) · 인천 다모아 평생교육정보망 · 경기 성남시 평생학습 통합플랫폼 배움숲 · 경기 용인시 도서관 독서교실·방학특강 신청 · 경기 고양시도서관센터 프로그램 신청 · 대전평생학습누림 · 대전 OK예약서비스 · 인천·대구·대전·울산·세종 통합예약(울산모아 등) · 울산 북구 구립도서관 온라인 신청 · 광주 바로예약 · 경기·강원·충북·충남·전북·전남·경북·제주 공공도서관·교육문화관 등 · 광주통합도서관 · 광주 동구도서관 프로그램 신청 · 세종특별자치시교육청 교육문화원, 기준일 <span class="js-data-date">2026-12-31</span>) · 경기 GSEEK 오프라인 강좌 · 전국 평생교육진흥원(대구평생학습플랫폼 · 충남평생교육정보망 · 경남 평생교육정보망 등) · 타 시·도 교육청 통합도서관(서울특별시교육청 평생학습포털 에버러닝 · 경기도교육청 통합도서관 · 인천광역시교육청 통합도서관 · 대구광역시 통합도서관)<br/>
-    <span class="aff-disclosure" id="aff-disclosure">“이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”<br/>
-    “이 사이트의 일부 링크는 제휴마케팅이 포함된 광고로 일정액의 커미션을 지급받습니다.”<br/></span>
     <span class="foot-links"><a href="/guide/">가이드</a> · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a></span>
   </footer>
 </div>
