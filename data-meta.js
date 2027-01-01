@@ -3,10 +3,10 @@
 window.__KCA_DATA_META__ = {
   "data_date": "2027-01-01",
   "updated_at": "2027-01-01T07:30:00+09:00",
-  "total": 1666,
-  "active": 1028,
+  "total": 1736,
+  "active": 1098,
   "closed": 638,
-  "open": 543,
+  "open": 613,
   "soon": 485,
   "upcoming": 209,
   "closing": 119,
@@ -14,7 +14,7 @@ window.__KCA_DATA_META__ = {
   "sources": {
     "official": 149,
     "public_data": 271,
-    "reserve_portal": 1129,
+    "reserve_portal": 1199,
     "평생교육진흥원": 52,
     "교육청 도서관 통합예약": 65
   },
